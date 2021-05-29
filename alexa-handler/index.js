@@ -2,21 +2,24 @@ const Alexa = require('ask-sdk-core');
 const interceptors = require('./interceptors');
 const actionMap = require('./action-mapper')
 
-
 const LaunchRequestHandler = {
     canHandle(handlerInput) {
       return handlerInput.requestEnvelope.request.type === "LaunchRequest";
     },
     handle(handlerInput) {   
+        let speechText = 'Welcome to GMSDC. The Georgia Minority Supplier Development Council is the state of Georgia’s \
+        leading small business development and supplier diversity organization. Would you like to hear the menu options?'
+        let repromptText = 'Please say open main menu to see the menu!'
     }
 }
 
 const IntentRequestHandler = {
     canHandle(handlerInput){
-        return handlerInput.requestEnvelope.request.type === "LaunchRequest";
+        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
     },
     handle(handlerInput){
-        return actionMap.get()
+        let intent = Alexa.getIntentName(handlerInput.requestEnvelope)
+        return actionMap.get(intent)
     }
 }
 
@@ -61,7 +64,8 @@ exports.handler = Alexa.SkillBuilders.custom()
         ErrorHandler)
     .addRequestInterceptors(
         interceptors.LocalisationRequestInterceptor,
-        interceptors.LoggingRequestInterceptor)
+        interceptors.LoggingRequestInterceptor,
+        interceptors.IsAplSupportInterceptor)
     .addResponseInterceptors(
         interceptors.LoggingResponseInterceptor)
     .withCustomUserAgent('sample/happy-birthday/mod10')

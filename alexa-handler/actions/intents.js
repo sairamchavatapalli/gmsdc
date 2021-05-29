@@ -1,6 +1,9 @@
-const { eventsHandler } = require('./events');
-const { mainMenuHandler } = require('./main-menu')
+const { EventsHandler } = require('./events');
+const { CancelAndStopHandler } = require('./cancel-stop');
+const { FallbackHandler } = require('./fallback');
+const { MainMenuHandler } = require('./main-menu');
+const { GobackHandler } = require('./go-back');
 
 module.exports = {
-    eventsHandler, mainMenuHandler
+    EventsHandler, MainMenuHandler, CancelAndStopHandler, FallbackHandler, GobackHandler
 }

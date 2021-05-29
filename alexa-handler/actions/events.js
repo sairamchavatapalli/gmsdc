@@ -1,7 +1,7 @@
-const eventsHandler = (handlerInput) => {
+const EventsHandler = (handlerInput) => {
    
 }
 
 module.exports = {
-    eventsHandler
+    EventsHandler
 }

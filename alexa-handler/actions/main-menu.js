@@ -1,7 +1,7 @@
-const mainMenuHandler = (handlerInput) => {
+const MainMenuHandler = (handlerInput) => {
    
 }
 
 module.exports = {
-    mainMenuHandler
+    MainMenuHandler
 }
