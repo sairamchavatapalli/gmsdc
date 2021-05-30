@@ -1,4 +1,4 @@
-const generateBT2LIDataSource = ( data ) => {
+const generateBT2DataSource = ( data ) => {
     let hintText = ''
     if(data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
@@ -42,4 +42,4 @@ const generateBT2LIDataSource = ( data ) => {
     return dataSources
 }
 
-module.exports = generateBT2LIDataSource
+module.exports = generateBT2DataSource

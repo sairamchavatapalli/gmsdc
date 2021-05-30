@@ -4,8 +4,8 @@ const { ExpressAdapter } = require('ask-sdk-express-adapter');
 const interceptors = require('./interceptors');
 const actionMap = require('./action-mapper');
 const GC = require('./constants.json')
-const bodyTemp2LeftImgDoc = require('./templates/body-template2-leftImg.json');
-const generateBT2LIDataSource = require('./data-sources/body-temp2-leftImg-ds')
+const bodyTemp2Doc = require('./templates/body-template2-leftImg.json');
+const generateBT2DataSource = require('./data-sources/body-temp2-leftImg-ds')
 
 
 const LaunchRequestHandler = {
@@ -35,8 +35,8 @@ const LaunchRequestHandler = {
                 type: 'Alexa.Presentation.APL.RenderDocument',
                 version: '1.0',
                 token: "launchToken",
-                document: bodyTemp2LeftImgDoc,
-                datasources: generateBT2LIDataSource(data)
+                document: bodyTemp2Doc,
+                datasources: generateBT2DataSource(data)
             })
         }
 

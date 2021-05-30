@@ -1,19 +1,30 @@
-const GC = require('../constants.json')
+const { request } = require('express');
+const GC = require('../constants.json');
+const listTemplateText = require('../templates/list-template-text.json');
+const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
 
-let mainMenuData = [
-    {
-        title: 'Get Certified'
-    },
-    {
-        title: 'GMSDC Events'
-    },
-    {
-        title: 'GMSDC TV'
-    },
-    {
-        title: 'MBE Spotlight'
-    },
-]
+let menuData = {
+    title: 'GMSDC MENU',
+    list: [ 
+        {
+            name: 'Get Certified',
+            id: 'cert'
+        },
+        {
+            name: 'GMSDC Events',
+            id: 'events'
+        },
+        {
+            name: 'GMSDC TV',
+            id: 'tv'
+        },
+        {
+            name: 'MBE Spotlight',
+            id: 'mbe'
+        },
+    ]
+}
+    
 
 
 const MainMenuHandler = (handlerInput) => {
@@ -24,19 +35,40 @@ const MainMenuHandler = (handlerInput) => {
 
     let speechText = `Well, we have <break time = '0.15s'/>`
 
-    let menuLength = mainMenuData.length
+    let menuLength = menuData.length
 
-    mainMenuData.forEach( (item, i) => {
-        if(i === menuLength - 1) speechText += `and ${item.title}.`;
-        else speechText += `${item.title}, `;
+    let listItems = []
+
+    menuData.list.forEach( (item, i) => {
+        if(i === menuLength - 1) speechText += `and ${item.name}.`;
+        else speechText += `${item.name}, `;
+        listItems.push({
+            primaryText: item.name,
+            primaryAction: [
+                {
+                    "type": "SendEvent",
+                    "arguments": [item.id]
+                }
+            ]
+        })
     })
 
     speechText += ' Which one would you like know?'
 
-    //let speechText = "calendar of events, gmsdc tv, mbe spotlight and";
-    // if(handlerInput.hasAplSupport){
-    //     responseBuilder.
-    // }
+    if(handlerInput.hasAplSupport){
+
+        let data = {
+            title: menuData.title,
+            listItems
+        }
+        responseBuilder.addDirective({
+            type: 'Alexa.Presentation.APL.RenderDocument',
+            version: '1.0',
+            token: "launchToken",
+            document: listTemplateText,
+            datasources: generateLTDataSource(data)
+        })
+    }
 
     contexts.unshift(GC.CONTEXTS.MENU_ITEM);
 
