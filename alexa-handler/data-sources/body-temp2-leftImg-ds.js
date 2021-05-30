@@ -1,5 +1,7 @@
 const generateBT2LIDataSource = ( data ) => {
-    let  dataSources = {
+    let hintText = ''
+    if(data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
+    let dataSources = {
         "bodyTemp2Data": {
             "type": "object",
             "objectId": "detailImageRightSample",
@@ -33,8 +35,8 @@ const generateBT2LIDataSource = ( data ) => {
                     "text": data.primaryText || ""
                 }
             },
-            "logoUrl": "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/logo/logo-modern-botanical-white.png",
-            "hintText": data.hintText || ""
+            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+            "hintText": hintText 
         }
     }
     return dataSources

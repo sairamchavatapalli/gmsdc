@@ -1,19 +1,29 @@
 const Alexa = require('ask-sdk-core');
+const { ExpressAdapter } = require('ask-sdk-express-adapter');
+
 const interceptors = require('./interceptors');
 const actionMap = require('./action-mapper');
+const GC = require('./constants.json')
 const bodyTemp2LeftImgDoc = require('./templates/body-template2-leftImg.json');
 const generateBT2LIDataSource = require('./data-sources/body-temp2-leftImg-ds')
 
 
 const LaunchRequestHandler = {
     canHandle(handlerInput) {
-      return handlerInput.requestEnvelope.request.type === "LaunchRequest";
+        return Alexa.getRequestType(handlerInput.requestEnvelope) === "LaunchRequest";
     },
-    handle(handlerInput) {   
+    handle(handlerInput) {
+
+        let { responseBuilder, attributesManager } = handlerInput;
+        const sessionAttributes = attributesManager.getSessionAttributes();
+
+        let contexts = sessionAttributes.contexts || []
+
         let speechText = `Hi good morning, Welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization.
-                             Would you like to hear the menu option?`
-        let repromptText = `Please say open 'main menu' to see the menu!`;
-        if(handlerInput.isAplSupport){
+														Would you like to hear the menu option?`
+        let repromptText = `show main menu to see the menu`;
+
+        if (handlerInput.hasAplSupport) {
             let data = {
                 backgroundImage: "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
                 title: "GMSDC",
@@ -27,9 +37,16 @@ const LaunchRequestHandler = {
                 token: "launchToken",
                 document: bodyTemp2LeftImgDoc,
                 datasources: generateBT2LIDataSource(data)
-              })
+            })
         }
-        responseBuilder
+
+        contexts.unshift(GC.CONTEXTS.SHOW_MENU);
+
+        sessionAttributes.contexts = contexts
+
+        attributesManager.setSessionAttributes(sessionAttributes)
+
+        return responseBuilder
             .speak(speechText)
             .reprompt(repromptText)
             .getResponse();
@@ -37,12 +54,13 @@ const LaunchRequestHandler = {
 }
 
 const IntentRequestHandler = {
-    canHandle(handlerInput){
+    canHandle(handlerInput) {
         return Alexa.getRequestType(handlerInput.requestEnvelope) === 'IntentRequest'
     },
-    handle(handlerInput){
+    handle(handlerInput) {
         let intent = Alexa.getIntentName(handlerInput.requestEnvelope)
-        return actionMap.get(intent)
+        let action = actionMap.get(intent);
+        return action(handlerInput)
     }
 }
 
@@ -56,7 +74,8 @@ const SessionEndedRequestHandler = {
         return Alexa.getRequestType(handlerInput.requestEnvelope) === 'SessionEndedRequest';
     },
     handle(handlerInput) {
-        console.log(`~~~~ Session ended: ${JSON.stringify(handlerInput.requestEnvelope)}`);
+        let request = handlerInput.requestEnvelope.request;
+        console.log(`~~~~ Session ended REASON: ${request.reason} ERROR ${request.error} MESSAGE: ${request.error && request.error.message || ''} `);
         // Any cleanup logic goes here.
         return handlerInput.responseBuilder.getResponse(); // notice we send an empty response
     }
@@ -67,8 +86,8 @@ const ErrorHandler = {
         return true;
     },
     handle(handlerInput, error) {
-        const speakOutput = 'errror' //handlerInput.t('ERROR_MSG');
-        console.log(`~~~~ Error handled: ${JSON.stringify(error)}`);
+        const speakOutput = handlerInput.t('ERROR_MSG');
+        console.log(`~~~~ Error handled: ${error}`);
 
         return handlerInput.responseBuilder
             .speak(speakOutput)
@@ -77,32 +96,50 @@ const ErrorHandler = {
     }
 };
 
-let skill;
+const skill = Alexa.SkillBuilders.custom()
+    .addRequestHandlers(
+        LaunchRequestHandler,
+        IntentRequestHandler,
+        SessionEndedRequestHandler)
+    .addErrorHandlers(
+        ErrorHandler)
+    .addRequestInterceptors(
+        interceptors.LoggingRequestInterceptor,
+        interceptors.LocalisationRequestInterceptor,
+        interceptors.hasAplSupportInterceptor)
+    .addResponseInterceptors(
+        interceptors.LoggingResponseInterceptor)
+    .create();
+const adapter = new ExpressAdapter(skill, false, false);
 
-exports.handler = async function (event, context) {
-	
-  if (!skill) {
-    skill = Alexa.SkillBuilders.custom()
-			.addRequestHandlers(
-					LaunchRequestHandler,
-					IntentRequestHandler,
-					SessionEndedRequestHandler)
-			.addErrorHandlers(
-					ErrorHandler)
-			.addRequestInterceptors(
-					interceptors.LoggingRequestInterceptor,
-					interceptors.LocalisationRequestInterceptor,
-					interceptors.IsAplSupportInterceptor)
-			.addResponseInterceptors(
-					interceptors.LoggingResponseInterceptor)
-      .create();
-  }
+module.exports = adapter
 
-  const response = await skill.invoke(event.body, context);
-  console.log(`RESPONSE++++${JSON.stringify(response)}`);
+//let skill;	
 
-  return response;
-};
+// exports.handler = async function (event, context) {
+
+//   if (!skill) {
+//     skill = Alexa.SkillBuilders.custom()
+// 			.addRequestHandlers(
+// 					LaunchRequestHandler,
+// 					IntentRequestHandler,
+// 					SessionEndedRequestHandler)
+// 			.addErrorHandlers(
+// 					ErrorHandler)
+// 			.addRequestInterceptors(
+// 					interceptors.LoggingRequestInterceptor,
+// 					interceptors.LocalisationRequestInterceptor,
+// 					interceptors.hasAplSupportInterceptor)
+// 			.addResponseInterceptors(
+// 					interceptors.LoggingResponseInterceptor)
+//       .create();
+//   }
+
+//   const response = await skill.invoke(event.body, context);
+//   console.log(`RESPONSE++++${JSON.stringify(response)}`);
+
+//   return response;
+// };
 
 
 // module.exports.handler = Alexa.SkillBuilders.custom()
@@ -115,8 +152,7 @@ exports.handler = async function (event, context) {
 //     .addRequestInterceptors(
 //         interceptors.LoggingRequestInterceptor,
 //         // interceptors.LocalisationRequestInterceptor,
-//         interceptors.IsAplSupportInterceptor)
+//         interceptors.hasAplSupportInterceptor)
 //     .addResponseInterceptors(
 //         interceptors.LoggingResponseInterceptor)
-//     .withCustomUserAgent('')
 //     .lambda()

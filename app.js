@@ -2,7 +2,7 @@
 
  const express = require("express");
  const config = require("./config")();
- const { handler } =  require("./alexa-handler")
+ const adapter =  require("./alexa-handler")
  
  let app = express();
  
@@ -12,10 +12,14 @@
      res.status(200).json({ "message": "ok" });
  });
 
- app.use("/v1/webhook", express.json());
+ //app.use("/v1/webhook", express.json());
  
- router.post("/v1/webhook", handler);
- 
+ router.post("/v1/webhook", adapter.getRequestHandlers());
+//  router.post("/v1/webhook", async (req, res) => {
+//     let resilt = await handler(req, res);
+//     console.log('ressdf', resilt);
+//     res.send(res)
+//  });
  
  app.use("/", router);
  

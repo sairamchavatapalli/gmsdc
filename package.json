@@ -5,6 +5,7 @@
   "main": "app.js",
   "dependencies": {
     "ask-sdk-core": "^2.10.2",
+    "ask-sdk-express-adapter": "^2.10.2",
     "ask-sdk-model": "^1.35.1",
     "express": "^4.17.1",
     "i18next": "^20.3.1"

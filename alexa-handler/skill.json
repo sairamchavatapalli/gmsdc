@@ -1,7 +1,12 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "g.m.s",
+            "invocationName": "gms",
+            "modelConfiguration": {
+                "fallbackIntentSensitivity": {
+                    "level": "LOW"
+                }
+            },
             "intents": [
                 {
                     "name": "AMAZON.CancelIntent",
@@ -22,6 +27,28 @@
                 {
                     "name": "AMAZON.FallbackIntent",
                     "samples": []
+                },
+                {
+                    "name": "AMAZON.YesIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.NoIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.RepeatIntent",
+                    "samples": []
+                },
+                {
+                    "name": "MainMenuIntent",
+                    "slots": [],
+                    "samples": [
+                        "back to main menu",
+                        "go to main menu",
+                        "show menu",
+                        "main menu"
+                    ]
                 }
             ],
             "types": []

@@ -1,0 +1,6 @@
+{
+    "CONTEXTS": {
+        "SHOW_MENU" : "show-menu",
+        "MENU_ITEM" : "menu-item"
+    }
+}
