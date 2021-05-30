@@ -6,14 +6,15 @@
   "dependencies": {
     "ask-sdk-core": "^2.10.2",
     "ask-sdk-model": "^1.35.1",
-    "express": "^4.17.1"
+    "express": "^4.17.1",
+    "i18next": "^20.3.1"
   },
   "devDependencies": {
     "nodemon": "^2.0.7"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon app.js"
+    "start": "nodemon --inspect app.js"
   },
   "author": "sairam ch",
   "license": "ISC"

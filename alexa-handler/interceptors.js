@@ -6,7 +6,8 @@ const languageStrings = require('./localisation');
 // This request interceptor will log all incoming requests to this lambda
 const LoggingRequestInterceptor = {
     process(handlerInput) {
-        console.log(`Incoming request: ${JSON.stringify(handlerInput.requestEnvelope)}`);
+        console.log('----------------------------------------------------------------')
+       // console.log(`Incoming request:`, handlerInput.requestEnvelope);
     }
 };
 
