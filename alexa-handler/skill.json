@@ -83,6 +83,23 @@
                         "give me more information on {infoType}",
                         "tell me more about {infoType}"
                     ]
+                },
+                {
+                    "name": "OrdinalIntent",
+                    "slots": [
+                        {
+                            "name": "number",
+                            "type": "AMAZON.NUMBER"
+                        }
+                    ],
+                    "samples": [
+                        "number {number}",
+                        "play {number}",
+                        "choose {number}",
+                        "select {number}",
+                        "open {number}",
+                        "{number}"
+                    ]
                 }
             ],
             "types": [

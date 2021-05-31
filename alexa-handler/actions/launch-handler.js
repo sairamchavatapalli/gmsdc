@@ -32,7 +32,8 @@ const LaunchHandler = (handlerInput) => {
 
     contexts.unshift(GC.CONTEXTS.SHOW_MENU);
 
-    sessionAttributes.contexts = contexts
+    sessionAttributes.contexts = contexts;
+    sessionAttributes.repeatSpeech = speechText
 
     attributesManager.setSessionAttributes(sessionAttributes)
 

@@ -1,7 +1,77 @@
 {
     "CONTEXTS": {
-        "SHOW_MENU" : "show-menu",
-        "MENU_ITEM" : "menu-item",
+        "SHOW_MENU": "show-menu",
+        "MENU_ITEM": "menu-item",
         "MBE_MENU": "mbe-menu"
+    },
+    "DATA": {
+        "MENU_DATA": {
+            "title": "GMSDC MENU",
+            "list": [
+                {
+                    "name": "Get Certified",
+                    "id": "cert"
+                },
+                {
+                    "name": "GMSDC Events",
+                    "id": "events"
+                },
+                {
+                    "name": "GMSDC TV",
+                    "id": "tv"
+                },
+                {
+                    "name": "MBE Spotlight",
+                    "id": "mbe"
+                }
+            ]
+        },
+        "MBESDATA": {
+            "title": "MBES",
+            "list": [
+                {
+                    "name": "InfoSmart Technologies Inc.",
+                    "id": "infoSmart",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/IST_logo2.png",
+                    "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
+                },
+                {
+                    "name": "Georgia's Own",
+                    "id": "georgia",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/georgia+own2.jpg",
+                    "speechText": "We would like to introduce Georgia's Own, a digital collection of minority business owners who represent the best of what Georgia has to offer. These companies span multiple industries from manufacturing and transportation to retail and technology."
+                },
+                {
+                    "name": "Six Consulting",
+                    "id": "sixConsulting",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/sixConsulting.png",
+                    "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. Our work has won the respect of clients as well as several awards. Some of our clients includes WestRock, Emory Healthcare, Benjamin Moore, City of Dallas, HNTB and Carnival Corporation amongst other."
+                },
+                {
+                    "name": "Pyramid",
+                    "id": "pyramid",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/pyramid.jpg",
+                    "speechText": "Pyramid Consulting is global staffing and enterprise solutions company with 14 US offices and locations throughout Canada, UK, EU, and Asia. Our mission is to enable our clients to become more agile and competitive through the innovative use of technology, process and people."
+                },
+                {
+                    "name": "ACS Group",
+                    "id": "acs",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/acs.png",
+                    "speechText": "(ACS) is a global IT consulting firm based in Duluth, Georgia whose clients includes Fortune 1000 companies and the mid-market. In a span of 20 years, The ACS team encompasses more than 15,000 employees and consultants in 9 countries."
+                },
+                {
+                    "name": "Atlanta Life",
+                    "id": "atlanta",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/atlanta1.jpg",
+                    "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients to reach their financial goals through thought leadership, customized solutions, and unparalleled execution."
+                },
+                {
+                    "name": "V Dart",
+                    "id": "vdart",
+                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
+                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies, niche hard to find skills in Social, Mobile, Advanced Analytics, Cloud, Machine Learning, Blockchain, Cybersecurity, AI and RPA. We’ve got over 10 years of experience in deploying resources in providing innovative and dependable workforce solutions across industry domains such as Technology, BFSI, Life Sciences, CPG and Retail"
+                }
+            ]
+        }
     }
 }
