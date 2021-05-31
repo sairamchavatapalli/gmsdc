@@ -46,7 +46,7 @@ const hasAplSupportInterceptor = {
     process(handlerInput) {
         const { supportedInterfaces } = handlerInput.requestEnvelope.context.System.device;
         handlerInput.hasAplSupport =  !!supportedInterfaces['Alexa.Presentation.APL'];
-        //handlerInput.Alexa = Alexa
+        handlerInput.Alexa = Alexa
     }
 };
 

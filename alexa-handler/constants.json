@@ -1,6 +1,7 @@
 {
     "CONTEXTS": {
         "SHOW_MENU" : "show-menu",
-        "MENU_ITEM" : "menu-item"
+        "MENU_ITEM" : "menu-item",
+        "MBE_MENU": "mbe-menu"
     }
 }

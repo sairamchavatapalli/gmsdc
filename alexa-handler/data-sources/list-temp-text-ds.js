@@ -19,7 +19,7 @@ const generateLTDataSource = (data) => {
             "title": data.title,
             "listItems": data.listItems,
             "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
-            "hintText": "open calendar to view Calendar of Events"
+            "hintText": hintText
         }
     }
     return dataSources;

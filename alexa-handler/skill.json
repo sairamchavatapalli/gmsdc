@@ -49,9 +49,126 @@
                         "show menu",
                         "main menu"
                     ]
+                },
+                {
+                    "name": "TellAboutIntent",
+                    "slots": [
+                        {
+                            "name": "infoType",
+                            "type": "infoType"
+                        },
+                        {
+                            "name": "mbeName",
+                            "type": "mbeName"
+                        }
+                    ],
+                    "samples": [
+                        "{mbeName} spotlight",
+                        "display all the {mbeName}",
+                        "show me all the {mbeName}",
+                        "{mbeName}",
+                        "show all {mbeName}",
+                        "open {mbeName} spotlight",
+                        "select {mbeName}",
+                        "open {mbeName}",
+                        "choose {mbeName}",
+                        "show me more about {infoType}",
+                        "{infoType}",
+                        "show me all the {infoType}",
+                        "who are the {infoType} ",
+                        "show all {infoType}",
+                        "choose {infoType}",
+                        "select {infoType}",
+                        "can you give me more information about {infoType}",
+                        "give me more information on {infoType}",
+                        "tell me more about {infoType}"
+                    ]
                 }
             ],
-            "types": []
+            "types": [
+                {
+                    "name": "infoType",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "mbe",
+                                "synonyms": [
+                                    "mbe spotlight",
+                                    "m. b. e. s",
+                                    "mbes",
+                                    "m. b. e. s.",
+                                    "mbe",
+                                    "m. b. e."
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "mbeName",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "infoSmart",
+                                "synonyms": [
+                                    "info smart",
+                                    "infosmart",
+                                    "info smart technologies"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "georgia",
+                                "synonyms": [
+                                    "georgias own"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "sixConsulting",
+                                "synonyms": [
+                                    "six consulting"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "pyramid"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "acs",
+                                "synonyms": [
+                                    "acs group",
+                                    "a. c. s. group"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "atlanta",
+                                "synonyms": [
+                                    "atlanta  life"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "vdart",
+                                "synonyms": [
+                                    "v dart",
+                                    "v. dart",
+                                    "v d. a. r. t.",
+                                    "v. d. a. r. t."
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
         }
     }
 }

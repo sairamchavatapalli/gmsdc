@@ -5,10 +5,11 @@ const { FallbackHandler } = require('./fallback');
 const { MainMenuHandler } = require('./main-menu');
 const { GobackHandler } = require('./go-back');
 const { NoHandler } = require('./no-handler');
-const { HelpHandler } = require('./help')
+const { HelpHandler } = require('./help');
+const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes')
 
 
 module.exports = {
     EventsHandler, MainMenuHandler, CancelAndStopHandler, FallbackHandler, GobackHandler,
-    NoHandler, HelpHandler, LaunchHandler
+    NoHandler, HelpHandler, LaunchHandler, TellAboutHandler, displayMbeMember, displayMbeList
 }

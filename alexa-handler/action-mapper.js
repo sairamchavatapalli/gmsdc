@@ -14,5 +14,6 @@ actionMap.set('AMAZON.NoIntent', actions.NoHandler);
 actionMap.set('AMAZON.YesIntent', YesHandler);
 actionMap.set('AMAZON.FallbackIntent', actions.FallbackHandler);
 actionMap.set('Alexa.Presentation.APL.UserEvent', TouchHandler)
+actionMap.set('TellAboutIntent', actions.TellAboutHandler)
 
 module.exports = actionMap

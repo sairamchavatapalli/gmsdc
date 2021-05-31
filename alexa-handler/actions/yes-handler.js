@@ -1,6 +1,4 @@
 const intents = require('./intents');
-
-console.log('intent', intents)
 const GC = require('../constants.json')
 
 const YesHandler = (handlerInput) => {

@@ -1,4 +1,3 @@
-const { request } = require('express');
 const GC = require('../constants.json');
 const listTemplateText = require('../templates/list-template-text.json');
 const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
@@ -35,12 +34,12 @@ const MainMenuHandler = (handlerInput) => {
 
     let speechText = `Well, we have <break time = '0.15s'/>`
 
-    let menuLength = menuData.length
+    let length = menuData.list.length
 
     let listItems = []
 
     menuData.list.forEach( (item, i) => {
-        if(i === menuLength - 1) speechText += `and ${item.name}.`;
+        if(i === length - 1) speechText += `and ${item.name}.`;
         else speechText += `${item.name}, `;
         listItems.push({
             primaryText: item.name,
@@ -59,6 +58,7 @@ const MainMenuHandler = (handlerInput) => {
 
         let data = {
             title: menuData.title,
+            hintText: 'open calendar to view Calendar of Events',
             listItems
         }
         responseBuilder.addDirective({
@@ -71,6 +71,7 @@ const MainMenuHandler = (handlerInput) => {
     }
 
     contexts.unshift(GC.CONTEXTS.MENU_ITEM);
+    sessionAttributes.contexts = contexts
 
     attributesManager.setSessionAttributes(sessionAttributes)
 
