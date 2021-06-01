@@ -2,7 +2,11 @@ const GC = require('../constants.json');
 const listTemplateText = require('../templates/list-template-text.json');
 const bodyTemp2Doc = require('../templates/body-template2-leftImg.json');
 const generateBT2DataSource = require('../data-sources/body-temp2-leftImg-ds')
-const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
+// const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
+// const { generateLTDataSource } = require('../templates/text-list-img-temp.json');
+
+const textListImgTemp = require('../templates/text-list-img-temp.json');
+const { generateTLIDataSource } = require('../data-sources/text-list-img-ds')
 
 
 //logo
@@ -27,7 +31,8 @@ const displayMbeList = (handlerInput) => {
         if(i === length - 1) speechText += `and ${item.name}.`;
         else speechText += `${item.name}, `;
         listItems.push({
-            primaryText: item.name,
+            ordinalNumber: i+1,
+            primaryText: "<speak>"+item.name+"</speak>",
             primaryAction: [
                 {
                     "type": "SendEvent",
@@ -45,15 +50,20 @@ const displayMbeList = (handlerInput) => {
             title: mbesData.title,
             hintText: `Tell me about infosmart`,
             headerBackButton: true,
-            listItems
+            listItems,
+            count: listItems.length
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',
             version: '1.0',
             token: "launchToken",
-            document: listTemplateText,
-            datasources: generateLTDataSource(data)
+            document: textListImgTemp,
+            datasources: generateTLIDataSource(data)
         })
+    }
+    else {
+        responseBuilder
+            .speak(speechText)
     }
 
     contexts.unshift(GC.CONTEXTS.MBE_MENU);
@@ -64,7 +74,6 @@ const displayMbeList = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 

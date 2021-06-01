@@ -1,6 +1,10 @@
 const GC = require('../constants.json');
-const listTemplateText = require('../templates/list-template-text.json');
-const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
+
+//const listTemplateText = require('../templates/list-template-text.json');
+//const { generateLTDataSource } = require('../data-sources/list-temp-text-ds');
+
+const textListImgTemp = require('../templates/text-list-img-temp.json');
+const { generateTLIDataSource } = require('../data-sources/text-list-img-ds')
 
 const MainMenuHandler = (handlerInput) => {
     const { responseBuilder, attributesManager } = handlerInput;
@@ -19,8 +23,10 @@ const MainMenuHandler = (handlerInput) => {
     menuData.list.forEach( (item, i) => {
         if(i === length - 1) speechText += `and ${item.name}.`;
         else speechText += `${item.name}, `;
+
         listItems.push({
-            primaryText: item.name,
+            ordinalNumber: i+1,
+            primaryText: "<speak>"+item.name+"</speak>",
             primaryAction: [
                 {
                     "type": "SendEvent",
@@ -37,15 +43,20 @@ const MainMenuHandler = (handlerInput) => {
         let data = {
             title: menuData.title,
             hintText: 'open calendar to view Calendar of Events',
-            listItems
+            listItems,
+            count: listItems.length
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',
             version: '1.0',
             token: "launchToken",
-            document: listTemplateText,
-            datasources: generateLTDataSource(data)
+            document: textListImgTemp,
+            datasources: generateTLIDataSource(data)
         })
+    }
+    else {
+        responseBuilder
+            .speak(speechText)
     }
 
     contexts.unshift(GC.CONTEXTS.MENU_ITEM);
@@ -56,7 +67,6 @@ const MainMenuHandler = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 
