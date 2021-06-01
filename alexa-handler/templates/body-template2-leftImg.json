@@ -32,7 +32,7 @@
                     {
                         "type": "AlexaHeader",
                         "headerTitle": "${payload.bodyTemp2Data.title}",
-                        "headerBackButton": true,
+                        "headerBackButton": "${payload.bodyTemp2Data.headerBackButton ? true : false}",
                         "headerAttributionImage": "${payload.bodyTemp2Data.logoUrl}",
                         "headerSubtitle": "${payload.bodyTemp2Data.subtitle}",
                         "width": "100vw"

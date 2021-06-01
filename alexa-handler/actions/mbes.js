@@ -44,6 +44,7 @@ const displayMbeList = (handlerInput) => {
         let data = {
             title: mbesData.title,
             hintText: `Tell me about infosmart`,
+            headerBackButton: true,
             listItems
         }
         responseBuilder.addDirective({
@@ -72,7 +73,9 @@ const displayMbeList = (handlerInput) => {
 const displayMbeMember = (handlerInput, mbeName) => {
 
     const { responseBuilder, attributesManager } = handlerInput;
+
     let sessionAttributes = attributesManager.getSessionAttributes();
+    let contexts = sessionAttributes.contexts || []
 
     let mbesData = GC.DATA.MBESDATA;
     let mbeMemData = mbesData.list.find( item => item.id === mbeName);
@@ -84,6 +87,7 @@ const displayMbeMember = (handlerInput, mbeName) => {
             let data = {
                 backgroundImage: "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
                 title: mbeMemData.name,
+                headerBackButton: true,
                 image: mbeMemData.image,
                 primaryText: mbeMemData.speechText,
                 hintText: '"go back" to return back'
@@ -98,7 +102,12 @@ const displayMbeMember = (handlerInput, mbeName) => {
         }
     }
 
+    contexts.unshift(GC.CONTEXTS.MBE_MEM);
+
+    sessionAttributes.contexts = contexts
     sessionAttributes.repeatSpeech = speechText
+
+    attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
             .speak(speechText)
@@ -116,7 +125,7 @@ const getValueBySlot = (slot) => {
 
 const TellAboutHandler = (handlerInput) => {
 
-    const { responseBuilder, attributesManager, Alexa } = handlerInput;
+    const { responseBuilder, attributesManager, requestEnvelope, Alexa } = handlerInput;
     let sessionAttributes = attributesManager.getSessionAttributes();
 
     const infoTypeSlot = Alexa.getSlot(requestEnvelope, 'infoType');

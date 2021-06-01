@@ -17,6 +17,7 @@ const generateBT2DataSource = ( data ) => {
                 ]
             },
             "title": data.title || "",
+            "headerBackButton": data.headerBackButton || "",
             "subtitle": data.subtitle || "",
             "image": {
                 "contentDescription": "",

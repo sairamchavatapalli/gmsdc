@@ -2,7 +2,8 @@
     "CONTEXTS": {
         "SHOW_MENU": "show-menu",
         "MENU_ITEM": "menu-item",
-        "MBE_MENU": "mbe-menu"
+        "MBE_MENU": "mbe-menu",
+        "MBE_MEM": "mbe-mem"
     },
     "DATA": {
         "MENU_DATA": {

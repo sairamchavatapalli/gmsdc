@@ -645,7 +645,7 @@
             {
                 "type": "AlexaTextList",
                 "headerTitle": "${payload.textListData.title}",
-                "headerBackButton": true,
+                "headerBackButton": "${payload.textListData.headerBackButton ? true : false}",
                 "headerAttributionImage": "${payload.textListData.logoUrl}",
                 "hintText": "${payload.textListData.hintText}",
                 "backgroundImageSource": "${payload.textListData.backgroundImage.sources[0].url}",

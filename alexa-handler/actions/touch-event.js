@@ -1,5 +1,6 @@
 const GC = require('../constants.json')
 const intents = require('./intents');
+const { GoBackHandler } = require('./go-back');
 
 const TouchHandler = (handlerInput) => {
 
@@ -16,7 +17,8 @@ const TouchHandler = (handlerInput) => {
 
     console.log('Touch event arguments: ' + JSON.stringify(argument));
 
-    if(contexts.length > 0){
+    if(argument === "goBack") return GoBackHandler(handlerInput)
+    else if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.MENU_ITEM) return intents.displayMbeList(handlerInput);   
         else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) 

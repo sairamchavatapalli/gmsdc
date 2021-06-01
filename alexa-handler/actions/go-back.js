@@ -1,7 +1,25 @@
-const GobackHandler = (handlerInput) => {
-        
+const intents = require('./intents');
+const GC = require('../constants.json')
+
+const GoBackHandler = (handlerInput) => {
+    const { responseBuilder, attributesManager } = handlerInput;
+
+    let sessionAttributes = attributesManager.getSessionAttributes();
+    let contexts = sessionAttributes.contexts || []
+    let speechText = `Sorry, The command not available for this screen. Please try some other or say "help" for help!`;
+
+    if(contexts.length > 0){
+        let curContext = contexts[0];
+        if( curContext === GC.CONTEXTS.MBE_MENU) return intents.MainMenuHandler(handlerInput);
+        else if(curContext === GC.CONTEXTS.MBE_MEM) return intents.displayMbeList(handlerInput)
+    }
+
+    return responseBuilder
+            .speak(speechText)
+            .reprompt(speechText)
+            .getResponse()
 }
 
 module.exports = { 
-    GobackHandler 
+    GoBackHandler 
 }

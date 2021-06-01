@@ -17,6 +17,7 @@ const generateLTDataSource = (data) => {
                 ]
             },
             "title": data.title,
+            "headerBackButton": data.headerBackButton || "",
             "listItems": data.listItems,
             "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
             "hintText": hintText
