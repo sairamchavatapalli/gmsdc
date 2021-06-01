@@ -46,7 +46,7 @@
                     "name": "Six Consulting",
                     "id": "sixConsulting",
                     "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/sixConsulting.png",
-                    "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. Our work has won the respect of clients as well as several awards. Some of our clients includes WestRock, Emory Healthcare, Benjamin Moore, City of Dallas, HNTB and Carnival Corporation amongst other."
+                    "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. "
                 },
                 {
                     "name": "Pyramid",
@@ -70,7 +70,7 @@
                     "name": "V Dart",
                     "id": "vdart",
                     "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
-                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies, niche hard to find skills in Social, Mobile, Advanced Analytics, Cloud, Machine Learning, Blockchain, Cybersecurity, AI and RPA. We’ve got over 10 years of experience in deploying resources in providing innovative and dependable workforce solutions across industry domains such as Technology, BFSI, Life Sciences, CPG and Retail"
+                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies. We’ve got over 10 years of experience in deploying resources in providing innovative and dependable workforce solutions across industry domains such as Technology, BFSI, Life Sciences, CPG and Retail"
                 }
             ]
         }
