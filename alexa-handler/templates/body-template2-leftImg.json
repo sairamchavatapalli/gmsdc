@@ -10,8 +10,34 @@
         }
     ],
     "resources": [],
-    "styles": {},
-    "onMount": [],
+    "styles": {
+        "karaokeText": {
+            "values": [
+              {
+                "color": "#fafafa",
+                "fontWeight": 300
+              },
+              {
+                "when": "${state.karaoke}",
+                "color": "white",
+                "fontWeight": 700
+              },
+              {
+                "when": "${state.karaokeTarget}",
+                "color": "#ADD8E6",
+                "fontWeight": 100
+              }
+            ]
+        }
+    },
+    "onMount": [
+        {
+            "type": "SpeakItem",
+            "componentId": "Narrative",
+            "highlightMode": "line",
+            "align": "visible"
+        }
+    ],
     "graphics": {},
     "commands": {},
     "layouts": {},
@@ -65,10 +91,13 @@
                                         "item": [
                                             {
                                                 "type": "Text",
+                                                "id": "Narrative",
+                                                "speech": "${payload.bodyTemp2Data.properties.textToSpeech}",
                                                 "text": "${payload.bodyTemp2Data.textContent.primaryText.text}",
                                                 "textAlign": "left",
                                                 "textAlignVertical": "top",
-                                                "fontSize": "6vh"
+                                                "fontSize": "6vh",
+                                                "style": "karaokeText"
                                             }
                                         ],
                                         "alignItems": "start",

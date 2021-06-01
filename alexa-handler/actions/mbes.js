@@ -100,6 +100,10 @@ const displayMbeMember = (handlerInput, mbeName) => {
                 datasources: generateBT2DataSource(data)
             })
         }
+        else{
+            responseBuilder
+                .speak(speechText)
+        } 
     }
 
     contexts.unshift(GC.CONTEXTS.MBE_MEM);
@@ -110,7 +114,6 @@ const displayMbeMember = (handlerInput, mbeName) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 }

@@ -29,6 +29,10 @@ const LaunchHandler = (handlerInput) => {
             datasources: generateBT2DataSource(data)
         })
     }
+    else{
+        responseBuilder
+            .speak(speechText)
+    } 
 
     contexts.unshift(GC.CONTEXTS.SHOW_MENU);
 
@@ -38,7 +42,6 @@ const LaunchHandler = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-        .speak(speechText)
         .reprompt(repromptText)
         .getResponse();
 }

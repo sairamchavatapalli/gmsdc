@@ -1,5 +1,5 @@
 const generateBT2DataSource = ( data ) => {
-    let hintText = ''
+    let hintText = '';
     if(data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
         "bodyTemp2Data": {
@@ -36,6 +36,14 @@ const generateBT2DataSource = ( data ) => {
                     "text": data.primaryText || ""
                 }
             },
+            "properties":{
+                "text": "<speak>"+data.primaryText+"</speak>"
+            },
+            "transformers": [{
+                "transformer": "ssmlToSpeech",
+                "inputPath": "text",
+                "outputName": "textToSpeech"
+            }],
             "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
             "hintText": hintText 
         }
