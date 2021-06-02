@@ -9,7 +9,7 @@ let actionMap = new Map();
 
 actionMap.set('LaunchRequest', actions.LaunchHandler);
 actionMap.set('MainMenuIntent', actions.MainMenuHandler);
-actionMap.set('MonthsIntent', actions.EventsHandler);
+actionMap.set('EventIntent', actions.EventsHandler);
 actionMap.set('AMAZON.HelpIntent', actions.HelpHandler);
 actionMap.set('AMAZON.RepeatIntent', actions.RepeatHandler);
 actionMap.set('AMAZON.NoIntent', actions.NoHandler);

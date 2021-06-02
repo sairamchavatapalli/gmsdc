@@ -1,7 +1,7 @@
  "use strict";
 
  const express = require("express");
- const config = require("./config")();
+ require('dotenv').config()
  const adapter =  require("./alexa-handler")
  
  let app = express();
@@ -26,8 +26,8 @@
  
 //  app.use(errorHandler);
 
- app.listen(config.port, () => {
-     console.log(`Server is running on port ${config.port}`)
+ app.listen(process.env.PORT, () => {
+     console.log(`Server is running on port ${process.env.PORT}`)
  })
  
  module.exports = app;

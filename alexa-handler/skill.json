@@ -100,6 +100,61 @@
                         "open {number}",
                         "{number}"
                     ]
+                },
+                {
+                    "name": "EventIntent",
+                    "slots": [
+                        {
+                            "name": "month",
+                            "type": "AMAZON.Month"
+                        },
+                        {
+                            "name": "date",
+                            "type": "AMAZON.Ordinal"
+                        },
+                        {
+                            "name": "date_two",
+                            "type": "AMAZON.NUMBER"
+                        },
+                        {
+                            "name": "events",
+                            "type": "EVENTS"
+                        }
+                    ],
+                    "samples": [
+                        "calendar events",
+                        "take ot {events}",
+                        "{month} {date_two}",
+                        "{month} {date}",
+                        "show more description about {events}",
+                        "tell me more about {events}",
+                        "open {events}",
+                        "select {events}",
+                        "choose {events}",
+                        "{events}",
+                        "what is on the {date_two}",
+                        "show me the event on {date_two}",
+                        "show me the information for {date_two}",
+                        "take me to the event that is taking place on the {date_two}",
+                        "what is the event on {date_two} about",
+                        "what event is taking place on {month} {date}",
+                        "what event is on {month} {date}",
+                        "what event is on {date}",
+                        "what is the event on {date} about",
+                        "take me to the event that is taking place on the {date}",
+                        "show me the information for {date}",
+                        "show me the description for {date}",
+                        "tell me more about the event on {date}",
+                        "take me to the event on {date}",
+                        "show me the event on {date}",
+                        "what is on the {date}",
+                        "tell me about the event on {date} {month}",
+                        "tell me about the event on {month} {date}",
+                        "what is on {date} {month}",
+                        "what is on {month} {date}",
+                        "what is on {date} of {month}",
+                        "show me the event on {month} {date}"
+                    ]
                 }
             ],
             "types": [
@@ -181,6 +236,176 @@
                                     "v d. a. r. t.",
                                     "v. d. a. r. t."
                                 ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "EVENTS",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "GMSDC Annual Meeting"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Christmas Holiday Week"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Thanksgiving Holiday"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Graduation and Awards Ceremony"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Veteran’s Day"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Masters of the Links Golf Tournament"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Class 2021 GMPC Shark Tank Experience and New MBE Orientation"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session five & Education Forum "
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Pre-Application Informational Session and New MBE Orientation and MBEIC Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Labor Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session four and Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Spirit of Alliance Awards"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Business Opportunity Exchange and Spirit of Alliance Awards"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Application Period Closed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "MBEIC Summit and Showcase"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Executive Breakfast Series"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "July 4th Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session three and Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Memorial Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session two"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session two and Education Forum (Finance Virtual Webinar)"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Business Opportunity Exchange"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Application Period Open"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Financial Summit"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "President’s Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Supplier Development Leadership Council"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Alumni Networking"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "MLK Holiday Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": " Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Launch and Orientation and Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "New MBE Orientation"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Pre- Application Informational Session"
                             }
                         }
                     ]
