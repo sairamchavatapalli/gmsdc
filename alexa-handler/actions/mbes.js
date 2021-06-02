@@ -19,7 +19,7 @@ const displayMbeList = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = `Well, Here is the list. <break time = '0.15s'/>`;
+    let speechText = `Well, Here is the list of companies,. <break time = '0.15s'/>`;
 
     let mbesData = GC.DATA.MBESDATA;
 
@@ -51,7 +51,8 @@ const displayMbeList = (handlerInput) => {
             hintText: `Tell me about infosmart`,
             headerBackButton: true,
             listItems,
-            count: listItems.length
+            count: listItems.length,
+            listTitle: `Here is the MBEs list. Please choose one`
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',

@@ -10,6 +10,11 @@
     ],
     "onMount": [
         {
+            "type": "SpeakItem",
+            "componentId": "listTitleId",
+            "highlightMode": "line"
+        },
+        {
             "type": "SpeakList",
             "componentId": "speakableSequence",
             "align": "center",
@@ -177,6 +182,7 @@
                 "title",
                 "logo",
                 "hintText",
+                "listTitle",
                 "listData"
             ],
             "item": [
@@ -199,6 +205,15 @@
                             "headerTitle": "${title}",
                             "headerAttributionImage": "${logo}",
                             "id": "MyText"
+                        },
+                        {
+                            "type": "Text",
+                            "id": "listTitleId",
+                            "style": "karaokeText",
+                            "paddingLeft": "5vw",
+                            "paddingRight": "5vw",
+                            "text": "${listTitle}",
+                            "speech": "${payload.listTemplate1ListData.properties.listTitleSpeech}"
                         },
                         {
                             "type": "Sequence",
@@ -378,6 +393,7 @@
                 "title": "${payload.listTemplate1Metadata.title}",
                 "hintText": "${payload.listTemplate1Metadata.hintText}",
                 "logo": "${payload.listTemplate1Metadata.logoUrl}",
+                "listTitle": "${payload.listTemplate1ListData.properties.listTitle}",
                 "listData": "${payload.listTemplate1ListData.properties.listItems}"
             }
         ]
