@@ -52,6 +52,7 @@ const displayMbeList = (handlerInput) => {
             headerBackButton: true,
             listItems,
             count: listItems.length,
+            headerBackButton: true,
             listTitle: `Here is the MBEs list. Please choose one`
         }
         responseBuilder.addDirective({

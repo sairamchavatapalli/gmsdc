@@ -181,6 +181,7 @@
                 "backgroundImage",
                 "title",
                 "logo",
+                "headerBackButton",
                 "hintText",
                 "listTitle",
                 "listData"
@@ -204,6 +205,13 @@
                             "type": "AlexaHeader",
                             "headerTitle": "${title}",
                             "headerAttributionImage": "${logo}",
+                            "headerBackButton": "${headerBackButton}",
+                            "headerBackButtonCommand": {
+                                "type": "SendEvent",
+                                "arguments": [
+                                    "goBack"
+                                ]
+                            },
                             "id": "MyText"
                         },
                         {
@@ -393,6 +401,7 @@
                 "title": "${payload.listTemplate1Metadata.title}",
                 "hintText": "${payload.listTemplate1Metadata.hintText}",
                 "logo": "${payload.listTemplate1Metadata.logoUrl}",
+                "headerBackButton": "${payload.listTemplate1Metadata.headerBackButton}",
                 "listTitle": "${payload.listTemplate1ListData.properties.listTitle}",
                 "listData": "${payload.listTemplate1ListData.properties.listItems}"
             }

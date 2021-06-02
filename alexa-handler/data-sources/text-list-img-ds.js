@@ -26,7 +26,8 @@ const generateTLIDataSource = (data) => {
             },
             "title": data.title,
             "hintText": hintText,
-            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png"
+            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+            "headerBackButton": data.headerBackButton || ""
         },
         "listTemplate1ListData": {
             "type": "list",
