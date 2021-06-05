@@ -124,7 +124,6 @@ const showEventForMonth = async (handlerInput, month) => {
     sessionAttributes.repeatSpeech = speechText
 
     return responseBuilder
-            .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 }
@@ -140,7 +139,6 @@ const EventsHandler = (handlerInput) => {
     let eventName = getValueBySlot(eventSlot) || eventsData.eventName
     let date_number = Alexa.getSlotValue(requestEnvelope, 'date_number');
     let date_ordinal = Alexa.getSlotValue(requestEnvelope, 'date_ordinal');
-    console.log('check', Alexa.getSlotValue(requestEnvelope, 'month'))
     let month = Alexa.getSlotValue(requestEnvelope, 'month') || eventsData.month
 
     let finalDate = date_number || date_ordinal || eventsData.date
