@@ -6,7 +6,8 @@ const generateBT2DataSource = require('../data-sources/body-temp2-leftImg-ds')
 // const { generateLTDataSource } = require('../templates/text-list-img-temp.json');
 
 const textListImgTemp = require('../templates/text-list-img-temp.json');
-const { generateTLIDataSource } = require('../data-sources/text-list-img-ds')
+const { generateTLIDataSource } = require('../data-sources/text-list-img-ds');
+const { getValueBySlot } = require('../commonFun')
 
 
 //logo
@@ -49,7 +50,6 @@ const displayMbeList = (handlerInput) => {
         let data = {
             title: mbesData.title,
             hintText: `Tell me about infosmart`,
-            headerBackButton: true,
             listItems,
             count: listItems.length,
             headerBackButton: true,
@@ -127,14 +127,6 @@ const displayMbeMember = (handlerInput, mbeName) => {
     return responseBuilder
             .reprompt(speechText)
             .getResponse()
-}
-
-const getValueBySlot = (slot) => {
-    let value = slot.resolutions && slot.resolutions.resolutionsPerAuthority && 
-                slot.resolutions.resolutionsPerAuthority[0] && slot.resolutions.resolutionsPerAuthority[0].values
-                && slot.resolutions.resolutionsPerAuthority[0].values[0] && slot.resolutions.resolutionsPerAuthority[0].values[0].value
-                && slot.resolutions.resolutionsPerAuthority[0].values[0].value.name
-    return value
 }
 
 const TellAboutHandler = (handlerInput) => {

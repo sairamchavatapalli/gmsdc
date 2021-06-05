@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "gms",
+            "invocationName": "gmsd",
             "modelConfiguration": {
                 "fallbackIntentSensitivity": {
                     "level": "LOW"
@@ -109,51 +109,52 @@
                             "type": "AMAZON.Month"
                         },
                         {
-                            "name": "date",
+                            "name": "date_ordinal",
                             "type": "AMAZON.Ordinal"
                         },
                         {
-                            "name": "date_two",
+                            "name": "date_number",
                             "type": "AMAZON.NUMBER"
                         },
                         {
-                            "name": "events",
+                            "name": "eventName",
                             "type": "EVENTS"
                         }
                     ],
                     "samples": [
                         "calendar events",
-                        "take ot {events}",
-                        "{month} {date_two}",
-                        "{month} {date}",
-                        "show more description about {events}",
-                        "tell me more about {events}",
-                        "open {events}",
-                        "select {events}",
-                        "choose {events}",
-                        "{events}",
-                        "what is on the {date_two}",
-                        "show me the event on {date_two}",
-                        "show me the information for {date_two}",
-                        "take me to the event that is taking place on the {date_two}",
-                        "what is the event on {date_two} about",
-                        "what event is taking place on {month} {date}",
-                        "what event is on {month} {date}",
-                        "what event is on {date}",
-                        "what is the event on {date} about",
-                        "take me to the event that is taking place on the {date}",
-                        "show me the information for {date}",
-                        "show me the description for {date}",
-                        "tell me more about the event on {date}",
-                        "take me to the event on {date}",
-                        "show me the event on {date}",
-                        "what is on the {date}",
-                        "tell me about the event on {date} {month}",
-                        "tell me about the event on {month} {date}",
-                        "what is on {date} {month}",
-                        "what is on {month} {date}",
-                        "what is on {date} of {month}",
-                        "show me the event on {month} {date}"
+                        "gmsdc events",
+                        "take ot {eventName}",
+                        "{month} {date_number}",
+                        "{month} {date_ordinal}",
+                        "show more description about {eventName}",
+                        "tell me more about {eventName}",
+                        "open {eventName}",
+                        "select {eventName}",
+                        "choose {eventName}",
+                        "{eventName}",
+                        "what is on the {date_number}",
+                        "show me the event on {date_number}",
+                        "show me the information for {date_number}",
+                        "take me to the event that is taking place on the {date_number}",
+                        "what is the event on {date_number} about",
+                        "what event is taking place on {month} {date_ordinal}",
+                        "what event is on {month} {date_ordinal}",
+                        "what event is on {date_ordinal}",
+                        "what is the event on {date_ordinal} about",
+                        "take me to the event that is taking place on the {date_ordinal}",
+                        "show me the information for {date_ordinal}",
+                        "show me the description for {date_ordinal}",
+                        "tell me more about the event on {date_ordinal}",
+                        "take me to the event on {date_ordinal}",
+                        "show me the event on {date_ordinal}",
+                        "what is on the {date_ordinal}",
+                        "tell me about the event on {date_ordinal} {month}",
+                        "tell me about the event on {month} {date_ordinal}",
+                        "what is on {date_ordinal} {month}",
+                        "what is on {month} {date_ordinal}",
+                        "what is on {date_ordinal} of {month}",
+                        "show me the event on {month} {date_ordinal}"
                     ]
                 }
             ],
@@ -245,167 +246,213 @@
                     "values": [
                         {
                             "name": {
-                                "value": "GMSDC Annual Meeting"
+                                "value": "preApplicationInformationalSession",
+                                "synonyms": [
+                                    "pre application",
+                                    "ionformational session"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Christmas Holiday Week"
+                                "value": "financialSummit",
+                                "synonyms": [
+                                    "financial summit"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Thanksgiving Holiday"
+                                "value": "newMBEOrientation",
+                                "synonyms": [
+                                    "new mbe orientation",
+                                    "mbe orientation"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "GMPC Graduation and Awards Ceremony"
+                                "value": "executiveBreakfastSeries",
+                                "synonyms": [
+                                    "breakfast series",
+                                    "executive breakfast"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Veteran’s Day"
+                                "value": "lunchLearn",
+                                "synonyms": [
+                                    "lunch learn"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Masters of the Links Golf Tournament"
+                                "value": "supplierDevelopmentLeadershipCouncil",
+                                "synonyms": [
+                                    "supplier development leadership council",
+                                    "leadership council",
+                                    "development leadership council",
+                                    "supplier leadership council",
+                                    "development council",
+                                    "supplier council"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Class 2021 GMPC Shark Tank Experience and New MBE Orientation"
+                                "value": "quarterlyBusinessOpportunityExchange",
+                                "synonyms": [
+                                    "quarterly business",
+                                    "business opportunity exchange",
+                                    "quarterly opportunity exchange",
+                                    "opportunity exchange"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Reporting Session five & Education Forum "
+                                "value": "reportingSessioncII",
+                                "synonyms": [
+                                    "reporting session two"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Pre-Application Informational Session and New MBE Orientation and MBEIC Lunch and Learn"
+                                "value": "memorialDayObserved",
+                                "synonyms": [
+                                    "memorial day"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Labor Day Observed"
+                                "value": "monthlyReportingSessionMentorsandProteges",
+                                "synonyms": [
+                                    "monthly reporting",
+                                    "session mentors and proteges"
+
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Reporting Session four and Education Forum"
+                                "value": "july4thObserved",
+                                "synonyms": [
+                                    "july 4th observed "
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Spirit of Alliance Awards"
+                                "value": "virtualAfterHoursMentorsandProteges",
+                                "synonyms": [
+                                    "virtual after hours"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Business Opportunity Exchange and Spirit of Alliance Awards"
+                                "value": "spiritofAllianceAwards",
+                                "synonyms": [
+                                    "spiritof alliance awards"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "GMPC Application Period Closed"
+                                "value": "laborDayObserved",
+                                "synonyms": [
+                                    "labor day Observed"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "MBEIC Summit and Showcase"
+                                "value": "minorityBusinessOpportunityWeek",
+                                "synonyms": [
+                                    "minority business"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Executive Breakfast Series"
+                                "value": "reportingSessionIV",
+                                "synonyms": [
+                                    "reporting session four"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "July 4th Observed"
+                                "value": "virtualAfterHoursAlumniandProteges",
+                                "synonyms": [
+                                    "virtual after hours",
+                                    "alumni and proteges",
+                                    "alumni proteges"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Reporting Session three and Education Forum"
+                                "value": "veteransDay",
+                                "synonyms": [
+                                    "veterans day"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Memorial Day Observed"
+                                "value": "mastersoftheLinksGolfTournament",
+                                "synonyms": [
+                                    "masters of the Links",
+                                    "golf tournament"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Education Forum"
+                                "value": "reportingSessionV",
+                                "synonyms": [
+                                    "reporting session five",
+                                    "five Education forum"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Reporting Session two"
+                                "value": "thanksgivingHoliday",
+                                "synonyms": [
+                                    "thanks giving holiday"
+
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Reporting Session two and Education Forum (Finance Virtual Webinar)"
+                                "value": "gmsdcAnnualMeeting",
+                                "synonyms": [
+                                    "gmsdc annual meeting",
+                                    "annual meeting"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "Business Opportunity Exchange"
+                                "value": "mentorProtegeConnectionProgramGraduation",
+                                "synonyms": [
+                                    "mentor protege connection"
+                                ]
                             }
                         },
                         {
                             "name": {
-                                "value": "GMPC Application Period Open"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "Financial Summit"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "President’s Day Observed"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "Supplier Development Leadership Council"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "GMPC Alumni Networking"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "MLK Holiday Observed"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": " Lunch and Learn"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "GMPC Launch and Orientation and Lunch and Learn"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "New MBE Orientation"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "Pre- Application Informational Session"
+                                "value": "christmasHolidayWeek",
+                                "synonyms": [
+                                    "christmas Holiday"
+                                ]
                             }
                         }
                     ]

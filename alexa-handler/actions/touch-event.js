@@ -20,7 +20,10 @@ const TouchHandler = (handlerInput) => {
     if(argument === "goBack") return GoBackHandler(handlerInput)
     else if(contexts.length > 0){
         let curContext = contexts[0];
-        if( curContext === GC.CONTEXTS.MENU_ITEM) return intents.displayMbeList(handlerInput);   
+        if( curContext === GC.CONTEXTS.MENU_ITEM){
+            if("events") return intents.EventsHandler(handlerInput)
+            else if("mbe")  return intents.displayMbeList(handlerInput);
+        }    
         else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) 
     }
    

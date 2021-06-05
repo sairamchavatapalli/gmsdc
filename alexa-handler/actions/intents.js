@@ -10,7 +10,7 @@ const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes')
 
 
 module.exports = {
-    EventsHandler, MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
+    EventsHandler,  MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
     HelpHandler, LaunchHandler, TellAboutHandler, displayMbeMember, displayMbeList,
     RepeatHandler
 }

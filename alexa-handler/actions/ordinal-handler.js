@@ -5,7 +5,7 @@ const menuOrdinal = (handlerInput, number) => {
     const { responseBuilder } = handlerInput;
     let speechText = `Sorry, invalid option. Please choose valid option or say "help" for help`
     if(number === 0) speechText = `Selected Get Certified`
-    else if(number === 1) speechText =  `Selected GMSDC Events`
+    else if(number === 1) return intents.EventsHandler(handlerInput)
     else if(number === 2) speechText =  `Selected GMSDC TV`
     else if(number === 3) return intents.displayMbeList(handlerInput);
 
