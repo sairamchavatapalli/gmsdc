@@ -65,13 +65,13 @@
                     "name": "Atlanta Life",
                     "id": "atlanta",
                     "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/atlanta1.jpg",
-                    "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients to reach their financial goals through thought leadership, customized solutions, and unparalleled execution."
+                    "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients."
                 },
                 {
                     "name": "V Dart",
                     "id": "vdart",
                     "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
-                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies. We’ve got over 10 years of experience in deploying resources in providing innovative and dependable workforce solutions across industry domains such as Technology, BFSI, Life Sciences, CPG and Retail"
+                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies."
                 }
             ]
         },

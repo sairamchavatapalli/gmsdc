@@ -45,7 +45,7 @@ const MainMenuHandler = (handlerInput) => {
             hintText: 'open calendar to view Calendar of Events',
             listItems,
             count: listItems.length,
-            listTitle: `Here is the menu list. Please choose one`
+            listTitle: `Here is the main menu list. Please choose one`
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',

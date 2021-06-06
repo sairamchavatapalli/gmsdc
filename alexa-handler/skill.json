@@ -133,6 +133,10 @@
                         "select {eventName}",
                         "choose {eventName}",
                         "{eventName}",
+                        "{month}",
+                        "{date_ordinal}",
+                        "{date_number}",
+                        "back to main menu",
                         "what is on the {date_number}",
                         "show me the event on {date_number}",
                         "show me the information for {date_number}",
@@ -156,6 +160,10 @@
                         "what is on {date_ordinal} of {month}",
                         "show me the event on {month} {date_ordinal}"
                     ]
+                },
+                {
+                    "name": "AMAZON.PreviousIntent",
+                    "samples": []
                 }
             ],
             "types": [
@@ -334,7 +342,6 @@
                                 "synonyms": [
                                     "monthly reporting",
                                     "session mentors and proteges"
-
                                 ]
                             }
                         },
@@ -427,7 +434,6 @@
                                 "value": "thanksgivingHoliday",
                                 "synonyms": [
                                     "thanks giving holiday"
-
                                 ]
                             }
                         },

@@ -164,9 +164,9 @@
                                                         {
                                                             "type": "Image",
                                                             "width": "100%",
-                                                            "padding": "10px",
+                                                            "padding": "20px",
                                                             "scale": "best-fit",
-                                                            "align": "center",
+                                                            "align": "left",
                                                             "source": "https://gmsdcsai.s3.amazonaws.com/location-1132647_1280.png"
                                                         }
                                                     ]
@@ -174,7 +174,7 @@
                                                 {
                                                     "type": "Text",
                                                     "text": "${data.location}",
-                                                    "grow": 0.7,
+                                                    "grow": 0.5,
                                                     "fontWeight": "bold",
                                                     "fontSize": "4vw"
                                                 }

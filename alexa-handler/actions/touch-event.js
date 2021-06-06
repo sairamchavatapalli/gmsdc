@@ -21,8 +21,8 @@ const TouchHandler = (handlerInput) => {
     else if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.MENU_ITEM){
-            if("events") return intents.EventsHandler(handlerInput)
-            else if("mbe")  return intents.displayMbeList(handlerInput);
+            if(argument === "events") return intents.askForMonth(handlerInput)
+            else if(argument === "mbe")  return intents.displayMbeList(handlerInput);
         }    
         else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) 
     }

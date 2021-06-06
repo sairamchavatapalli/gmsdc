@@ -131,6 +131,14 @@ const showEventForMonth = async (handlerInput, month) => {
             .getResponse()
 }
 
+const askForMonth = ( handlerInput ) => {
+    let speechText = `Which month events do you want to see?`;
+    return handlerInput.responseBuilder
+            .speak(speechText)
+            .reprompt(speechText)
+            .getResponse()
+}
+
 const EventsHandler = (handlerInput) => {
     const { responseBuilder, attributesManager, requestEnvelope, Alexa } = handlerInput;
 
@@ -166,7 +174,7 @@ const EventsHandler = (handlerInput) => {
     }
     else if(month) return showEventForMonth(handlerInput, month)
     else if(finalDate) speechText = `Please provide the month`
-    else speechText = `Which months events do you want to see?`
+    else return askForMonth(handlerInput);
     return responseBuilder
             .speak(speechText)
             .reprompt(speechText)
@@ -175,5 +183,5 @@ const EventsHandler = (handlerInput) => {
 }
 
 module.exports = {
-    EventsHandler
+    EventsHandler, askForMonth
 }
