@@ -1,8 +1,8 @@
 const moment = require('moment-timezone')
 
 const GC = require('../constants.json');
-const textListImgTemp = require('../templates/text-list-img-temp.json');
-const { generateTLIDataSource } = require('../data-sources/text-list-img-ds');
+const eventListTemp = require('../templates/event-list-page.json');
+const { generateEventList } = require('../data-sources/event-list-page');
 const { getValueBySlot, getEventsFromBucket, getEventFromLocal } = require('../commonFun');
 
 let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -82,16 +82,22 @@ const showEventForMonth = async (handlerInput, month) => {
         foundList.forEach( (item, i) => {
             if(i === foundList.length - 1) speechText += `and ${item.Name}.`;
             else speechText += `${item.Name}, `;
-            listItems.push({
-                ordinalNumber: i+1,
-                primaryText: "<speak>"+item.Name+"</speak>",
-                primaryAction: [
+            let month = item.Month.slice(0, 3).toUpperCase()
+            listItems.push(
                     {
-                        "type": "SendEvent",
-                        "arguments": [item.ID, item.Month]
-                    }
-                ]
-            })
+                        day: item.Date,
+                        month: month,
+                        time: item.Time,
+                        image: item.ImageUrl,
+                        name: item.Name,
+                        location: item.Location,
+                        primaryAction: [
+                            {
+                                "type": "SendEvent",
+                                "arguments": [item.ID, item.Month]
+                            }
+                        ]
+                    })
         })
     
         speechText += ' Say event name to know more details'
@@ -100,18 +106,15 @@ const showEventForMonth = async (handlerInput, month) => {
     
         let data = {
             title: 'CALENDAR EVENTS',
-            hintText: `Say 'event name' to know more about it`,
             listItems,
-            count: listItems.length,
-            headerBackButton: true,
-            listTitle: `Here is the events list. Please choose one`
+            count: listItems.length
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',
             version: '1.0',
             token: "launchToken",
-            document: textListImgTemp,
-            datasources: generateTLIDataSource(data)
+            document: eventListTemp,
+            datasources: generateEventList(data)
         })
     }
     else {

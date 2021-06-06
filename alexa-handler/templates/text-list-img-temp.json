@@ -221,6 +221,7 @@
                             "paddingLeft": "5vw",
                             "paddingRight": "5vw",
                             "text": "${listTitle}",
+                            "textAlign": "${viewport.shape != 'round' ? 'start' : 'center'}",
                             "speech": "${payload.listTemplate1ListData.properties.listTitleSpeech}"
                         },
                         {
@@ -248,7 +249,8 @@
                         },
                         {
                             "type": "AlexaFooter",
-                            "hintText": "${hintText}"
+                            "hintText": "${hintText}",
+                            "when": "${viewport.shape != 'round'}"
                         }
                     ]
                 }

@@ -32,7 +32,7 @@ const getEventFromLocal = async () => {
   try {
     let csvFilePath = path.join(__dirname, 'gmsdc_events.csv');
     const jsonArray = await csv().fromFile(csvFilePath);
-    console.log('jsonArray', jsonArray)
+    //console.log('jsonArray', jsonArray)
     return jsonArray;
   }
   catch(err){
