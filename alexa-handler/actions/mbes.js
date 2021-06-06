@@ -20,7 +20,7 @@ const displayMbeList = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = `Well, Here is the list of companies,. <break time = '0.15s'/>`;
+    let speechText = `Well, Here are the list of companies,. <break time = '0.15s'/>`;
 
     let mbesData = GC.DATA.MBESDATA;
 
@@ -53,7 +53,7 @@ const displayMbeList = (handlerInput) => {
             listItems,
             count: listItems.length,
             headerBackButton: true,
-            listTitle: `Here is the MBEs list. Please choose one`
+            listTitle: `Here is are the list of MBE's. Please choose one`
         }
         responseBuilder.addDirective({
             type: 'Alexa.Presentation.APL.RenderDocument',

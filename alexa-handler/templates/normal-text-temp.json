@@ -1,0 +1,74 @@
+{
+    "type": "APL",
+    "version": "1.1",
+    "settings": {},
+    "theme": "dark",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.3.0"
+        }
+    ],
+    "resources": [],
+    "styles": {},
+    "onMount": [],
+    "graphics": {},
+    "commands": {},
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "width": "100vw",
+                "height": "100vh",
+                "items": [
+                    {
+                        "type": "AlexaBackground",
+                        "colorOverlay": true,
+                        "backgroundImageSource": "${payload.normalText.bgImg}}"
+                    },
+                    {
+                        "type": "AlexaHeader",
+                        "headerAttributionImage": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+                        "headerTitle": "${payload.normalText.title}",
+                        "headerBackButton": true,
+                        "headerBackButtonCommand": "${payload.normalText.headerBackButtonCommand}"
+                    },
+                    {
+                        "type": "Container",
+                        "width": "100%",
+                        "height": "${@viewportProfile == @hubLandscapeSmall ? '66%' : '70%'}",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "items": [
+                            {
+                                "type": "ScrollView",
+                                "width": "80%",
+                                "height": "70%",
+                                "item": [
+                                    {
+                                        "type": "Text",
+                                        "text": "${payload.normalText.text}",
+                                        "textAlign": "center",
+                                        "textAlignVertical": "center",
+                                        "fontSize": "5vw"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "AlexaFooter",
+                        "hintText": "${payload.normalText.hintText}",
+                        "when": "${@viewportProfile != @hubRoundSmall}"
+                    }
+                ],
+                "alignItems": "stretch",
+                "justifyContent": "start"
+            }
+        ]
+    }
+}

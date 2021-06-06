@@ -4,7 +4,8 @@
         "MENU_ITEM": "menu-item",
         "MBE_MENU": "mbe-menu",
         "MBE_MEM": "mbe-mem",
-        "EVENT_LIST": "event-list"
+        "EVENT_LIST": "event-list",
+        "EVENT_FOUND": "event-found"
     },
     "DATA": {
         "MENU_DATA": {

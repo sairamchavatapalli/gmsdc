@@ -1,7 +1,7 @@
 const intents = require('./intents');
 const GC = require('../constants.json')
 
-const GoBackHandler = (handlerInput) => {
+const GoBackHandler = (handlerInput, arguments) => {
     const { responseBuilder, attributesManager } = handlerInput;
 
     let sessionAttributes = attributesManager.getSessionAttributes();
@@ -11,7 +11,13 @@ const GoBackHandler = (handlerInput) => {
     if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.MBE_MENU) return intents.MainMenuHandler(handlerInput);
-        else if(curContext === GC.CONTEXTS.MBE_MEM) return intents.displayMbeList(handlerInput)
+        else if(curContext === GC.CONTEXTS.MBE_MEM) return intents.displayMbeList(handlerInput);
+        else if(curContext === GC.CONTEXTS.EVENT_FOUND){
+           let goBackArguments =  sessionAttributes.goBackArguments; 
+           let month = goBackArguments[0] || arguments[1] ;
+           delete sessionAttributes.goBackArguments
+           return intents.showEventForMonth(handlerInput, month);
+        }
     }
 
     return responseBuilder

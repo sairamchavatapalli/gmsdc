@@ -10,21 +10,23 @@ const TouchHandler = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     const { request } = handlerInput.requestEnvelope;
-    let argument = request.arguments[0];
+    let arguments = request.arguments;
+    let argument = arguments[0]
 
     // Test Simulator is sending JSON while device will send String
     try { argument = JSON.parse(argument); } catch (e) {}
 
     console.log('Touch event arguments: ' + JSON.stringify(argument));
 
-    if(argument === "goBack") return GoBackHandler(handlerInput)
+    if(argument === "goBack") return GoBackHandler(handlerInput, arguments)
     else if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.MENU_ITEM){
             if(argument === "events") return intents.askForMonth(handlerInput)
             else if(argument === "mbe")  return intents.displayMbeList(handlerInput);
         }    
-        else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) 
+        else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) ;
+        else if(curContext === GC.CONTEXTS.EVENT_LIST) return intents.showEventByNameAndMonth(handlerInput, arguments[0], arguments[1])
     }
    
     let speechText = `Sorry, Unable to process you input`

@@ -2,23 +2,56 @@ const moment = require('moment-timezone')
 
 const GC = require('../constants.json');
 const eventListTemp = require('../templates/event-list-page.json');
+const normalTextTemp = require('../templates/normal-text-temp.json')
+
 const { generateEventList } = require('../data-sources/event-list-page');
+const { generateNormalText } = require('../data-sources/normal-text-ds');
 const { getValueBySlot, getEventsFromBucket, getEventFromLocal } = require('../commonFun');
 
 let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
-
-
-const showEventByDateAndTime = async (handlerInput, month, date ) => {
-    const { responseBuilder } = handlerInput
+const showEventByDateAndMonth = async (handlerInput, month, date ) => {
+    const { responseBuilder, attributesManager } = handlerInput
+    let speechText = '';
+    date = date.length == 1 ? `0${date}`: date
+    let sessionAttributes = attributesManager.getSessionAttributes()
+    let contexts = sessionAttributes.contexts || []
     let eventsList = await getEventFromLocal();
     let eventFound = eventsList.find( eventData =>  eventData.Month === month && eventData.Date === date)
     if(eventFound) {
-        speechText = `Found event for the month of ${eventData.Month}`
+        let eventData = eventFound;
+        if(handlerInput.hasAplSupport){
+            let data = {
+                title: eventData.Name,
+                bgImg: eventData.ImageUrl,
+                "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+                "text": eventData.Description,
+                "headerBackButtonCommand": {
+                    "type": "SendEvent",
+                    "arguments": [
+                        "goBack",
+                        eventData.Month
+                    ]
+                }
+            }
+            responseBuilder.addDirective({
+                type: 'Alexa.Presentation.APL.RenderDocument',
+                version: '1.0',
+                token: "launchToken",
+                document: normalTextTemp,
+                datasources: generateNormalText(data)
+            })
+        }
+        contexts.unshift(GC.CONTEXTS.EVENT_FOUND)
+        sessionAttributes.contexts = contexts
+        sessionAttributes.goBackArguments = [eventData.Month]
+        speechText = `${eventData.Description}`
     }
     else {
-        speechText = `No events exist for provide month and date`
+        speechText = `No events exist for provided month and date. Try saying 'open calendar events on ${month} to see the list`;
     }
+    delete sessionAttributes.eventData
+    
     return responseBuilder
         .speak(speechText)
         .reprompt(speechText)
@@ -26,8 +59,9 @@ const showEventByDateAndTime = async (handlerInput, month, date ) => {
 }
 
 const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
-    const { responseBuilder } = handlerInput
-
+    const { responseBuilder, attributesManager } = handlerInput
+    let sessionAttributes = attributesManager.getSessionAttributes()
+    let contexts = sessionAttributes.contexts || []
     let speechText = ''
     let eventsList = await getEventFromLocal();
     let curMonth = moment().month();
@@ -44,16 +78,61 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
     if(eventFoundList.length > 0){
         if(eventFoundList.length === 1){
             let eventData = eventFoundList[0];
-            speechText = `Found event for the month of ${eventData.Month}`
+            if(handlerInput.hasAplSupport){
+                let data = {
+                    title: eventData.Name,
+                    bgImg: eventData.ImageUrl,
+                    "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+                    "text": eventData.Description,
+                    "headerBackButtonCommand": {
+                        "type": "SendEvent",
+                        "arguments": [
+                            "goBack",
+                            eventData.Month
+                        ]
+                    }
+                }
+                responseBuilder.addDirective({
+                    type: 'Alexa.Presentation.APL.RenderDocument',
+                    version: '1.0',
+                    token: "launchToken",
+                    document: normalTextTemp,
+                    datasources: generateNormalText(data)
+                })
+            }
+            speechText = `${eventData.Description}`
+            delete sessionAttributes.eventData
+            sessionAttributes.goBackArguments = [eventData.Month]
+            contexts.unshift(GC.CONTEXTS.EVENT_FOUND)
         }
         else {
-            console.log('show list of events');
-            speechText = `List of events showing`
+            speechText = `Here are the list of events matched.`;
+            let { text, dataList } = getAplEventListData(eventFoundList, true);
+            let listItems = dataList
+            speechText += text
+            speechText += 'Please Say month to select the event';
+            if(handlerInput.hasAplSupport){
+    
+                let data = {
+                    title: 'CALENDAR EVENTS',
+                    listItems,
+                    count: listItems.length
+                }
+                responseBuilder.addDirective({
+                    type: 'Alexa.Presentation.APL.RenderDocument',
+                    version: '1.0',
+                    token: "launchToken",
+                    document: eventListTemp,
+                    datasources: generateEventList(data)
+                })
+            }
+            contexts.unshift(GC.CONTEXTS.EVENT_LIST)
         }
     }
     else {
-        speechText = `No events with that name ${eventName}`
+        speechText = `Sorry, No events matched with that name ${eventName}`
     }
+    sessionAttributes.contexts = contexts
     return responseBuilder
         .speak(speechText)
         .reprompt(speechText)
@@ -67,6 +146,34 @@ const filterPastMonth = (eventList) => {
     return filteredList
 }
 
+const getAplEventListData = (list, addDateToStr) => {
+    let text = ''
+    let dataList = []
+    list.forEach( (item, i) => {
+        if(i === list.length - 1) text += `and <break time = '0.40s'/> ${item.Name}`;
+        else text += `<break time = '0.40s'/> ${item.Name}`;
+        if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
+        else text += ','
+        let month = item.Month.slice(0, 3).toUpperCase()
+        dataList.push(
+                {
+                    day: item.Date,
+                    month: month,
+                    time: item.Time,
+                    image: item.ImageUrl,
+                    name: item.Name,
+                    location: item.Location,
+                    primaryAction: [
+                        {
+                            "type": "SendEvent",
+                            "arguments": [item.ID, item.Month]
+                        }
+                    ]
+                })
+    })
+    return { text, dataList }
+}
+
 const showEventForMonth = async (handlerInput, month) => {
     const { responseBuilder, attributesManager } = handlerInput;
     let sessionAttributes = attributesManager.getSessionAttributes();
@@ -77,29 +184,10 @@ const showEventForMonth = async (handlerInput, month) => {
     let speechText = 'Sorry, There is no events for the provided month.'
     let listItems = []
     if(foundList.length > 0 ){
-        speechText = 'Here is the event list.'
-
-        foundList.forEach( (item, i) => {
-            if(i === foundList.length - 1) speechText += `and ${item.Name}.`;
-            else speechText += `${item.Name}, `;
-            let month = item.Month.slice(0, 3).toUpperCase()
-            listItems.push(
-                    {
-                        day: item.Date,
-                        month: month,
-                        time: item.Time,
-                        image: item.ImageUrl,
-                        name: item.Name,
-                        location: item.Location,
-                        primaryAction: [
-                            {
-                                "type": "SendEvent",
-                                "arguments": [item.ID, item.Month]
-                            }
-                        ]
-                    })
-        })
-    
+        speechText = `Here are the events in ${month}. `
+        let { text, dataList } = getAplEventListData(foundList);
+        listItems = dataList
+        speechText += text
         speechText += ' Say event name to know more details'
     }
     if(handlerInput.hasAplSupport){
@@ -117,22 +205,20 @@ const showEventForMonth = async (handlerInput, month) => {
             datasources: generateEventList(data)
         })
     }
-    else {
-        responseBuilder
-            .speak(speechText)
-    }
-    contexts.unshift(GC.CONTEXTS.EVENT_LIST);
+
+    contexts.unshift(GC.CONTEXTS.EVENT_LIST)
 
     sessionAttributes.contexts = contexts
     sessionAttributes.repeatSpeech = speechText
 
     return responseBuilder
+            .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 }
 
 const askForMonth = ( handlerInput ) => {
-    let speechText = `Which month events do you want to see?`;
+    let speechText = `For a breakdown of our calendar of events, please specify a month.`;
     return handlerInput.responseBuilder
             .speak(speechText)
             .reprompt(speechText)
@@ -170,7 +256,7 @@ const EventsHandler = (handlerInput) => {
     if(isPastMonth) speechText = `We can't process past months. Please provide valid month`
     else if(eventName || (month && finalDate) ){
         if(eventName) return showEventByNameAndMonth(handlerInput, eventName, month);
-        else if(month && finalDate) return showEventByDateAndTime(handlerInput, month, finalDate)
+        else if(month && finalDate) return showEventByDateAndMonth(handlerInput, month, finalDate)
     }
     else if(month) return showEventForMonth(handlerInput, month)
     else if(finalDate) speechText = `Please provide the month`
@@ -183,5 +269,5 @@ const EventsHandler = (handlerInput) => {
 }
 
 module.exports = {
-    EventsHandler, askForMonth
+    EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth
 }

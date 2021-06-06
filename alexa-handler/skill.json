@@ -124,7 +124,7 @@
                     "samples": [
                         "calendar events",
                         "gmsdc events",
-                        "take ot {eventName}",
+                        "take to {eventName}",
                         "{month} {date_number}",
                         "{month} {date_ordinal}",
                         "show more description about {eventName}",
@@ -136,7 +136,6 @@
                         "{month}",
                         "{date_ordinal}",
                         "{date_number}",
-                        "back to main menu",
                         "what is on the {date_number}",
                         "show me the event on {date_number}",
                         "show me the information for {date_number}",

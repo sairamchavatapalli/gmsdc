@@ -1,5 +1,5 @@
 const { LaunchHandler } = require('./launch-handler')
-const { EventsHandler, askForMonth } = require('./events');
+const { EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth } = require('./events');
 const { CancelAndStopHandler } = require('./cancel-stop');
 const { FallbackHandler } = require('./fallback');
 const { MainMenuHandler } = require('./main-menu');
@@ -10,7 +10,7 @@ const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes')
 
 
 module.exports = {
-    EventsHandler, askForMonth,  MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
+    EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth, MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
     HelpHandler, LaunchHandler, TellAboutHandler, displayMbeMember, displayMbeList,
     RepeatHandler
 }
