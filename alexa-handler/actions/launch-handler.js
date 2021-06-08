@@ -1,6 +1,5 @@
 const GC = require('../constants.json')
-const bodyTemp2Doc = require('../templates/body-template2-leftImg.json');
-const generateBT2DataSource = require('../data-sources/body-temp2-leftImg-ds')
+const aplResponse = require('../apl-response')
 
 
 const LaunchHandler = (handlerInput) => {
@@ -21,13 +20,7 @@ const LaunchHandler = (handlerInput) => {
             primaryText: speechText,
             hintText: repromptText
         }
-        responseBuilder.addDirective({
-            type: 'Alexa.Presentation.APL.RenderDocument',
-            version: '1.0',
-            token: "launchToken",
-            document: bodyTemp2Doc,
-            datasources: generateBT2DataSource(data)
-        })
+        aplResponse.buildBodyRes(responseBuilder, data)
     }
     else{
         responseBuilder

@@ -1,10 +1,5 @@
 const GC = require('../constants.json');
-
-//const listTemplateText = require('../templates/list-template-text.json');
-//const { generateLTDataSource } = require('../data-sources/list-temp-text-ds');
-
-const textListImgTemp = require('../templates/text-list-img-temp.json');
-const { generateTLIDataSource } = require('../data-sources/text-list-img-ds')
+const aplResponse = require('../apl-response')
 
 const MainMenuHandler = (handlerInput) => {
     const { responseBuilder, attributesManager } = handlerInput;
@@ -47,13 +42,7 @@ const MainMenuHandler = (handlerInput) => {
             count: listItems.length,
             listTitle: `Here are the main menu list. Please choose one`
         }
-        responseBuilder.addDirective({
-            type: 'Alexa.Presentation.APL.RenderDocument',
-            version: '1.0',
-            token: "launchToken",
-            document: textListImgTemp,
-            datasources: generateTLIDataSource(data)
-        })
+        aplResponse.buildListRes(responseBuilder, data)
     }
     else {
         responseBuilder

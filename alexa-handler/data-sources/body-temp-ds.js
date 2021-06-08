@@ -1,4 +1,4 @@
-const generateBT2DataSource = ( data ) => {
+const generateBodyDs = ( data ) => {
     let hintText = '';
     if(data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
@@ -51,4 +51,6 @@ const generateBT2DataSource = ( data ) => {
     return dataSources
 }
 
-module.exports = generateBT2DataSource
+module.exports = { 
+    generateBodyDs
+}

@@ -1,4 +1,4 @@
-const generateTLIDataSource = (data) => {
+const generateListDs = (data) => {
     let hintText = ''
     if (data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
@@ -55,5 +55,5 @@ const generateTLIDataSource = (data) => {
 }
 
 module.exports = {
-    generateTLIDataSource
+    generateListDs
 }

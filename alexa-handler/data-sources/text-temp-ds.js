@@ -1,4 +1,4 @@
-const generateNormalText = (data) => {
+const generateTextDs = (data) => {
     let hintText = ''
     if (data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
@@ -17,5 +17,5 @@ const generateNormalText = (data) => {
 }
 
 module.exports = {
-    generateNormalText
+    generateTextDs
 }

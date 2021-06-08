@@ -1,4 +1,4 @@
-const generateEventList = (data) => {
+const generatePageDs = (data) => {
     let hintText = ''
     if (data.hintText) hintText = `Try, "Alexa, ${data.hintText}"`
     let dataSources = {
@@ -22,5 +22,5 @@ const generateEventList = (data) => {
 }
 
 module.exports = {
-    generateEventList
+    generatePageDs
 }

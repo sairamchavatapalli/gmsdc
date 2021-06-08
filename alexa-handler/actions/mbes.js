@@ -1,18 +1,6 @@
 const GC = require('../constants.json');
-const listTemplateText = require('../templates/list-template-text.json');
-const bodyTemp2Doc = require('../templates/body-template2-leftImg.json');
-const generateBT2DataSource = require('../data-sources/body-temp2-leftImg-ds')
-// const { generateLTDataSource } = require('../data-sources/list-temp-text-ds')
-// const { generateLTDataSource } = require('../templates/text-list-img-temp.json');
-
-const textListImgTemp = require('../templates/text-list-img-temp.json');
-const { generateTLIDataSource } = require('../data-sources/text-list-img-ds');
+const aplResponse = require('../apl-response')
 const { getValueBySlot } = require('../commonFun')
-
-
-//logo
-//https://gmsdcsai.s3.amazonaws.com/mbeImages/GMSDC_LOGO.png
-
 
 const displayMbeList = (handlerInput) => {
     const { responseBuilder, attributesManager } = handlerInput;
@@ -55,13 +43,7 @@ const displayMbeList = (handlerInput) => {
             headerBackButton: true,
             listTitle: `Here is are the list of MBE's. Please choose one`
         }
-        responseBuilder.addDirective({
-            type: 'Alexa.Presentation.APL.RenderDocument',
-            version: '1.0',
-            token: "launchToken",
-            document: textListImgTemp,
-            datasources: generateTLIDataSource(data)
-        })
+        aplResponse.buildListRes(responseBuilder, data)
     }
     else {
         responseBuilder
@@ -103,13 +85,7 @@ const displayMbeMember = (handlerInput, mbeName) => {
                 primaryText: mbeMemData.speechText,
                 hintText: '"go back" to return back'
             }
-            responseBuilder.addDirective({
-                type: 'Alexa.Presentation.APL.RenderDocument',
-                version: '1.0',
-                token: "launchToken",
-                document: bodyTemp2Doc,
-                datasources: generateBT2DataSource(data)
-            })
+            aplResponse.buildBodyRes(responseBuilder, data)
         }
         else{
             responseBuilder

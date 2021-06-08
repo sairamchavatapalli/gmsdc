@@ -1,11 +1,8 @@
 const moment = require('moment-timezone')
 
 const GC = require('../constants.json');
-const eventListTemp = require('../templates/event-list-page.json');
-const normalTextTemp = require('../templates/normal-text-temp.json')
+const aplResponse = require('../apl-response')
 
-const { generateEventList } = require('../data-sources/event-list-page');
-const { generateNormalText } = require('../data-sources/normal-text-ds');
 const { getValueBySlot, getEventsFromBucket, getEventFromLocal } = require('../commonFun');
 
 let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -34,13 +31,7 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
                     ]
                 }
             }
-            responseBuilder.addDirective({
-                type: 'Alexa.Presentation.APL.RenderDocument',
-                version: '1.0',
-                token: "launchToken",
-                document: normalTextTemp,
-                datasources: generateNormalText(data)
-            })
+            aplResponse.buildTextRes(responseBuilder, data)
         }
         contexts.unshift(GC.CONTEXTS.EVENT_FOUND)
         sessionAttributes.contexts = contexts
@@ -92,13 +83,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
                         ]
                     }
                 }
-                responseBuilder.addDirective({
-                    type: 'Alexa.Presentation.APL.RenderDocument',
-                    version: '1.0',
-                    token: "launchToken",
-                    document: normalTextTemp,
-                    datasources: generateNormalText(data)
-                })
+                aplResponse.buildTextRes(responseBuilder, data)
             }
             speechText = `${eventData.Description}`
             delete sessionAttributes.eventData
@@ -118,13 +103,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
                     listItems,
                     count: listItems.length
                 }
-                responseBuilder.addDirective({
-                    type: 'Alexa.Presentation.APL.RenderDocument',
-                    version: '1.0',
-                    token: "launchToken",
-                    document: eventListTemp,
-                    datasources: generateEventList(data)
-                })
+                aplResponse.buildPageRes(responseBuilder, data)
             }
             contexts.unshift(GC.CONTEXTS.EVENT_LIST)
         }
@@ -197,13 +176,9 @@ const showEventForMonth = async (handlerInput, month) => {
             listItems,
             count: listItems.length
         }
-        responseBuilder.addDirective({
-            type: 'Alexa.Presentation.APL.RenderDocument',
-            version: '1.0',
-            token: "launchToken",
-            document: eventListTemp,
-            datasources: generateEventList(data)
-        })
+
+        aplResponse.buildPageRes(responseBuilder, data)
+       
     }
 
     contexts.unshift(GC.CONTEXTS.EVENT_LIST)
