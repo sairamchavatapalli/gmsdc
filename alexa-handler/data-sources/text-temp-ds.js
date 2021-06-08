@@ -5,7 +5,7 @@ const generateTextDs = (data) => {
         "normalText": {
             "type": "object",
             "objectId": "lt1Metadata",
-            "bgImg": data.image,
+            "bgImg": data.bgImg,
             "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
             "title": data.title,
             "text": data.text,

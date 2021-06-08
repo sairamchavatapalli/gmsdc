@@ -28,7 +28,7 @@
                     {
                         "type": "AlexaBackground",
                         "colorOverlay": true,
-                        "backgroundImageSource": "${payload.normalText.bgImg}}"
+                        "backgroundImageSource": "${payload.normalText.bgImg}"
                     },
                     {
                         "type": "AlexaHeader",

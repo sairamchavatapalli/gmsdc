@@ -118,13 +118,6 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
         .getResponse()
 }
 
-const filterPastMonth = (eventList) => {
-    let curMonth = moment().month();
-    console.log('curMonth', curMonth);
-    let filteredList = eventList.filter ( data => monthsList[data.month] <= curMonth);
-    return filteredList
-}
-
 const getAplEventListData = (list, addDateToStr) => {
     let text = ''
     let dataList = []
