@@ -11,20 +11,11 @@
  router.get("/v1/healthcheck", (req, res) => {
      res.status(200).json({ "message": "ok" });
  });
-
- //app.use("/v1/webhook", express.json());
  
  router.post("/v1/webhook", adapter.getRequestHandlers());
-//  router.post("/v1/webhook", async (req, res) => {
-//     let resilt = await handler(req, res);
-//     console.log('ressdf', resilt);
-//     res.send(res)
-//  });
+
  
  app.use("/", router);
- 
- 
-//  app.use(errorHandler);
 
  app.listen(process.env.PORT, () => {
      console.log(`Server is running on port ${process.env.PORT}`)

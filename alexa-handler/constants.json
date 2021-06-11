@@ -1,644 +1,686 @@
 {
-    "CONTEXTS": {
-        "SHOW_MENU": "show-menu",
-        "MENU_ITEM": "menu-item",
-        "MBE_MENU": "mbe-menu",
-        "MBE_MEM": "mbe-mem",
-        "EVENT_LIST": "event-list",
-        "EVENT_FOUND": "event-found"
+  "CONTEXTS": {
+    "SHOW_MENU": "show-menu",
+    "MENU_ITEM": "menu-item",
+    "MBE_MENU": "mbe-menu",
+    "MBE_MEM": "mbe-mem",
+    "EVENT_LIST": "event-list",
+    "EVENT_FOUND": "event-found"
+  },
+  "DATA": {
+    "MENU_DATA": {
+      "title": "GMSDC MENU",
+      "list": [
+        {
+          "name": "Get Certified",
+          "id": "cert"
+        },
+        {
+          "name": "GMSDC Events",
+          "id": "events"
+        },
+        {
+          "name": "GMSDC TV",
+          "id": "tv"
+        },
+        {
+          "name": "MBE Spotlight",
+          "id": "mbe"
+        }
+      ]
     },
-    "DATA": {
-        "MENU_DATA": {
-            "title": "GMSDC MENU",
-            "list": [
-                {
-                    "name": "Get Certified",
-                    "id": "cert"
-                },
-                {
-                    "name": "GMSDC Events",
-                    "id": "events"
-                },
-                {
-                    "name": "GMSDC TV",
-                    "id": "tv"
-                },
-                {
-                    "name": "MBE Spotlight",
-                    "id": "mbe"
-                }
-            ]
+    "MBESDATA": {
+      "title": "MBES",
+      "list": [
+        {
+          "name": "InfoSmart Technologies Inc.",
+          "id": "infoSmart",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/IST_logo2.png",
+          "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
         },
-        "MBESDATA": {
-            "title": "MBES",
-            "list": [
-                {
-                    "name": "InfoSmart Technologies Inc.",
-                    "id": "infoSmart",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/IST_logo2.png",
-                    "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
-                },
-                {
-                    "name": "Georgia's Own",
-                    "id": "georgia",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/georgia+own2.jpg",
-                    "speechText": "We would like to introduce Georgia's Own, a digital collection of minority business owners who represent the best of what Georgia has to offer. These companies span multiple industries from manufacturing and transportation to retail and technology."
-                },
-                {
-                    "name": "Six Consulting",
-                    "id": "sixConsulting",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/sixConsulting.png",
-                    "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. "
-                },
-                {
-                    "name": "Pyramid",
-                    "id": "pyramid",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/pyramid.jpg",
-                    "speechText": "Pyramid Consulting is global staffing and enterprise solutions company with 14 US offices and locations throughout Canada, UK, EU, and Asia. Our mission is to enable our clients to become more agile and competitive through the innovative use of technology, process and people."
-                },
-                {
-                    "name": "ACS Group",
-                    "id": "acs",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/acs.png",
-                    "speechText": "(ACS) is a global IT consulting firm based in Duluth, Georgia whose clients includes Fortune 1000 companies and the mid-market. In a span of 20 years, The ACS team encompasses more than 15,000 employees and consultants in 9 countries."
-                },
-                {
-                    "name": "Atlanta Life",
-                    "id": "atlanta",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/atlanta1.jpg",
-                    "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients."
-                },
-                {
-                    "name": "V Dart",
-                    "id": "vdart",
-                    "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
-                    "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies."
-                }
-            ]
+        {
+          "name": "Georgia's Own",
+          "id": "georgia",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/georgia+own2.jpg",
+          "speechText": "We would like to introduce Georgia's Own, a digital collection of minority business owners who represent the best of what Georgia has to offer. These companies span multiple industries from manufacturing and transportation to retail and technology."
         },
-        "EVENTS":  [
-          {
-            "Month": "april",
-            "Date": "6",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "april",
-            "Date": "7",
-            "ID": "financialSummit",
-            "Name": "Financial Summit",
-            "Time": "9:00 to 3:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The Financial Summit equips small business owners and entrepreneurs with the tools to identify best practices for business growth and financial prosperity.",
-            "Speech": "The Financial Summit equips small business owners and entrepreneurs with the tools to identify best practices for business growth and financial prosperity."
-          },
-          {
-            "Month": "april",
-            "Date": "14",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "april",
-            "Date": "21",
-            "ID": "executiveBreakfastSeries",
-            "Name": "Executive Breakfast Series",
-            "Time": "8:00 to 9:30 AM.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
-            "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
-          },
-          {
-            "Month": "may",
-            "Date": "4",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "may",
-            "Date": "5",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "may",
-            "Date": "13",
-            "ID": "lunchLearn",
-            "Name": "Lunch & Learn",
-            "Time": "11:30 AM. to 1:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
-            "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
-          },
-          {
-            "Month": "may",
-            "Date": "14",
-            "ID": "supplierdevelopmentleadershipcouncil",
-            "Name": "Supplier Development Leadership Council (SDLC)",     
-            "Time": "11:00 AM. to 1:00 p.m.",
-            "Day": "Friday",
-            "Location": "Virtual",
-            "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
-            "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
-          },
-          {
-            "Month": "may",
-            "Date": "20",
-            "ID": "quarterlyBusinessOpportunityExchange",
-            "Name": "Quarterly Business Opportunity Exchange",
-            "Time": "9:00 to 3:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",       
-            "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
-          },
-          {
-            "Month": "may",
-            "Date": "27",
-            "ID": "reportingSessionII",
-            "Name": "Reporting Session & Education Forum II",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "may",
-            "Date": "31",
-            "ID": "memorialDayObserved",
-            "Name": "Memorial Day Observed – GMSDC Office Closed",        
-            "Time": "All day",
-            "Day": "Monday",
-            "Location": "",
-            "Description": "Memorial Day Holiday",
-            "Speech": "Memorial Day Holiday"
-          },
-          {
-            "Month": "june",
-            "Date": "1",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "june",
-            "Date": "2",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "june",
-            "Date": "10",
-            "ID": "lunchLearn",
-            "Name": "Lunch & Learn",
-            "Time": "11:30 AM. to 1:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
-            "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
-          },
-          {
-            "Month": "june",
-            "Date": "28",
-            "ID": "monthlyReportingSessionMentorsandProteges",
-            "Name": "Monthly Reporting Session – Mentors and Protégés",   
-            "Time": "TBA",
-            "Day": "Monday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "july",
-            "Date": "5",
-            "ID": "july4thObserved",
-            "Name": "July 4th Observed - GMSDC Office Closed",
-            "Time": "All day",
-            "Day": "Monday",
-            "Location": "",
-            "Description": "July 4th Holiday",
-            "Speech": "July 4th Holiday"
-          },
-          {
-            "Month": "july",
-            "Date": "6",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "july",
-            "Date": "7",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "july",
-            "Date": "8",
-            "ID": "lunchLearn",
-            "Name": "Lunch & Learn",
-            "Time": "11:30 AM. to 1:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
-            "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
-          },
-          {
-            "Month": "july",
-            "Date": "21",
-            "ID": "executiveBreakfastSeries",
-            "Name": "Executive Breakfast Series",
-            "Time": "8:00 to 9:30 AM.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
-            "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
-          },
-          {
-            "Month": "july",
-            "Date": "29",
-            "ID": "virtualAfterHoursMentorsandProteges",
-            "Name": "Virtual After Hours - Mentors and Protégés",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Virtual After Hours for the Georgia Mentor Protégé Connection",
-            "Speech": "Virtual After Hours for the Georgia Mentor Protégé Connection"
-          },
-          {
-            "Month": "august",
-            "Date": "3",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "august",
-            "Date": "4",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "august",
-            "Date": "13",
-            "ID": "supplierDevelopmentLeadershipCouncil",
-            "Name": "Supplier Development Leadership Council (SDLC)",     
-            "Time": "11:00 AM. to 1:00 p.m.",
-            "Day": "Friday",
-            "Location": "Virtual",
-            "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
-            "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
-          },
-          {
-            "Month": "august",
-            "Date": "19",
-            "ID": "spiritofAllianceAwards",
-            "Name": "Spirit of Alliance Awards",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "The Spirit of Alliance Awards honor individuals, small businesses, corporate and government entities for their contributions to supplier diversity and minority business development in Georgia.",
-            "Speech": "The Spirit of Alliance Awards honor individuals, small businesses, corporate and government entities for their contributions to supplier diversity and minority business development in Georgia."
-          },
-          {
-            "Month": "august",
-            "Date": "26",
-            "ID": "monthlyReportingSessionMentorsandProteges",
-            "Name": "Monthly Reporting Session – Mentors and Protégés",   
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "august",
-            "Date": "26",
-            "ID": "virtualAfterHoursMentorsandProteges",
-            "Name": "Virtual After Hours – Mentors and Protégés",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Virtual After Hours for the Georgia Mentor Protégé Connection",
-            "Speech": "Virtual After Hours for the Georgia Mentor Protégé Connection"
-          },
-          {
-            "Month": "september",
-            "Date": "7",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "september",
-            "Date": "1",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "september",
-            "Date": "6",
-            "ID": "laborDayObserved",
-            "Name": "Labor Day Observed – GMSDC Office Closed",
-            "Time": "All day",
-            "Day": "Monday",
-            "Location": "",
-            "Description": "Labor Day Holiday",
-            "Speech": "Labor Day Holiday"
-          },
-          {
-            "Month": "september",
-            "Date": "9",
-            "ID": "lunchLearn",
-            "Name": "Lunch & Learn",
-            "Time": "11:30 AM. to 1:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
-            "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
-          },
-          {
-            "Month": "september",
-            "Date": "20-24",
-            "ID": "minorityBusinessOpportunityWeek",
-            "Name": "Minority Business Opportunity Week; Quarterly Business Opportunity Exchange",
-            "Time": "Week long",
-            "ImageUrl": "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
-            "Day": "",
-            "Location": "Virtual",
-            "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",       
-            "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
-          },
-          {
-            "Month": "september",
-            "Date": "23",
-            "ID": "reportingSessionIV",
-            "Name": "Reporting Session IV & Education Forum",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "october",
-            "Date": "5",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "october",
-            "Date": "6",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "october",
-            "Date": "7",
-            "ID": "lunchLearn",
-            "Name": "Lunch & Learn",
-            "Time": "11:30 AM. to 1:00 p.m.",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
-            "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
-          },
-          {
-            "Month": "october",
-            "Date": "20",
-            "ID": "executiveBreakfastSeries",
-            "Name": "Executive Breakfast Series",
-            "Time": "8:00 to 9:30 AM.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
-            "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
-          },
-          {
-            "Month": "october",
-            "Date": "28",
-            "ID": "virtualAfterHoursAlumniandProteges",
-            "Name": "Virtual After Hours - Alumni and Protégés",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "november",
-            "Date": "2",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "november",
-            "Date": "3",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "november",
-            "Date": "11",
-            "ID": "veteransDay",
-            "Name": "Veterans Day – GMSDC Office Closed",
-            "Time": "All day",
-            "Day": "Thursday",
-            "Location": "",
-            "Description": "Veterans Day Holiday",
-            "Speech": "Veterans Day Holiday"
-          },
-          {
-            "Month": "november",
-            "Date": "12",
-            "ID": "supplierDevelopmentLeadershipCouncil",
-            "Name": "Supplier Development Leadership Council (SDLC)",     
-            "Time": "11:00 AM. to 1:00 p.m.",
-            "Day": "Friday",
-            "Location": "Virtual",
-            "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
-            "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
-          },
-          {
-            "Month": "november",
-            "Date": "15",
-            "ID": "mastersoftheLinksGolfTournament",
-            "Name": "Masters of the Links Golf Tournament (In-Person)",   
-            "Time": "8:00 AM. to 4 p.m.",
-            "Day": "Monday",
-            "Location": "East Lake Golf Course",
-            "Description": "The GMSDC annual golf tournament at the prestigious East Lake Golf Club that convenes corporate suppliers, procurement professionals and minority business enterprises",      
-            "Speech": "The GMSDC annual golf tournament at the prestigious East Lake Golf Club that convenes corporate suppliers, procurement professionals and minority business enterprises"
-          },
-          {
-            "Month": "november",
-            "Date": "18",
-            "ID": "reportingSessionV",
-            "Name": "Reporting Session V & Education Forum",
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session"
-          },
-          {
-            "Month": "november",
-            "Date": "25-26",
-            "ID": "thanksgivingHoliday",
-            "Name": "Thanksgiving Holiday – GMSDC Office Closed",
-            "Time": "All day",
-            "Day": "",
-            "Location": "",
-            "Description": "Thanksgiving Holiday",
-            "Speech": "Thanksgiving Holiday"
-          },
-          {
-            "Month": "december",
-            "Date": "1",
-            "ID": "newMBEOrientation",
-            "Name": "New MBE Orientation",
-            "Time": "10:00 AM. to 1:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
-            "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
-          },
-          {
-            "Month": "december",
-            "Date": "2",
-            "ID": "gmsdcAnnualMeeting",
-            "Name": "GMSDC Annual Meeting",
-            "Time": "TBA",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The GMSDC Annual Meeting will highlight key accomplishments throughout the year and plans for the new year",  
-            "Speech": "The GMSDC Annual Meeting will highlight key accomplishments throughout the year and plans for the new year"        
-          },
-          {
-            "Month": "december",
-            "Date": "7",
-            "ID": "preApplicationInformationalSession",
-            "Name": "Pre-Application Informational Session",
-            "Time": "3:00 to 4:00 p.m.",
-            "Day": "Tuesday",
-            "Location": "Virtual",
-            "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",       
-            "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
-          },
-          {
-            "Month": "december",
-            "Date": "8",
-            "ID": "quarterlyBusinessOpportunityExchange",
-            "Name": "Quarterly Business Opportunity Exchange",
-            "Time": "9:00 AM. to 3:00 p.m.",
-            "Day": "Wednesday",
-            "Location": "Virtual",
-            "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",       
-            "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
-          },
-          {
-            "Month": "december",
-            "Date": "9",
-            "ID": "mentorProtegeConnectionProgramGraduation",
-            "Name": "Mentor Protégé Connection Program Graduation",       
-            "Time": "TBA",
-            "Day": "Thursday",
-            "Location": "Virtual",
-            "Description": "Georgia Mentor Protégé Connection Reporting Session and 2021 Class Graduation",
-            "Speech": "Georgia Mentor Protégé Connection Reporting Session and 2021 Class Graduation"
-          },
-          {
-            "Month": "december",
-            "Date": "22-28",
-            "ID": "christmasHolidayWeek",
-            "Name": "Christmas Holiday Week – GMSDC Office Closed",       
-            "Time": "Week long",
-            "Day": "",
-            "Location": "",
-            "Description": "Christmas Holiday",
-            "Speech": "Christmas Holiday"
-          }
-        ]      
-    }
+        {
+          "name": "Six Consulting",
+          "id": "sixConsulting",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/sixConsulting.png",
+          "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. "
+        },
+        {
+          "name": "Pyramid",
+          "id": "pyramid",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/pyramid.jpg",
+          "speechText": "Pyramid Consulting is global staffing and enterprise solutions company with 14 US offices and locations throughout Canada, UK, EU, and Asia. Our mission is to enable our clients to become more agile and competitive through the innovative use of technology, process and people."
+        },
+        {
+          "name": "ACS Group",
+          "id": "acs",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/acs.png",
+          "speechText": "(ACS) is a global IT consulting firm based in Duluth, Georgia whose clients includes Fortune 1000 companies and the mid-market. In a span of 20 years, The ACS team encompasses more than 15,000 employees and consultants in 9 countries."
+        },
+        {
+          "name": "Atlanta Life",
+          "id": "atlanta",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/atlanta1.jpg",
+          "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients."
+        },
+        {
+          "name": "V Dart",
+          "id": "vdart",
+          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
+          "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies."
+        }
+      ]
+    },
+    "EVENTS": [
+      {
+        "Month": "april",
+        "Date": "6",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "april",
+        "Date": "7",
+        "ID": "financialSummit",
+        "Name": "Financial Summit",
+        "Time": "9:00 to 3:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The Financial Summit equips small business owners and entrepreneurs with the tools to identify best practices for business growth and financial prosperity.",
+        "Speech": "The Financial Summit equips small business owners and entrepreneurs with the tools to identify best practices for business growth and financial prosperity."
+      },
+      {
+        "Month": "april",
+        "Date": "14",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "april",
+        "Date": "21",
+        "ID": "executiveBreakfastSeries",
+        "Name": "Executive Breakfast Series",
+        "Time": "8:00 to 9:30 AM.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
+        "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
+      },
+      {
+        "Month": "may",
+        "Date": "4",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "may",
+        "Date": "5",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "may",
+        "Date": "13",
+        "ID": "lunchLearn",
+        "Name": "Lunch & Learn",
+        "Time": "11:30 AM. to 1:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
+        "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
+      },
+      {
+        "Month": "may",
+        "Date": "14",
+        "ID": "supplierdevelopmentleadershipcouncil",
+        "Name": "Supplier Development Leadership Council (SDLC)",
+        "Time": "11:00 AM. to 1:00 p.m.",
+        "Day": "Friday",
+        "Location": "Virtual",
+        "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
+        "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
+      },
+      {
+        "Month": "may",
+        "Date": "20",
+        "ID": "quarterlyBusinessOpportunityExchange",
+        "Name": "Quarterly Business Opportunity Exchange",
+        "Time": "9:00 to 3:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",
+        "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
+      },
+      {
+        "Month": "may",
+        "Date": "27",
+        "ID": "reportingSessionII",
+        "Name": "Reporting Session & Education Forum II",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "may",
+        "Date": "31",
+        "ID": "memorialDayObserved",
+        "Name": "Memorial Day Observed – GMSDC Office Closed",
+        "Time": "All day",
+        "Day": "Monday",
+        "Location": "",
+        "Description": "Memorial Day Holiday",
+        "Speech": "Memorial Day Holiday"
+      },
+      {
+        "Month": "june",
+        "Date": "1",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "june",
+        "Date": "2",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "june",
+        "Date": "10",
+        "ID": "lunchLearn",
+        "Name": "Lunch & Learn",
+        "Time": "11:30 AM. to 1:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
+        "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
+      },
+      {
+        "Month": "june",
+        "Date": "28",
+        "ID": "monthlyReportingSessionMentorsandProteges",
+        "Name": "Monthly Reporting Session – Mentors and Protégés",
+        "Time": "TBA",
+        "Day": "Monday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "july",
+        "Date": "5",
+        "ID": "july4thObserved",
+        "Name": "July 4th Observed - GMSDC Office Closed",
+        "Time": "All day",
+        "Day": "Monday",
+        "Location": "",
+        "Description": "July 4th Holiday",
+        "Speech": "July 4th Holiday"
+      },
+      {
+        "Month": "july",
+        "Date": "6",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "july",
+        "Date": "7",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "july",
+        "Date": "8",
+        "ID": "lunchLearn",
+        "Name": "Lunch & Learn",
+        "Time": "11:30 AM. to 1:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
+        "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
+      },
+      {
+        "Month": "july",
+        "Date": "21",
+        "ID": "executiveBreakfastSeries",
+        "Name": "Executive Breakfast Series",
+        "Time": "8:00 to 9:30 AM.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
+        "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
+      },
+      {
+        "Month": "july",
+        "Date": "29",
+        "ID": "virtualAfterHoursMentorsandProteges",
+        "Name": "Virtual After Hours - Mentors and Protégés",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Virtual After Hours for the Georgia Mentor Protégé Connection",
+        "Speech": "Virtual After Hours for the Georgia Mentor Protégé Connection"
+      },
+      {
+        "Month": "august",
+        "Date": "3",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "august",
+        "Date": "4",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "august",
+        "Date": "13",
+        "ID": "supplierDevelopmentLeadershipCouncil",
+        "Name": "Supplier Development Leadership Council (SDLC)",
+        "Time": "11:00 AM. to 1:00 p.m.",
+        "Day": "Friday",
+        "Location": "Virtual",
+        "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
+        "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
+      },
+      {
+        "Month": "august",
+        "Date": "19",
+        "ID": "spiritofAllianceAwards",
+        "Name": "Spirit of Alliance Awards",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "The Spirit of Alliance Awards honor individuals, small businesses, corporate and government entities for their contributions to supplier diversity and minority business development in Georgia.",
+        "Speech": "The Spirit of Alliance Awards honor individuals, small businesses, corporate and government entities for their contributions to supplier diversity and minority business development in Georgia."
+      },
+      {
+        "Month": "august",
+        "Date": "26",
+        "ID": "monthlyReportingSessionMentorsandProteges",
+        "Name": "Monthly Reporting Session – Mentors and Protégés",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "august",
+        "Date": "26",
+        "ID": "virtualAfterHoursMentorsandProteges",
+        "Name": "Virtual After Hours – Mentors and Protégés",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Virtual After Hours for the Georgia Mentor Protégé Connection",
+        "Speech": "Virtual After Hours for the Georgia Mentor Protégé Connection"
+      },
+      {
+        "Month": "september",
+        "Date": "7",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "september",
+        "Date": "1",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "september",
+        "Date": "6",
+        "ID": "laborDayObserved",
+        "Name": "Labor Day Observed – GMSDC Office Closed",
+        "Time": "All day",
+        "Day": "Monday",
+        "Location": "",
+        "Description": "Labor Day Holiday",
+        "Speech": "Labor Day Holiday"
+      },
+      {
+        "Month": "september",
+        "Date": "9",
+        "ID": "lunchLearn",
+        "Name": "Lunch & Learn",
+        "Time": "11:30 AM. to 1:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
+        "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
+      },
+      {
+        "Month": "september",
+        "Date": "20-24",
+        "ID": "minorityBusinessOpportunityWeek",
+        "Name": "Minority Business Opportunity Week; Quarterly Business Opportunity Exchange",
+        "Time": "Week long",
+        "ImageUrl": "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
+        "Day": "",
+        "Location": "Virtual",
+        "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",
+        "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
+      },
+      {
+        "Month": "september",
+        "Date": "23",
+        "ID": "reportingSessionIV",
+        "Name": "Reporting Session IV & Education Forum",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "october",
+        "Date": "5",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "october",
+        "Date": "6",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "october",
+        "Date": "7",
+        "ID": "lunchLearn",
+        "Name": "Lunch & Learn",
+        "Time": "11:30 AM. to 1:00 p.m.",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "MBEIC Lunch & Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses.",
+        "Speech": "MBEIC Lunch and Learn Series is a suite of professional development seminars and workshops led by subject matter experts who provide insights into issues that impact small businesses."
+      },
+      {
+        "Month": "october",
+        "Date": "20",
+        "ID": "executiveBreakfastSeries",
+        "Name": "Executive Breakfast Series",
+        "Time": "8:00 to 9:30 AM.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business.",
+        "Speech": "The Executive Business Series provides an intimate forum for senior level minority business owners to gain insights on leadership from a seasoned corporate executive. The Executive Breakfast Series provides mission-critical advice and counsel that can significantly alter the trajectory of a small business."
+      },
+      {
+        "Month": "october",
+        "Date": "28",
+        "ID": "virtualAfterHoursAlumniandProteges",
+        "Name": "Virtual After Hours - Alumni and Protégés",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "november",
+        "Date": "2",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "november",
+        "Date": "3",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "november",
+        "Date": "11",
+        "ID": "veteransDay",
+        "Name": "Veterans Day – GMSDC Office Closed",
+        "Time": "All day",
+        "Day": "Thursday",
+        "Location": "",
+        "Description": "Veterans Day Holiday",
+        "Speech": "Veterans Day Holiday"
+      },
+      {
+        "Month": "november",
+        "Date": "12",
+        "ID": "supplierDevelopmentLeadershipCouncil",
+        "Name": "Supplier Development Leadership Council (SDLC)",
+        "Time": "11:00 AM. to 1:00 p.m.",
+        "Day": "Friday",
+        "Location": "Virtual",
+        "Description": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts",
+        "Speech": "The Supplier Development Leadership Council convenes corporate suppliers and procurement leaders to discuss and strengthen supplier diversity efforts"
+      },
+      {
+        "Month": "november",
+        "Date": "15",
+        "ID": "mastersoftheLinksGolfTournament",
+        "Name": "Masters of the Links Golf Tournament (In-Person)",
+        "Time": "8:00 AM. to 4 p.m.",
+        "Day": "Monday",
+        "Location": "East Lake Golf Course",
+        "Description": "The GMSDC annual golf tournament at the prestigious East Lake Golf Club that convenes corporate suppliers, procurement professionals and minority business enterprises",
+        "Speech": "The GMSDC annual golf tournament at the prestigious East Lake Golf Club that convenes corporate suppliers, procurement professionals and minority business enterprises"
+      },
+      {
+        "Month": "november",
+        "Date": "18",
+        "ID": "reportingSessionV",
+        "Name": "Reporting Session V & Education Forum",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session"
+      },
+      {
+        "Month": "november",
+        "Date": "25-26",
+        "ID": "thanksgivingHoliday",
+        "Name": "Thanksgiving Holiday – GMSDC Office Closed",
+        "Time": "All day",
+        "Day": "",
+        "Location": "",
+        "Description": "Thanksgiving Holiday",
+        "Speech": "Thanksgiving Holiday"
+      },
+      {
+        "Month": "december",
+        "Date": "1",
+        "ID": "newMBEOrientation",
+        "Name": "New MBE Orientation",
+        "Time": "10:00 AM. to 1:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs.",
+        "Speech": "The New MBE Orientation is a meeting for newly certifed MBEs to learn more about their certification with GMSDC. Participants will meet the GMSDC team, hear from supplier diversity professionals and seasoned MBEs."
+      },
+      {
+        "Month": "december",
+        "Date": "2",
+        "ID": "gmsdcAnnualMeeting",
+        "Name": "GMSDC Annual Meeting",
+        "Time": "TBA",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The GMSDC Annual Meeting will highlight key accomplishments throughout the year and plans for the new year",
+        "Speech": "The GMSDC Annual Meeting will highlight key accomplishments throughout the year and plans for the new year"
+      },
+      {
+        "Month": "december",
+        "Date": "7",
+        "ID": "preApplicationInformationalSession",
+        "Name": "Pre-Application Informational Session",
+        "Time": "3:00 to 4:00 p.m.",
+        "Day": "Tuesday",
+        "Location": "Virtual",
+        "Description": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month.",
+        "Speech": "The Precertification Informational Session is an informal workshop to help you learn how to complete the online certification application and the required documentation.​ This webinar call is held the First Tuesday of each month."
+      },
+      {
+        "Month": "december",
+        "Date": "8",
+        "ID": "quarterlyBusinessOpportunityExchange",
+        "Name": "Quarterly Business Opportunity Exchange",
+        "Time": "9:00 AM. to 3:00 p.m.",
+        "Day": "Wednesday",
+        "Location": "Virtual",
+        "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",
+        "Speech": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain."
+      },
+      {
+        "Month": "december",
+        "Date": "9",
+        "ID": "mentorProtegeConnectionProgramGraduation",
+        "Name": "Mentor Protégé Connection Program Graduation",
+        "Time": "TBA",
+        "Day": "Thursday",
+        "Location": "Virtual",
+        "Description": "Georgia Mentor Protégé Connection Reporting Session and 2021 Class Graduation",
+        "Speech": "Georgia Mentor Protégé Connection Reporting Session and 2021 Class Graduation"
+      },
+      {
+        "Month": "december",
+        "Date": "22-28",
+        "ID": "christmasHolidayWeek",
+        "Name": "Christmas Holiday Week – GMSDC Office Closed",
+        "Time": "Week long",
+        "Day": "",
+        "Location": "",
+        "Description": "Christmas Holiday",
+        "Speech": "Christmas Holiday"
+      }
+    ],
+    "VIDEOS": [
+      {
+        "name": "Resource Series Now corporation",
+        "ID": "resourceSeriesNowCorporation",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/Small+Business+COVID19+Resource.mkv"
+      },
+      {
+        "name": "Resource Series Invest Atlanta",
+        "ID": "resourceSeriesInvestAtlanta",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/Invest+Atlanta+President+and+CEO.mkv"
+      },
+      {
+        "name": "LTSB Crystal King",
+        "ID": "ltsbCrystalKing",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Crystal+King.mkv"
+      },
+      {
+        "name": "LTSB Tracey Grace",
+        "ID": "ltsbTraceyGrace",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Tracey+Grace.mkv"
+      },
+      {
+        "name": "LTSB Valerie Nesbitt",
+        "ID": "ltsbValerieNesbitt",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Valerie+Nesbitt.mkv"
+      },
+      {
+        "name": "LTSB with Angela Williams",
+        "ID": "ltsbWithAngelaWilliams",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Angela+Williams.mkv"
+      },
+      {
+        "name": "LTSB with Chondra Webster Meyers",
+        "ID": "ltsbWithChondraWebsterMeyers",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Chondra+Webster+Meyers.mkv"
+      },
+      {
+        "name": "LTSB with Calvin McCoy",
+        "ID": "ltsbWithCalvinMcCoy",
+        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Calvin+McCoy.mkv"
+      }
+    ]
+  }
 }

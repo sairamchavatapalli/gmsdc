@@ -161,6 +161,35 @@
                     ]
                 },
                 {
+                    "name": "GmsdcTvIntent",
+                    "slots": [
+                        {
+                            "name": "video",
+                            "type": "VIDEOS"
+                        }
+                    ],
+                    "samples": [
+                        "what audio are available",
+                        "show me all audios",
+                        "show me available audios",
+                        "do you have any videos",
+                        "start audio {video}",
+                        "play audio {video}",
+                        "{video}",
+                        "GMSDC videos",
+                        "show GMSDC TV",
+                        "open GMSDC TV",
+                        "select G. M. S. D. C.  T. V.",
+                        "open G. M. S. D. C.  T. V.",
+                        "show all videos",
+                        "G. M. S. D. C. T. V.",
+                        "show me available videos",
+                        "open {video}",
+                        "start {video}",
+                        "play {video}"
+                    ]
+                },
+                {
                     "name": "AMAZON.PreviousIntent",
                     "samples": []
                 }
@@ -458,6 +487,75 @@
                                 "value": "christmasHolidayWeek",
                                 "synonyms": [
                                     "christmas Holiday"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "VIDEOS",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "resourceSeriesNowCorporation",
+                                "synonyms": [
+                                    "now corporation"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "resourceSeriesInvestAtlanta",
+                                "synonyms": [
+                                    "invest atlanta"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbCrystalKing",
+                                "synonyms": [
+                                    "crystal king"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbTraceyGrace",
+                                "synonyms": [
+                                    "tracey grace"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbValerieNesbitt",
+                                "synonyms": [
+                                    "valerie nesbitt"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbWithChondraWebsterMeyers",
+                                "synonyms": [
+                                    "chondra webster meyers"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbWithCalvinMcCoy",
+                                "synonyms": [
+                                    "calvin mcCoy"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ltsbWithAngelaWilliams",
+                                "synonyms": [
+                                    "angela williams"
                                 ]
                             }
                         }

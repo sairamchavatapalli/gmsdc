@@ -11,6 +11,10 @@ AWS.config.update(SESConfig);
 
 const S3 = new AWS.S3();
 
+console.log('process.env.S3_BUCKET', process.env.S3_BUCKET);
+console.log('process.env.S3_KEY', process.env.S3_KEY)
+console.log('process.env.ENV_TYPE', process.env.ENV_TYPE)
+
 const params = {
   Bucket: process.env.S3_BUCKET,
   Key: process.env.S3_KEY

@@ -71,7 +71,7 @@ const ErrorHandler = {
     }
 };
 
-const skill = Alexa.SkillBuilders.custom()
+let skill = Alexa.SkillBuilders.custom()
     .addRequestHandlers(
         LaunchRequestHandler,
         IntentRequestHandler,
@@ -85,51 +85,13 @@ const skill = Alexa.SkillBuilders.custom()
         interceptors.hasAplSupportInterceptor)
     .addResponseInterceptors(
         interceptors.LoggingResponseInterceptor)
-    .create();
+    
 
-const adapter = new ExpressAdapter(skill, false, false);
-
-module.exports = adapter
-
-//let skill;	
-
-// exports.handler = async function (event, context) {
-
-//   if (!skill) {
-//     skill = Alexa.SkillBuilders.custom()
-// 			.addRequestHandlers(
-// 					LaunchRequestHandler,
-// 					IntentRequestHandler,
-// 					SessionEndedRequestHandler)
-// 			.addErrorHandlers(
-// 					ErrorHandler)
-// 			.addRequestInterceptors(
-// 					interceptors.LoggingRequestInterceptor,
-// 					interceptors.LocalisationRequestInterceptor,
-// 					interceptors.hasAplSupportInterceptor)
-// 			.addResponseInterceptors(
-// 					interceptors.LoggingResponseInterceptor)
-//       .create();
-//   }
-
-//   const response = await skill.invoke(event.body, context);
-//   console.log(`RESPONSE++++${JSON.stringify(response)}`);
-
-//   return response;
-// };
-
-
-// module.exports.handler = Alexa.SkillBuilders.custom()
-//     .addRequestHandlers(
-//         LaunchRequestHandler,
-//         IntentRequestHandler,
-//         SessionEndedRequestHandler)
-//     .addErrorHandlers(
-//         ErrorHandler)
-//     .addRequestInterceptors(
-//         interceptors.LoggingRequestInterceptor,
-//         // interceptors.LocalisationRequestInterceptor,
-//         interceptors.hasAplSupportInterceptor)
-//     .addResponseInterceptors(
-//         interceptors.LoggingResponseInterceptor)
-//     .lambda()
+if(process.env.ENV_TYPE === 'local'){
+    skill = skill.create();
+    const adapter = new ExpressAdapter(skill, false, false);
+    module.exports = adapter
+}
+else {
+    module.exports.handler = skill.lambda()
+}
