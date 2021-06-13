@@ -5,7 +5,9 @@
     "MBE_MENU": "mbe-menu",
     "MBE_MEM": "mbe-mem",
     "EVENT_LIST": "event-list",
-    "EVENT_FOUND": "event-found"
+    "EVENT_FOUND": "event-found",
+    "VIDEO_DATA": "video-data",
+    "VIDEOS_LIST": "videos-list"
   },
   "DATA": {
     "MENU_DATA": {
@@ -424,7 +426,7 @@
         "ID": "minorityBusinessOpportunityWeek",
         "Name": "Minority Business Opportunity Week; Quarterly Business Opportunity Exchange",
         "Time": "Week long",
-        "ImageUrl": "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
+        "ImagevideoUrl": "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
         "Day": "",
         "Location": "Virtual",
         "Description": "The Business Opportunity Exchange is a one-of-a-kind conference to promote, increase, and improve the participation of diverse businesses in the global supply chain.",
@@ -642,44 +644,95 @@
     ],
     "VIDEOS": [
       {
-        "name": "Resource Series Now corporation",
-        "ID": "resourceSeriesNowCorporation",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/Small+Business+COVID19+Resource.mkv"
+        "name": "2019 BOE Accenture",
+        "ID": "boeAccenture",
+        "imgUrl": "https://i.ytimg.com/vi/1DfRbirr7og/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDkyVshZnVJRMZTunRLhqqQ8RTj0w",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/2019+BOE+Accenture.mp4",
+        "date": "10-03-2019"
       },
       {
-        "name": "Resource Series Invest Atlanta",
-        "ID": "resourceSeriesInvestAtlanta",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/Invest+Atlanta+President+and+CEO.mkv"
+        "name": "2019 Spirit of Alliance Awards Nominations",
+        "ID": "spiritOfAllianceAwardsNominations",
+        "imgUrl": "https://i.ytimg.com/vi/-MV658vUDRE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDDOuHbIRQ6L3qF-y5VIjfWsfLeyQ",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/2019+Spirit+of+Alliance+Awards+Nominations.mp4",
+        "date": "24-03-2020"
+      },
+      {
+        "name": "2021 Opportunity Reimagined",
+        "ID": "opportunityReimagined",
+        "imgUrl": "https://i.ytimg.com/vi/u81DFs8mQ-8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD0zhtbLc_DZOhXtu-JB2xvTjftlA",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/2021+Opportunity+Reimagined.mp4",
+        "date": "21-01-2021"
+      },
+      {
+        "name": "Chairman's Night of Giving 2019",
+        "ID": "chairmansNightofGiving",
+        "imgUrl": "https://i.ytimg.com/vi/sFZuLakSGis/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAclsme7UMBIPwGL_ZDT8Ih4GaA5A",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/Chairman's+Night+of+Giving+2019.mp4",
+        "date": "13-08-2019"
+      },
+      {
+        "name": "GMSDC Diamond and Denim Fashion Show",
+        "ID": "diamondAndDenimFashionShow",
+        "imgUrl": "https://i.ytimg.com/vi/xO780ojPdDg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC1PciJVxQK0qiebhBPLraq9rQTzg",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/GMSDC+Diamond+and+Denim+Fashion+Show.mp4",
+        "date": "06-08-2019"
+      },
+      {
+        "name": "GMSDC State of the Council",
+        "ID": "stateOfTheCouncil",
+        "imgUrl": "https://i.ytimg.com/vi/07iBi2nISjc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGjcBOGigbE24VsrB9lu7Xr1ZYCA",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/GMSDC+State+of+the+Council.mp4",
+        "date": "18-03-2014"
+      },
+      {
+        "name": "Resource Series Now corporation",
+        "ID": "resourceSeriesNowCorporation",
+        "imgUrl": "https://i.ytimg.com/vi/fAAvFW3zRao/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDVJI3hVtAnUd4QLUQYptkZM9_6fQ",
+        "videoUrl": "https://www.tesla.com/ns_videos/ownership/model3/Model3_Features_AutoPilot.mp4",
+        "date": "10-03-2021"
       },
       {
         "name": "LTSB Crystal King",
         "ID": "ltsbCrystalKing",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Crystal+King.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/JnElrzs2qEU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDpPFO6Ai9UqYfPz4aTfM3YGuPrfg",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Crystal+King.mkv",
+        "date": "22-06-2019"
       },
       {
         "name": "LTSB Tracey Grace",
         "ID": "ltsbTraceyGrace",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Tracey+Grace.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/RI8D0mTDuEk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCaSp_dUJ8BpwEQ7rW7cg-8cAdk4Q",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Tracey+Grace.mkv",
+        "date": "22-08-2020"
       },
       {
         "name": "LTSB Valerie Nesbitt",
         "ID": "ltsbValerieNesbitt",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Valerie+Nesbitt.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/YCfi1VIP-n0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLANjrB1Xi1jYql8YLb0Y-WldXo3_w",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Valerie+Nesbitt.mkv",
+        "date": "12-06-2020"
       },
       {
         "name": "LTSB with Angela Williams",
         "ID": "ltsbWithAngelaWilliams",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Angela+Williams.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/D0N5QvBo4WI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD1l3oWCx9MbrlvlC6YOE72vf-buA",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Angela+Williams.mkv",
+        "date": "13-01-2018"
       },
       {
         "name": "LTSB with Chondra Webster Meyers",
         "ID": "ltsbWithChondraWebsterMeyers",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Chondra+Webster+Meyers.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/8IBvNiYFdfY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDE3RtUJWNzx3flDF5whVSuOyPf0Q",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Chondra+Webster+Meyers.mkv",
+        "date": "22-06-2020"
       },
       {
         "name": "LTSB with Calvin McCoy",
         "ID": "ltsbWithCalvinMcCoy",
-        "url": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Calvin+McCoy.mkv"
+        "imgUrl": "https://i.ytimg.com/vi/T7o0k15pJGk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDYnnncqxGFdUrVh8DqPhXbz7JBpg",
+        "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Calvin+McCoy.mkv",
+        "date": "13-06-2021"
       }
     ]
   }

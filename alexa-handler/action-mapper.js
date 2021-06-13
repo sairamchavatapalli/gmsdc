@@ -18,6 +18,7 @@ actionMap.set('AMAZON.FallbackIntent', actions.FallbackHandler);
 actionMap.set('Alexa.Presentation.APL.UserEvent', TouchHandler)
 actionMap.set('TellAboutIntent', actions.TellAboutHandler);
 actionMap.set('OrdinalIntent', OrdinalHandler);
-actionMap.set('AMAZON.PreviousIntent', GoBackHandler)
+actionMap.set('AMAZON.PreviousIntent', GoBackHandler);
+actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler)
 
 module.exports = actionMap

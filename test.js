@@ -1,9 +1,7 @@
-let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const moment = require('moment-timezone')
+var a = moment()
+var b = moment("13-06-2019", "DD-MM-YYYY")
 
-// let curMonth = 5
-// console.log('index', monthsList.indexOf['april'])
-// console.log( curMonth <= monthsList.indexOf['december'])
-
-//var fruits = ["Banana", "Orange", "Apple", "Mango"];
-var a = monthsList.indexOf('april');
 console.log('a', a)
+console.log('b', b)
+console.log('a', a.diff(b, 'years'))

@@ -2,11 +2,15 @@ const listTemplate = require('./templates/list-template.json');
 const pageTemplate = require('./templates/page-template.json');
 const textTemplate = require('./templates/text-template.json');
 const bodyTemplate = require('./templates/body-template.json');
+const gridTemplate = require('./templates/grid-template.json');
+const videoTemplate = require('./templates/video-template.json');
 
 const { generatePageDs } = require('./data-sources/page-temp-ds');
 const { generateTextDs } = require('./data-sources/text-temp-ds');
 const { generateBodyDs } = require('./data-sources/body-temp-ds');
-const { generateListDs } = require('./data-sources/list-temp-ds')
+const { generateListDs } = require('./data-sources/list-temp-ds');
+const { generateGridDs } = require('./data-sources/grid-temp-ds');
+const { generateVideoDs } = require('./data-sources/video-temp-ds')
 
 const buildPageRes = (responseBuilder, data,  token = "launchToken") => {
     responseBuilder.addDirective({
@@ -48,7 +52,27 @@ const buildBodyRes = (responseBuilder, data, token = "launchToken") => {
     })
 }
 
+const buildGridRes = (responseBuilder, data, token = "launchToken") => {
+    responseBuilder.addDirective({
+        type: 'Alexa.Presentation.APL.RenderDocument',
+        version: '1.0',
+        token: token,
+        document: gridTemplate,
+        datasources: generateGridDs(data)
+    })
+}
+
+const buildVideoRes = (responseBuilder, data, token = "launchToken") => {
+    responseBuilder.addDirective({
+        type: 'Alexa.Presentation.APL.RenderDocument',
+        version: '1.0',
+        token: token,
+        document: videoTemplate,
+        datasources: generateVideoDs(data)
+    })
+}
+
 
 module.exports = {
-    buildBodyRes, buildListRes, buildPageRes, buildTextRes
+    buildBodyRes, buildListRes, buildPageRes, buildTextRes, buildGridRes, buildVideoRes
 }

@@ -497,6 +497,58 @@
                     "values": [
                         {
                             "name": {
+                                "value": "boeAccenture", 
+                                "synonyms": [
+                                    "boe accenture"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "spiritOfAllianceAwardsNominations",
+                                "synonyms": [
+                                    "spirit of alliance",
+                                    "alliance awards nominations"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "opportunityReimagined",
+                                "synonyms": [
+                                    "opportunity reimagined"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "chairmansNightofGiving",
+                                "synonyms": [
+                                    "chairman's night",
+                                    "night of giving"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "diamondAndDenimFashionShow",
+                                "synonyms": [
+                                    "diamond and denim",
+                                    "denim fashion show"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "stateOfTheCouncil",
+                                "synonyms": [
+                                    "state of the council",
+                                    "state council"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
                                 "value": "resourceSeriesNowCorporation",
                                 "synonyms": [
                                     "now corporation"

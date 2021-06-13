@@ -24,9 +24,11 @@ const TouchHandler = (handlerInput) => {
         if( curContext === GC.CONTEXTS.MENU_ITEM){
             if(argument === "events") return intents.askForMonth(handlerInput)
             else if(argument === "mbe")  return intents.displayMbeList(handlerInput);
+            else if(argument === 'tv') return intents.displayVideosList(handlerInput);
         }    
         else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) ;
         else if(curContext === GC.CONTEXTS.EVENT_LIST) return intents.showEventByNameAndMonth(handlerInput, arguments[0], arguments[1])
+        else if(curContext === GC.CONTEXTS.VIDEOS_LIST) return intents.playVideo(handlerInput, argument);
     }
    
     let speechText = `Sorry, Unable to process you input`
