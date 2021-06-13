@@ -1,14 +1,7 @@
 const CancelAndStopHandler = (handlerInput) => {
-    const speakOutput = "Thank you for using GMSDC. Have a nice day!";
-
-    if(!EventsHandler.supportsAPL(handlerInput)){
-        handlerInput.responseBuilder
-        .addAudioPlayerClearQueueDirective('CLEAR_ALL')
-        .addAudioPlayerStopDirective();
-    }
-
+    let speechText = "Thank you for using GMSDC. Have a nice day!";
     return handlerInput.responseBuilder
-        .speak(speakOutput)
+        .speak(speechText)
         .withShouldEndSession(true)
         .getResponse();
 }

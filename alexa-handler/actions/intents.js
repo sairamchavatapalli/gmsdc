@@ -7,11 +7,13 @@ const { NoHandler } = require('./no-handler');
 const { HelpHandler } = require('./help');
 const { RepeatHandler } = require('./repeat');
 const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes');
-const { GmsdcTvHandler, playVideo, displayVideosList } = require('./gmsdc-tv')
+const { GmsdcTvHandler, playVideo, displayVideosList, ResumeVideoHandler,
+         PauseVideoHandler, StartOverVideoHandler, PreviousVideoHandler, NextVideoHandler, handlePreviousNextVideo } = require('./gmsdc-tv')
 
 
 module.exports = {
     EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth, MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
     HelpHandler, LaunchHandler, TellAboutHandler, displayMbeMember, displayMbeList,
-    RepeatHandler, GmsdcTvHandler, playVideo, displayVideosList
+    RepeatHandler, GmsdcTvHandler, playVideo, displayVideosList, ResumeVideoHandler,
+    PauseVideoHandler, StartOverVideoHandler, PreviousVideoHandler, NextVideoHandler, handlePreviousNextVideo
 }

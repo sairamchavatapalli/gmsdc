@@ -19,7 +19,8 @@ const playVideo = (handlerInput, video) => {
                 videoUrl: videoFound.videoUrl,
                 videoID: videoFound.ID
             }
-            aplResponse.buildVideoRes(responseBuilder, data)
+            aplResponse.buildVideoRes(responseBuilder, data);
+            sessionAttributes.curVideoId = videoFound.ID
         }
         else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
     }
@@ -63,7 +64,7 @@ const displayVideosList = (handlerInput) => {
             listItems
         }
         aplResponse.buildGridRes(responseBuilder, data);
-        speechText = `Here are the gmsdc videos. Try saying "play ${listItems[0].primaryText}" Or select a video to play.`
+        speechText = `Here are the gmsdc videos. Try saying "play ${listItems[0].primaryText}" Or, select a video to play.`
     }
     contexts.unshift(GC.CONTEXTS.VIDEOS_LIST)        
     sessionAttributes.contexts = contexts
@@ -71,6 +72,22 @@ const displayVideosList = (handlerInput) => {
             .speak(speechText)
             .reprompt(speechText)
             .getResponse()
+}
+
+const handlePreviousNextVideo = (handlerInput, curVideoId, type) => {
+    let videoList = GC.DATA.VIDEOS;
+    let index = videoList.findIndex( item => item.ID === curVideoId);
+    let playVideoIndex = 0
+    if(type === 'nextVideo'){
+        //IF video is last, direct it to first otherwise increment one to play next
+        playVideoIndex = videoList.length-1 === index ? 0 : index + 1
+    }
+    else if(type === 'previousVideo'){
+        //IF video is first, direct it to last otherwise decrement one to play previous
+        playVideoIndex = index === 0 ? videoList.length-1 : index - 1
+    }
+    let playableVideo = videoList[playVideoIndex]
+    return playVideo(handlerInput, playableVideo.ID)
 }
 
 const GmsdcTvHandler = (handlerInput) => {
@@ -83,8 +100,94 @@ const GmsdcTvHandler = (handlerInput) => {
     else return displayVideosList(handlerInput)
 }
 
+const PauseVideoHandler = (handlerInput) => {
+    return handlerInput.responseBuilder
+            .addDirective({
+                "type": "Alexa.Presentation.APL.ExecuteCommands",
+                "token": "videoplayer",    
+                "commands": [
+                    {
+                        "type": "ControlMedia",
+                        "componentId": "videoPlayer",
+                        "command": "pause"
+                    }
+                ]
+            }) 
+            .getResponse();
+}
+
+const ResumeVideoHandler = (handlerInput) => {
+    return handlerInput.responseBuilder
+        .addDirective({
+                "type": "Alexa.Presentation.APL.ExecuteCommands",
+                "token": "videoplayer",    
+                "commands": [
+                    {
+                        "type": "ControlMedia",
+                        "componentId": "videoPlayer",
+                        "command": "play"
+                    },
+                    {
+                        "type": "showOverlayShortly"
+                    }
+                ]
+        })
+        .getResponse()
+}
+
+const NextVideoHandler = (handlerInput) => {
+    let { responseBuilder, attributesManager } = handlerInput;
+    let sessionAttributes = attributesManager.getSessionAttributes();
+    let curVideoId = sessionAttributes.curVideoId
+    let speechText = `Sorry, unhandled request. Please say "open main menu" to see the menu.`
+    if(curVideoId) return handlePreviousNextVideo(handlerInput, curVideoId, "nextVideo");
+    return responseBuilder
+        .speak(speechText)
+        .reprompt(speechText)
+        .getResponse()
+}
+
+const PreviousVideoHandler = (handlerInput) => {
+    let { responseBuilder, attributesManager } = handlerInput;
+    let sessionAttributes = attributesManager.getSessionAttributes();
+    let curVideoId = sessionAttributes.curVideoId
+    let speechText = `Sorry, unhandled request. Please say "open main menu" to see the menu.`
+    if(curVideoId) return handlePreviousNextVideo(handlerInput, curVideoId, "previousVideo");
+    return responseBuilder
+        .speak(speechText)
+        .reprompt(speechText)
+        .getResponse()
+}
+
+const StartOverVideoHandler = (handlerInput) => {
+    return handlerInput.responseBuilder
+        .addDirective({
+            "type": "Alexa.Presentation.APL.ExecuteCommands",
+            "token": "videoplayer",    
+            "commands": [
+                {
+                    "type": "ControlMedia",
+                    "componentId": "videoPlayer",
+                    "command": "rewind"
+                },
+                // On FireTV Stick 4K, "rewind" does not autoplay
+                {
+                    "type": "ControlMedia",
+                    "componentId": "videoPlayer",
+                    "command": "play"
+                },
+                {
+                    "type": "showOverlayShortly"
+                }
+            ]
+        })
+        .getResponse()
+}
+
 module.exports = {
-    GmsdcTvHandler, displayVideosList, playVideo
+    GmsdcTvHandler, displayVideosList, playVideo,
+    ResumeVideoHandler, PauseVideoHandler, StartOverVideoHandler,
+    NextVideoHandler, PreviousVideoHandler, handlePreviousNextVideo
 }
 
     

@@ -190,9 +190,7 @@
                                 "onEnd": [
                                     {
                                         "type": "SendEvent",
-                                        "arguments": [
-                                            "trackIndex: ${event.trackIndex}, trackCount: ${event.trackCount}, currentTime: ${event.currentTime}, duration: ${event.duration}, paused: ${event.paused}, ended: ${event.ended}"
-                                        ]
+                                        "arguments": ["endVideo"]
                                     }
                                 ]
                             }

@@ -21,6 +21,26 @@
                     "samples": []
                 },
                 {
+                    "name": "AMAZON.NextIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.PreviousIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.PauseIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.ResumeIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.StartOverIntent",
+                    "samples": []
+                },
+                {
                     "name": "AMAZON.NavigateHomeIntent",
                     "samples": []
                 },
@@ -39,6 +59,14 @@
                 {
                     "name": "AMAZON.RepeatIntent",
                     "samples": []
+                },
+                {
+                    "name": "GoBackIntent",
+                    "samples": [
+                        "go back",
+                        "back to previous intent",
+                        "previous intent"
+                    ]
                 },
                 {
                     "name": "MainMenuIntent",
@@ -188,10 +216,6 @@
                         "start {video}",
                         "play {video}"
                     ]
-                },
-                {
-                    "name": "AMAZON.PreviousIntent",
-                    "samples": []
                 }
             ],
             "types": [

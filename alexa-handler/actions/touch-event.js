@@ -11,7 +11,8 @@ const TouchHandler = (handlerInput) => {
 
     const { request } = handlerInput.requestEnvelope;
     let arguments = request.arguments;
-    let argument = arguments[0]
+    let argument = arguments[0];
+    let speechText = `Sorry, Unable to process you input`
 
     // Test Simulator is sending JSON while device will send String
     try { argument = JSON.parse(argument); } catch (e) {}
@@ -29,9 +30,13 @@ const TouchHandler = (handlerInput) => {
         else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) ;
         else if(curContext === GC.CONTEXTS.EVENT_LIST) return intents.showEventByNameAndMonth(handlerInput, arguments[0], arguments[1])
         else if(curContext === GC.CONTEXTS.VIDEOS_LIST) return intents.playVideo(handlerInput, argument);
+        else if(curContext === GC.CONTEXTS.VIDEO_DATA){
+            let type = arguments[0];
+            let curVideoId = arguments[1];
+            if(type === "nextVideo" || type === "previousVideo") return intents.handlePreviousNextVideo(handlerInput, curVideoId, type)
+            else if(type === "endVideo") speechText = `You can say "play next video" to play next or say "go back" to return back. What else do you want to next?`
+        }
     }
-   
-    let speechText = `Sorry, Unable to process you input`
 
     return responseBuilder
         .speak(speechText)

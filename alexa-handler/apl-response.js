@@ -62,7 +62,7 @@ const buildGridRes = (responseBuilder, data, token = "launchToken") => {
     })
 }
 
-const buildVideoRes = (responseBuilder, data, token = "launchToken") => {
+const buildVideoRes = (responseBuilder, data, token = "videoplayer") => {
     responseBuilder.addDirective({
         type: 'Alexa.Presentation.APL.RenderDocument',
         version: '1.0',

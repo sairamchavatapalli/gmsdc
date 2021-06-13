@@ -10,15 +10,22 @@ let actionMap = new Map();
 actionMap.set('LaunchRequest', actions.LaunchHandler);
 actionMap.set('MainMenuIntent', actions.MainMenuHandler);
 actionMap.set('EventIntent', actions.EventsHandler);
+actionMap.set('TellAboutIntent', actions.TellAboutHandler);
+actionMap.set('OrdinalIntent', OrdinalHandler);
+actionMap.set('GoBackIntent', GoBackHandler);
+actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler);
+actionMap.set('AMAZON.NextIntent', actions.NextVideoHandler)
+actionMap.set('AMAZON.PreviousIntent', actions.PreviousVideoHandler);
+actionMap.set('AMAZON.PauseIntent', actions.PauseVideoHandler);
+actionMap.set('AMAZON.ResumeIntent', actions.ResumeVideoHandler);
+actionMap.set('AMAZON.StartOverIntent', actions.StartOverVideoHandler);
+actionMap.set('AMAZON.CancelIntent', actions.CancelAndStopHandler);
+actionMap.set('AMAZON.StopIntent', actions.CancelAndStopHandler);
 actionMap.set('AMAZON.HelpIntent', actions.HelpHandler);
 actionMap.set('AMAZON.RepeatIntent', actions.RepeatHandler);
 actionMap.set('AMAZON.NoIntent', actions.NoHandler);
 actionMap.set('AMAZON.YesIntent', YesHandler);
 actionMap.set('AMAZON.FallbackIntent', actions.FallbackHandler);
 actionMap.set('Alexa.Presentation.APL.UserEvent', TouchHandler)
-actionMap.set('TellAboutIntent', actions.TellAboutHandler);
-actionMap.set('OrdinalIntent', OrdinalHandler);
-actionMap.set('AMAZON.PreviousIntent', GoBackHandler);
-actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler)
 
 module.exports = actionMap
