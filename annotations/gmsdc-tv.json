@@ -1,0 +1,36 @@
+{
+    "data": [
+      {
+        "inputs": {
+          "utterance": "do you have any videos"
+        },
+        "expected": [
+          {
+            "intent": {
+              "name": "GmsdcTvIntent"
+            }
+          }
+        ]
+      },
+      {
+        "inputs": {
+          "utterance": "play opportunity reimagined"
+        },
+        "expected": [
+          {
+            "intent": {
+              "name": "GmsdcTvIntent",
+              "slots": {
+                "video": {
+                  "slotValue": {
+                    "value": "opportunity reimagined",
+                    "type": "Simple"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }

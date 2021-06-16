@@ -10,7 +10,7 @@ const GoBackHandler = (handlerInput, arguments) => {
 
     if(contexts.length > 0){
         let curContext = contexts[0];
-        if( curContext === GC.CONTEXTS.MBE_MENU || curContext === GC.CONTEXTS.EVENT_LIST || curContext === GC.CONTEXTS.VIDEOS_LIST) return intents.MainMenuHandler(handlerInput);
+        if( curContext === GC.CONTEXTS.MBE_MENU || curContext === GC.CONTEXTS.EVENT_LIST || curContext === GC.CONTEXTS.GET_CERTIFIED || curContext === GC.CONTEXTS.VIDEOS_LIST) return intents.MainMenuHandler(handlerInput);
         else if(curContext === GC.CONTEXTS.MBE_MEM) return intents.displayMbeList(handlerInput);
         else if(curContext === GC.CONTEXTS.VIDEO_DATA) return intents.displayVideosList(handlerInput)
         else if(curContext === GC.CONTEXTS.EVENT_FOUND){

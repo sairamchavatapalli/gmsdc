@@ -2,6 +2,7 @@
   "CONTEXTS": {
     "SHOW_MENU": "show-menu",
     "MENU_ITEM": "menu-item",
+    "GET_CERTIFIED": "get-certified",
     "MBE_MENU": "mbe-menu",
     "MBE_MEM": "mbe-mem",
     "EVENT_LIST": "event-list",
@@ -22,7 +23,7 @@
           "id": "events"
         },
         {
-          "name": "GMSDC TV",
+          "name": "GMSDC Spotlight",
           "id": "tv"
         },
         {
@@ -37,43 +38,43 @@
         {
           "name": "InfoSmart Technologies Inc.",
           "id": "infoSmart",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/IST_logo2.png",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/IST_logo2.png",
           "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
         },
         {
           "name": "Georgia's Own",
           "id": "georgia",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/georgia+own2.jpg",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/georgia+own2.jpg",
           "speechText": "We would like to introduce Georgia's Own, a digital collection of minority business owners who represent the best of what Georgia has to offer. These companies span multiple industries from manufacturing and transportation to retail and technology."
         },
         {
           "name": "Six Consulting",
           "id": "sixConsulting",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/sixConsulting.png",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/sixConsulting.png",
           "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. "
         },
         {
           "name": "Pyramid",
           "id": "pyramid",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/pyramid.jpg",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/pyramid.jpg",
           "speechText": "Pyramid Consulting is global staffing and enterprise solutions company with 14 US offices and locations throughout Canada, UK, EU, and Asia. Our mission is to enable our clients to become more agile and competitive through the innovative use of technology, process and people."
         },
         {
           "name": "ACS Group",
           "id": "acs",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/acs.png",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/acs.png",
           "speechText": "(ACS) is a global IT consulting firm based in Duluth, Georgia whose clients includes Fortune 1000 companies and the mid-market. In a span of 20 years, The ACS team encompasses more than 15,000 employees and consultants in 9 countries."
         },
         {
           "name": "Atlanta Life",
           "id": "atlanta",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/atlanta1.jpg",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/atlanta1.jpg",
           "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients."
         },
         {
           "name": "V Dart",
           "id": "vdart",
-          "image": "https://gmsdcsai.s3.amazonaws.com/mbeImages/vdart.png",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/vdart.png",
           "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies."
         }
       ]
@@ -644,6 +645,76 @@
     ],
     "VIDEOS": [
       {
+        "name": "Georgia Mentor Protege Connection",
+        "ID": "georgiaMentorProtegeConnection",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/Georgia+Mentor+Protege+Connection.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/Georgia+Mentor+Protege+Connection.mp4",
+        "date": "10-04-2019"
+      },
+      {
+        "name": "Georgia Minority Supplier Development Council",
+        "ID": "georgiaMinoritySupplierDevelopmentCouncil",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/Georgia+Minority+Supplier+Development+Council.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/Georgia+Minority+Supplier+Development+Council.mp4",
+        "date": "22-06-2018"
+      },
+      {
+        "name": "How to Do Business with Atlanta Beltline",
+        "ID": "businessWithAtlantaBeltline",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Atlanta+Beltline.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Atlanta+Beltline.mp4",
+        "date": "10-03-2017"
+      },
+      {
+        "name": "How to Do Business with Emory University",
+        "ID": "businessWithEmoryUniversity",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Emory+University.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Emory+University.mp4",
+        "date": "20-03-2021"
+      },
+      {
+        "name": "How to Do Business with Fulton County",
+        "ID": "businesswithFultonCounty",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Fulton+County.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Fulton+County.mp4",
+        "date": "15-09-2020"
+      },
+      {
+        "name": "How to Do Business with Southern Company",
+        "ID": "businessWithSouthernCompany",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Southern+Company.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Southern+Company.mp4",
+        "date": "02-03-2020"
+      },
+      {
+        "name": "How to Do Business with Truist",
+        "ID": "businessWithTruist",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Truist.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Truist.mp4",
+        "date": "23-10-2020"
+      },
+      {
+        "name": "How to Do Business with UPS",
+        "ID": "businessWithUps",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+UPS.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+UPS.mp4",
+        "date": "16-07-2019"
+      },
+      {
+        "name": "Opportunity Reimagined",
+        "ID": "opportunityReimagined",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/Opportunity+Reimagined.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/Opportunity+Reimagined.mp4",
+        "date": "18-08-2020"
+      },
+      {
+        "name": "VirtualIPC1",
+        "ID": "virtualIpc1",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/VirtualIPC1.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/VirtualIPC1.mp4",
+        "date": "14-09-2019"
+      },
+      {
         "name": "2019 BOE Accenture",
         "ID": "boeAccenture",
         "imgUrl": "https://i.ytimg.com/vi/1DfRbirr7og/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDkyVshZnVJRMZTunRLhqqQ8RTj0w",
@@ -658,13 +729,6 @@
         "date": "24-03-2020"
       },
       {
-        "name": "2021 Opportunity Reimagined",
-        "ID": "opportunityReimagined",
-        "imgUrl": "https://i.ytimg.com/vi/u81DFs8mQ-8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD0zhtbLc_DZOhXtu-JB2xvTjftlA",
-        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/2021+Opportunity+Reimagined.mp4",
-        "date": "21-01-2021"
-      },
-      {
         "name": "Chairman's Night of Giving 2019",
         "ID": "chairmansNightofGiving",
         "imgUrl": "https://i.ytimg.com/vi/sFZuLakSGis/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAclsme7UMBIPwGL_ZDT8Ih4GaA5A",
@@ -675,7 +739,7 @@
         "name": "GMSDC Diamond and Denim Fashion Show",
         "ID": "diamondAndDenimFashionShow",
         "imgUrl": "https://i.ytimg.com/vi/xO780ojPdDg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC1PciJVxQK0qiebhBPLraq9rQTzg",
-        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/GMSDC+Diamond+and+Denim+Fashion+Show.mp4",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/vi+Fashion+Show.mp4",
         "date": "06-08-2019"
       },
       {

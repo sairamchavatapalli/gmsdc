@@ -14,6 +14,7 @@ actionMap.set('TellAboutIntent', actions.TellAboutHandler);
 actionMap.set('OrdinalIntent', OrdinalHandler);
 actionMap.set('GoBackIntent', GoBackHandler);
 actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler);
+actionMap.set('GetCertifiedIntent', actions.GetCertifiedHandler);
 actionMap.set('AMAZON.NextIntent', actions.NextVideoHandler)
 actionMap.set('AMAZON.PreviousIntent', actions.PreviousVideoHandler);
 actionMap.set('AMAZON.PauseIntent', actions.PauseVideoHandler);

@@ -79,6 +79,18 @@
                     ]
                 },
                 {
+                    "name": "GetCertifiedIntent",
+                    "slots": [],
+                    "samples": [
+                        "get ceritied",
+                        "gmsdc get certified",
+                        "how to get certification",
+                        "how to certifie",
+                        "i want to get certified",
+                        "certification process"
+                    ]
+                },
+                {
                     "name": "TellAboutIntent",
                     "slots": [
                         {
@@ -206,6 +218,8 @@
                         "{video}",
                         "GMSDC videos",
                         "show GMSDC TV",
+                        "gmsdc spotlight",
+                        "gmsdc spot light",
                         "open GMSDC TV",
                         "select G. M. S. D. C.  T. V.",
                         "open G. M. S. D. C.  T. V.",
@@ -227,6 +241,7 @@
                                 "value": "mbe",
                                 "synonyms": [
                                     "mbe spotlight",
+                                    "mbe spot light",
                                     "m. b. e. s",
                                     "mbes",
                                     "m. b. e. s.",
@@ -521,6 +536,88 @@
                     "values": [
                         {
                             "name": {
+                                "value": "georgiaMentorProtegeConnection", 
+                                "synonyms": [
+                                    "protege connection",
+                                    "georgia mentor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "minoritySupplierDevelopmentCouncil", 
+                                "synonyms": [
+                                    "supplier development douncil",
+                                    "georgia minority supplier"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businessWithAtlantaBeltline", 
+                                "synonyms": [
+                                    "business with atlanta Beltline"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businessWithEmoryUniversity", 
+                                "synonyms": [
+                                    "business with emory university"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businesswithFultonCounty", 
+                                "synonyms": [
+                                    "business with fulton county"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businessWithSouthernCompany", 
+                                "synonyms": [
+                                    "business with southern company"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businessWithTruist", 
+                                "synonyms": [
+                                    "business with truist"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "businessWithUps", 
+                                "synonyms": [
+                                    "business with ups"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "virtualIpc1", 
+                                "synonyms": [
+                                    "virtual ipc"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "opportunityReimagined",
+                                "synonyms": [
+                                    "opportunity reimagined"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
                                 "value": "boeAccenture", 
                                 "synonyms": [
                                     "boe accenture"
@@ -533,14 +630,6 @@
                                 "synonyms": [
                                     "spirit of alliance",
                                     "alliance awards nominations"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "opportunityReimagined",
-                                "synonyms": [
-                                    "opportunity reimagined"
                                 ]
                             }
                         },

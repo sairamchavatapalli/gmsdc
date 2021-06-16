@@ -23,7 +23,8 @@ const TouchHandler = (handlerInput) => {
     else if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.MENU_ITEM){
-            if(argument === "events") return intents.askForMonth(handlerInput)
+            if(argument === "cert") return intents.GetCertifiedHandler(handlerInput)
+            else if(argument === "events") return intents.askForMonth(handlerInput);
             else if(argument === "mbe")  return intents.displayMbeList(handlerInput);
             else if(argument === 'tv') return intents.displayVideosList(handlerInput);
         }    

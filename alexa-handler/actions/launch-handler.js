@@ -16,7 +16,7 @@ const LaunchHandler = (handlerInput) => {
         let data = {
             backgroundImage: "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
             title: "GMSDC",
-            image: "https://gmsdcsai.s3.amazonaws.com/GMSDC_Img.png",
+            image: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/GMSDC_Img.png",
             primaryText: speechText,
             hintText: repromptText
         }
