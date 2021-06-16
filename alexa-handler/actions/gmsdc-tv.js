@@ -36,7 +36,7 @@ const displayVideosList = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = 'Here are the gmsdc videos.'
+    let speechText = 'Here are the gmsdc videos. Please choose one to play'
     let videoList = GC.DATA.VIDEOS;
     let listItems = []
 

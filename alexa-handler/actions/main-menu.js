@@ -37,10 +37,11 @@ const MainMenuHandler = (handlerInput) => {
 
         let data = {
             title: menuData.title,
-            hintText: 'open calendar to view Calendar of Events',
+            hintText: '"open calendar" to see Calendar of Events',
+            backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mainMenuBG.jpg",
             listItems,
             count: listItems.length,
-            listTitle: `Here are the main menu list. Please choose one`
+            listTitle: `Please find the main menu list. Pick one to go further.`
         }
         aplResponse.buildListRes(responseBuilder, data)
     }

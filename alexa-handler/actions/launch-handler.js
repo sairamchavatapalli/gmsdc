@@ -10,11 +10,11 @@ const LaunchHandler = (handlerInput) => {
 
     let speechText = `Hi good morning, Welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization.
                       Would you like to hear the menu option?`
-    let repromptText = `show main menu to see the menu`;
+    let repromptText = `"show main menu" to see the menu`;
 
     if (handlerInput.hasAplSupport) {
         let data = {
-            backgroundImage: "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
+            backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/launchBG.jpg",
             title: "GMSDC",
             image: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/GMSDC_Img.png",
             primaryText: speechText,

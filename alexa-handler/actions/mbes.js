@@ -37,11 +37,12 @@ const displayMbeList = (handlerInput) => {
 
         let data = {
             title: mbesData.title,
+            backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mbeListBG.jpg",
             hintText: `Tell me about infosmart`,
             listItems,
             count: listItems.length,
             headerBackButton: true,
-            listTitle: `Here is are the list of MBE's. Please choose one`
+            listTitle: `Here are the list of MBE's. Please select the one to know more about!`
         }
         aplResponse.buildListRes(responseBuilder, data)
     }
@@ -78,12 +79,12 @@ const displayMbeMember = (handlerInput, mbeName) => {
         speechText = mbeMemData.speechText
         if (handlerInput.hasAplSupport) {
             let data = {
-                backgroundImage: "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
+                backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mbeDataBG.jpg",
                 title: mbeMemData.name,
                 headerBackButton: true,
                 image: mbeMemData.image,
                 primaryText: mbeMemData.speechText,
-                hintText: '"go back" to return back'
+                hintText: '"go back" to return back to mbe list'
             }
             aplResponse.buildBodyRes(responseBuilder, data)
         }

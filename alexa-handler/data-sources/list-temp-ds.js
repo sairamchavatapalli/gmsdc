@@ -11,13 +11,13 @@ const generateListDs = (data) => {
                 "largeSourceUrl": null,
                 "sources": [
                     {
-                        "url": "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
+                        "url": data.backgroundImage || "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/plain-Backgrounds1.jpg",
                         "size": "small",
                         "widthPixels": 0,
                         "heightPixels": 0
                     },
                     {
-                        "url": "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/textlist/AlexaTextListBackground_Light.png",
+                        "url": data.backgroundImage || "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/plain-Backgrounds1.jpg",
                         "size": "large",
                         "widthPixels": 0,
                         "heightPixels": 0

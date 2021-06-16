@@ -11,7 +11,7 @@ const generateBodyDs = ( data ) => {
                 "largeSourceUrl": null,
                 "sources": [
                     {
-                        "url": data.backgroundImage || "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Dark.png",
+                        "url": data.backgroundImage || "https://d2o906d8ln7ui1.cloudfront.net/images/templates_v3/detail/DetailListBackground_Light.png",
                         "size": "small"
                     }
                 ]
