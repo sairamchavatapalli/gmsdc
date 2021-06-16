@@ -8,7 +8,7 @@ const LaunchHandler = (handlerInput) => {
 
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = `Hi good morning, Welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization.
+    let speechText = `Hi, Welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization.
                       Would you like to hear the menu option?`
     let repromptText = `"show main menu" to see the menu`;
 
