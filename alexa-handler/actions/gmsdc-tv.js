@@ -138,9 +138,12 @@ const ResumeVideoHandler = (handlerInput) => {
 const NextVideoHandler = (handlerInput) => {
     let { responseBuilder, attributesManager } = handlerInput;
     let sessionAttributes = attributesManager.getSessionAttributes();
+    let contexts = sessionAttributes.contexts || []
+    let curContext = contexts[0];
+
     let curVideoId = sessionAttributes.curVideoId
-    let speechText = `Sorry, unhandled request. Please say "open main menu" to see the menu.`
-    if(curVideoId) return handlePreviousNextVideo(handlerInput, curVideoId, "nextVideo");
+    let speechText = `Sorry, Threre are no next videos to play. Please say "open main menu" to return back to menu`
+    if(curVideoId && curContext === GC.CONTEXTS.VIDEO_DATA) return handlePreviousNextVideo(handlerInput, curVideoId, "nextVideo");
     return responseBuilder
         .speak(speechText)
         .reprompt(speechText)
@@ -150,9 +153,12 @@ const NextVideoHandler = (handlerInput) => {
 const PreviousVideoHandler = (handlerInput) => {
     let { responseBuilder, attributesManager } = handlerInput;
     let sessionAttributes = attributesManager.getSessionAttributes();
+    let contexts = sessionAttributes.contexts || []
+    let curContext = contexts[0];
+
     let curVideoId = sessionAttributes.curVideoId
-    let speechText = `Sorry, unhandled request. Please say "open main menu" to see the menu.`
-    if(curVideoId) return handlePreviousNextVideo(handlerInput, curVideoId, "previousVideo");
+    let speechText = `Sorry, Threre are no previous videos to play. Please say "open main menu" to return back to menu`
+    if(curVideoId && curContext === GC.CONTEXTS.VIDEO_DATA) return handlePreviousNextVideo(handlerInput, curVideoId, "previousVideo");
     return responseBuilder
         .speak(speechText)
         .reprompt(speechText)
