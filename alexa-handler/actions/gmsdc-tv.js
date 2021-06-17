@@ -31,18 +31,18 @@ const playVideo = (handlerInput, video) => {
             .getResponse()
 }
 
-const displayVideosList = (handlerInput) => {
+const displayVideosList = (handlerInput, curPage) => {
     const { responseBuilder, attributesManager } = handlerInput;
     let sessionAttributes = attributesManager.getSessionAttributes();
-    let contexts = sessionAttributes.contexts || []
+    let contexts = sessionAttributes.contexts || [];
+    curPage = curPage ? curPage : 0;
+    let vdosPerPage = 7
 
-    let speechText = 'Here are the gmsdc videos. Please choose one to play'
+    let speechText = ''
     let videoList = GC.DATA.VIDEOS;
-    let listItems = []
+    let listItems = [];
 
-    videoList.forEach( (item, i) => {
-        if(i === videoList.length - 1) speechText += `and ${item.name}.`;
-        else speechText += `${item.name}, `;
+    videoList.forEach( (item) => {
         listItems.push(
             {
                 primaryText: item.name,
@@ -57,7 +57,6 @@ const displayVideosList = (handlerInput) => {
             }
         )
     })
-    speechText += `Try saying "play ${listItems[0].primaryText}`
     if (handlerInput.hasAplSupport) {
         let data = {
             title: 'GMSDC VIDEOS',
@@ -65,6 +64,33 @@ const displayVideosList = (handlerInput) => {
         }
         aplResponse.buildGridRes(responseBuilder, data);
         speechText = `Here are the gmsdc videos. Try saying "play ${listItems[0].primaryText}" Or, select a video to play.`
+    }
+    else {
+        let text = `Here are more audios. `
+        if(curPage === 0) speechText = `Well, here are gmsdc audios. `;
+        else if(curPage === 1) speechText = `Great, ${text}`;
+        else speechText = text
+
+        let startIndex = curPage * vdosPerPage;
+        let endIndex = startIndex + 7;
+        let slicedVdos = listItems.slice(startIndex, endIndex);
+        if(slicedVdos.length < 1){
+            speechText = 'Sorry, there are no more audios to play. What else do you want to next'
+        }
+        else {
+            if(slicedVdos.length > 1){
+                slicedVdos.forEach( (obj, i) => {
+                    if(i === slicedVdos.length - 1) speechText += `and ${obj.primaryText}.`;
+                    else speechText += `${obj.primaryText}, `;
+                })
+            }
+            else if(slicedVdos.length === 1) speechText += `${slicedVdos[0].primaryText}, `;
+            sessionAttributes.videoListPage = curPage
+            let showMoreText = '';
+            //show more text if more vidoes are there
+            if(listItems.length > endIndex) showMoreText = '. Or, say "show more "to see more audios'
+            speechText += ` Try saying "play ${slicedVdos[0].primaryText} to play audio ${showMoreText}`
+        }
     }
     contexts.unshift(GC.CONTEXTS.VIDEOS_LIST)        
     sessionAttributes.contexts = contexts

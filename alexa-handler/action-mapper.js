@@ -4,6 +4,7 @@ const { YesHandler } = require('./actions/yes-handler');
 const { TouchHandler } = require('./actions/touch-event');
 const { OrdinalHandler } = require('./actions/ordinal-handler');
 const { GoBackHandler } = require('./actions/go-back');
+const { MoreIntentHandler } = require('./actions/more-intent')
 
 let actionMap = new Map();
 
@@ -26,6 +27,7 @@ actionMap.set('AMAZON.HelpIntent', actions.HelpHandler);
 actionMap.set('AMAZON.RepeatIntent', actions.RepeatHandler);
 actionMap.set('AMAZON.NoIntent', actions.NoHandler);
 actionMap.set('AMAZON.YesIntent', YesHandler);
+actionMap.set('MoreIntent', MoreIntentHandler);
 actionMap.set('AMAZON.FallbackIntent', actions.FallbackHandler);
 actionMap.set('Alexa.Presentation.APL.UserEvent', TouchHandler)
 

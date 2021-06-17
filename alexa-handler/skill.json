@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "gmsd",
+            "invocationName": "gmsd dev",
             "modelConfiguration": {
                 "fallbackIntentSensitivity": {
                     "level": "LOW"
@@ -62,6 +62,7 @@
                 },
                 {
                     "name": "GoBackIntent",
+                    "slots": [],
                     "samples": [
                         "go back",
                         "back to previous intent",
@@ -84,6 +85,7 @@
                     "samples": [
                         "get ceritied",
                         "gmsdc get certified",
+                        "gmsdc certified",
                         "how to get certification",
                         "how to certifie",
                         "i want to get certified",
@@ -229,6 +231,16 @@
                         "open {video}",
                         "start {video}",
                         "play {video}"
+                    ]
+                },
+                {
+                    "name": "MoreIntent",
+                    "samples": [
+                        "more audios",
+                        "more videos",
+                        "show more",
+                        "show more audios",
+                        "show more videos"
                     ]
                 }
             ],
@@ -536,7 +548,7 @@
                     "values": [
                         {
                             "name": {
-                                "value": "georgiaMentorProtegeConnection", 
+                                "value": "georgiaMentorProtegeConnection",
                                 "synonyms": [
                                     "protege connection",
                                     "georgia mentor"
@@ -545,7 +557,7 @@
                         },
                         {
                             "name": {
-                                "value": "minoritySupplierDevelopmentCouncil", 
+                                "value": "minoritySupplierDevelopmentCouncil",
                                 "synonyms": [
                                     "supplier development douncil",
                                     "georgia minority supplier"
@@ -554,7 +566,7 @@
                         },
                         {
                             "name": {
-                                "value": "businessWithAtlantaBeltline", 
+                                "value": "businessWithAtlantaBeltline",
                                 "synonyms": [
                                     "business with atlanta Beltline"
                                 ]
@@ -562,7 +574,7 @@
                         },
                         {
                             "name": {
-                                "value": "businessWithEmoryUniversity", 
+                                "value": "businessWithEmoryUniversity",
                                 "synonyms": [
                                     "business with emory university"
                                 ]
@@ -570,7 +582,7 @@
                         },
                         {
                             "name": {
-                                "value": "businesswithFultonCounty", 
+                                "value": "businesswithFultonCounty",
                                 "synonyms": [
                                     "business with fulton county"
                                 ]
@@ -578,7 +590,7 @@
                         },
                         {
                             "name": {
-                                "value": "businessWithSouthernCompany", 
+                                "value": "businessWithSouthernCompany",
                                 "synonyms": [
                                     "business with southern company"
                                 ]
@@ -586,7 +598,7 @@
                         },
                         {
                             "name": {
-                                "value": "businessWithTruist", 
+                                "value": "businessWithTruist",
                                 "synonyms": [
                                     "business with truist"
                                 ]
@@ -594,7 +606,7 @@
                         },
                         {
                             "name": {
-                                "value": "businessWithUps", 
+                                "value": "businessWithUps",
                                 "synonyms": [
                                     "business with ups"
                                 ]
@@ -602,7 +614,7 @@
                         },
                         {
                             "name": {
-                                "value": "virtualIpc1", 
+                                "value": "virtualIpc1",
                                 "synonyms": [
                                     "virtual ipc"
                                 ]
@@ -618,7 +630,7 @@
                         },
                         {
                             "name": {
-                                "value": "boeAccenture", 
+                                "value": "boeAccenture",
                                 "synonyms": [
                                     "boe accenture"
                                 ]
