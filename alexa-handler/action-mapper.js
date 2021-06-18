@@ -16,11 +16,11 @@ actionMap.set('OrdinalIntent', OrdinalHandler);
 actionMap.set('GoBackIntent', GoBackHandler);
 actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler);
 actionMap.set('GetCertifiedIntent', actions.GetCertifiedHandler);
-actionMap.set('AMAZON.NextIntent', actions.NextVideoHandler)
-actionMap.set('AMAZON.PreviousIntent', actions.PreviousVideoHandler);
-actionMap.set('AMAZON.PauseIntent', actions.PauseVideoHandler);
-actionMap.set('AMAZON.ResumeIntent', actions.ResumeVideoHandler);
-actionMap.set('AMAZON.StartOverIntent', actions.StartOverVideoHandler);
+actionMap.set('AMAZON.NextIntent', actions.NextMediaHandler)
+actionMap.set('AMAZON.PreviousIntent', actions.PreviousMediaHandler);
+actionMap.set('AMAZON.PauseIntent', actions.PauseMediaHandler);
+actionMap.set('AMAZON.ResumeIntent', actions.ResumeMediaHandler);
+actionMap.set('AMAZON.StartOverIntent', actions.StartOverMediaHandler);
 actionMap.set('AMAZON.CancelIntent', actions.CancelAndStopHandler);
 actionMap.set('AMAZON.StopIntent', actions.CancelAndStopHandler);
 actionMap.set('AMAZON.HelpIntent', actions.HelpHandler);

@@ -10,9 +10,9 @@ const MoreIntentHandler = (handlerInput) => {
 
     if(contexts.length > 0){
         let curContext = contexts[0];
-        if(curContext === GC.CONTEXTS.VIDEOS_LIST){
-            let page = sessionAttributes.videoListPage || 0
-            return intents.displayVideosList(handlerInput, page+1)
+        if(curContext === GC.CONTEXTS.MEDIA_LIST){
+            let page = sessionAttributes.audioListPage || 0
+            return intents.displayMediaList(handlerInput, page+1)
         } 
     }
 

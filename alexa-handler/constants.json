@@ -7,8 +7,8 @@
     "MBE_MEM": "mbe-mem",
     "EVENT_LIST": "event-list",
     "EVENT_FOUND": "event-found",
-    "VIDEO_DATA": "video-data",
-    "VIDEOS_LIST": "videos-list"
+    "MEDIA_DATA": "media-data",
+    "MEDIA_LIST": "media-list"
   },
   "DATA": {
     "MENU_DATA": {
@@ -643,7 +643,7 @@
         "Speech": "Christmas Holiday"
       }
     ],
-    "VIDEOS": [
+    "MEDIA_LIST": [
       {
         "name": "Georgia Mentor Protege Connection",
         "ID": "georgiaMentorProtegeConnection",

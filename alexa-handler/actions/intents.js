@@ -8,13 +8,15 @@ const { HelpHandler } = require('./help');
 const { RepeatHandler } = require('./repeat');
 const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes');
 const { GetCertifiedHandler } = require('./get-certified')
-const { GmsdcTvHandler, playVideo, displayVideosList, ResumeVideoHandler,
-         PauseVideoHandler, StartOverVideoHandler, PreviousVideoHandler, NextVideoHandler, handlePreviousNextVideo } = require('./gmsdc-tv')
+const { GmsdcTvHandler } = require('./gmsdc-tv');
+const { playMedia, displayMediaList, ResumeMediaHandler,
+    PauseMediaHandler, StartOverMediaHandler, PreviousMediaHandler, 
+    NextMediaHandler, handlePreviousNextMedia } = require('./media-helper')
 
 
 module.exports = {
     EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth, MainMenuHandler, CancelAndStopHandler, FallbackHandler, NoHandler,
     HelpHandler, LaunchHandler, TellAboutHandler, displayMbeMember, displayMbeList, GetCertifiedHandler,
-    RepeatHandler, GmsdcTvHandler, playVideo, displayVideosList, ResumeVideoHandler,
-    PauseVideoHandler, StartOverVideoHandler, PreviousVideoHandler, NextVideoHandler, handlePreviousNextVideo
+    RepeatHandler, GmsdcTvHandler, playMedia, displayMediaList, ResumeMediaHandler,
+    PauseMediaHandler, StartOverMediaHandler, PreviousMediaHandler, NextMediaHandler, handlePreviousNextMedia
 }

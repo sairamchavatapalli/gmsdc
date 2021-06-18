@@ -71,11 +71,21 @@ const ErrorHandler = {
     }
 };
 
+const SystemExceptionHandler = {
+    canHandle(handlerInput) {
+      return handlerInput.requestEnvelope.request.type === 'System.ExceptionEncountered';
+    },
+    handle(handlerInput) {
+      console.log(`System exception encountered: ${handlerInput.requestEnvelope.request.reason}`);
+    },
+  };
+
 let skill = Alexa.SkillBuilders.custom()
     .addRequestHandlers(
         LaunchRequestHandler,
         IntentRequestHandler,
         TouchIntentHandler,
+        SystemExceptionHandler,
         SessionEndedRequestHandler)
     .addErrorHandlers(
         ErrorHandler)

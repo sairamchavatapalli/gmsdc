@@ -73,7 +73,7 @@
                             "pressAction": [
                                 {
                                     "type": "SendEvent",
-                                    "arguments": [ "previousVideo",  "${videoID}"]
+                                    "arguments": [ "previousMedia",  "${videoID}"]
                                 }
                             ]
                         },
@@ -101,7 +101,7 @@
                                 "pressAction": [
                                     {
                                         "type": "SendEvent",
-                                        "arguments": [ "nextVideo",  "${videoID}"]
+                                        "arguments": [ "nextMedia",  "${videoID}"]
                                     }
                                 ]
                             }
