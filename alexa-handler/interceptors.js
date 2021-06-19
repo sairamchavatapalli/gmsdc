@@ -40,12 +40,13 @@ const LocalisationRequestInterceptor = {
     }
 };
 
-//Interceptor to check apl support or not
+//Interceptor to check inteface support 
 // Add alexa lib to request
-const hasAplSupportInterceptor = {
+const interfaceSupportInterceptor = {
     process(handlerInput) {
         const { supportedInterfaces } = handlerInput.requestEnvelope.context.System.device;
         handlerInput.hasAplSupport =  !!supportedInterfaces['Alexa.Presentation.APL'];
+        handlerInput.hasAudioPlayerSupport = !!supportedInterfaces['AudioPlayer'];
         handlerInput.Alexa = Alexa
     }
 };
@@ -55,5 +56,5 @@ module.exports = {
     LoggingRequestInterceptor,
     LoggingResponseInterceptor,
     LocalisationRequestInterceptor,
-    hasAplSupportInterceptor
+    interfaceSupportInterceptor
 }

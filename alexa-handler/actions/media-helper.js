@@ -2,32 +2,35 @@ const GC = require('../constants.json');
 const aplResponse = require('../apl-response');
 const { generateDateString } = require('../commonFun');
 
-const playMedia = (handlerInput, media) => {
+
+const playMedia = (handlerInput, media, offsetInMilliseconds = 0) => {
     let { responseBuilder, attributesManager } = handlerInput;
-    let sessionAttributes = attributesManager.getSessionAttributes();
-    let contexts = sessionAttributes.contexts || []
     let speechText = ''
     let mediaList = GC.DATA.MEDIA_LIST;
-
     let mediaFound = mediaList.find( item => item.ID === media);
-    if(!mediaFound) speechText = `Sorry requested media not found. Please try say 'GMSDC TV' to see the play list`
-    else {
-        if(handlerInput.hasAplSupport){
-            contexts.unshift(GC.CONTEXTS.MEDIA_DATA)
-            let data = {
-                title: mediaFound.name,
-                videoUrl: mediaFound.videoUrl,
-                videoID: mediaFound.ID
+    if(handlerInput.hasAplSupport){
+        let sessionAttributes = attributesManager.getSessionAttributes();
+        let contexts = sessionAttributes.contexts || []
+        if(!mediaFound) speechText = `Sorry requested media not found. Please try say 'GMSDC TV' to see the play list`
+        else {
+                contexts.unshift(GC.CONTEXTS.MEDIA_DATA)
+                let data = {
+                    title: mediaFound.name,
+                    videoUrl: mediaFound.videoUrl,
+                    videoID: mediaFound.ID
+                }
+                aplResponse.buildVideoRes(responseBuilder, data);
             }
-            aplResponse.buildVideoRes(responseBuilder, data);
-        }
-        else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
-        sessionAttributes.curMediaId = mediaFound.ID
+            sessionAttributes.curMediaId = mediaFound.ID
+            sessionAttributes.contexts = contexts
     }
-    sessionAttributes.contexts = contexts
+    else if(handlerInput.hasAudioPlayerSupport){
+        speechText = `Playing ${mediaFound.name}`
+        responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mediaFound.audioUrl, mediaFound.ID, offsetInMilliseconds, null, { title: mediaFound.name });
+    }
+    else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
     return responseBuilder
-            .speak(speechText)
-            .reprompt(speechText)
+           .speak(speechText)
             .getResponse()
 }
 
@@ -89,7 +92,7 @@ const displayMediaList = (handlerInput, curPage) => {
             let showMoreText = '';
             //show more text if more vidoes are there
             if(listItems.length > endIndex) showMoreText = '. Or, say "show more "to see more audios'
-            speechText += ` Try saying "play ${slicedAudios[0].primaryText} to play audio ${showMoreText}`
+            speechText += ` Try saying "play ${slicedAudios[0].primaryText} to play the audio ${showMoreText}`
         }
     }
     contexts.unshift(GC.CONTEXTS.MEDIA_LIST)        
@@ -101,6 +104,8 @@ const displayMediaList = (handlerInput, curPage) => {
 }
 
 const handlePreviousNextMedia = (handlerInput, curMediaId, type) => {
+    const { responseBuilder } = handlerInput
+
     let mediaList = GC.DATA.MEDIA_LIST;
     let index = mediaList.findIndex( item => item.ID === curMediaId);
     let mediaIndex = 0, speechText;
@@ -113,10 +118,17 @@ const handlePreviousNextMedia = (handlerInput, curMediaId, type) => {
         mediaIndex = index - 1
     }
     if(speechText){
-        return handlerInput.responseBuilder
-            .speak(speechText)
-            .reprompt('What else i can do now?')
-            .getResponse();
+        if(handlerInput.hasAplSupport){
+            responseBuilder
+                .reprompt('What else i can do now?')
+        }
+        else {
+            responseBuilder
+                .addAudioPlayerStopDirective()
+        }
+        return responseBuilder
+                .speak(speechText)
+                .getResponse()
     }
     else {
         let mediaData = mediaList[mediaIndex]
@@ -125,7 +137,9 @@ const handlePreviousNextMedia = (handlerInput, curMediaId, type) => {
 }
 
 const PauseMediaHandler = (handlerInput) => {
-    return handlerInput.responseBuilder
+    const { responseBuilder } = handlerInput
+    if(handlerInput.hasAplSupport){
+        responseBuilder
             .addDirective({
                 "type": "Alexa.Presentation.APL.ExecuteCommands",
                 "token": "videoplayer",    
@@ -137,15 +151,97 @@ const PauseMediaHandler = (handlerInput) => {
                     }
                 ]
             }) 
-            .getResponse();
+    }
+    else {
+        responseBuilder.addAudioPlayerStopDirective()
+    }
+
+    return responseBuilder.getResponse();
+    
 }
 
-const ResumeMediaHandler = (handlerInput) => {
-    return handlerInput.responseBuilder
-        .addDirective({
+const ResumeMediaHandler = async (handlerInput) => {
+    const { responseBuilder, requestEnvelope } = handlerInput
+    if(handlerInput.hasAplSupport){
+        return responseBuilder
+            .addDirective({
+                    "type": "Alexa.Presentation.APL.ExecuteCommands",
+                    "token": "videoplayer",    
+                    "commands": [
+                        {
+                            "type": "ControlMedia",
+                            "componentId": "videoPlayer",
+                            "command": "play"
+                        },
+                        {
+                            "type": "showOverlayShortly"
+                        }
+                    ]
+            }).getResponse()
+    }
+    else {
+        let playbackInfo = requestEnvelope.context.AudioPlayer;
+        if(playbackInfo) return playMedia(handlerInput, playbackInfo.token, playbackInfo.offsetInMilliseconds)
+    }
+}
+
+const NextMediaHandler = (handlerInput) => {
+    let { responseBuilder, attributesManager, requestEnvelope } = handlerInput;
+    let speechText = `Sorry, Threre are no next media to play. Please say "open main menu" to return back to menu`
+    if(handlerInput.hasAplSupport){
+        let sessionAttributes = attributesManager.getSessionAttributes();
+        let contexts = sessionAttributes.contexts || []
+        let curContext = contexts[0];
+
+        let curMediaId = sessionAttributes.curMediaId
+        if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "nextMedia");
+    }
+    else {
+        let playbackInfo = requestEnvelope.context.AudioPlayer;
+        if(playbackInfo) return handlePreviousNextMedia(handlerInput, playbackInfo.token, "nextMedia");
+    }
+    return responseBuilder
+        .speak(speechText)
+        .reprompt(speechText)
+        .getResponse()
+}
+
+const PreviousMediaHandler = async (handlerInput) => {
+    let { responseBuilder, attributesManager, requestEnvelope } = handlerInput;
+    let speechText = `Sorry, Threre are no previous media to play. Please say "open main menu" to return back to menu`
+    if(handlerInput.hasAplSupport){
+        let sessionAttributes = attributesManager.getSessionAttributes();
+        let contexts = sessionAttributes.contexts || []
+        let curContext = contexts[0];
+
+        let curMediaId = sessionAttributes.curMediaId
+    
+        if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "previousMedia");
+    }
+    else {
+        let playbackInfo = requestEnvelope.context.AudioPlayer;
+        if(playbackInfo) return handlePreviousNextMedia(handlerInput, playbackInfo.token, "previousMedia");
+    }
+    return responseBuilder
+        .speak(speechText)
+        .reprompt(speechText)
+        .getResponse()
+}
+
+const StartOverMediaHandler = async (handlerInput) => {
+    const { responseBuilder, requestEnvelope } = handlerInput
+    if(handlerInput.hasAplSupport){
+        return responseBuilder
+            .addDirective({
                 "type": "Alexa.Presentation.APL.ExecuteCommands",
                 "token": "videoplayer",    
                 "commands": [
+                    {
+                        "type": "ControlMedia",
+                        "componentId": "videoPlayer",
+                        "command": "rewind"
+                    },
+                    // On FireTV Stick 4K, "rewind" does not autoplay
                     {
                         "type": "ControlMedia",
                         "componentId": "videoPlayer",
@@ -155,68 +251,59 @@ const ResumeMediaHandler = (handlerInput) => {
                         "type": "showOverlayShortly"
                     }
                 ]
-        })
-        .getResponse()
+            })
+            .getResponse()
+    }
+    else {
+        let playbackInfo = requestEnvelope.context.AudioPlayer;
+        if(playbackInfo) return playMedia(handlerInput, playbackInfo.token, 0)
+    }
 }
 
-const NextMediaHandler = (handlerInput) => {
-    let { responseBuilder, attributesManager } = handlerInput;
-    let sessionAttributes = attributesManager.getSessionAttributes();
-    let contexts = sessionAttributes.contexts || []
-    let curContext = contexts[0];
-
-    let curMediaId = sessionAttributes.curMediaId
-    let speechText = `Sorry, Threre are no next media to play. Please say "open main menu" to return back to menu`
-    if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "nextMedia");
-    return responseBuilder
-        .speak(speechText)
-        .reprompt(speechText)
-        .getResponse()
+const AudioPlayerEventHandler = async (handlerInput) => {
+    const { requestEnvelope, responseBuilder, attributesManager } = handlerInput
+    //const persistentAttributes =  await attributesManager.getPersistentAttributes();
+   // let playbackInfo = persistentAttributes.playbackInfo || {}
+    const audioPlayerEventName = requestEnvelope.request.type.split('.')[1];
+    console.log('audioPlayerEventName', audioPlayerEventName)
+    switch (audioPlayerEventName) {
+    case 'PlaybackStarted':
+    case 'PlaybackFinished':
+    case 'PlaybackStopped':
+    case 'PlaybackNearlyFinished':
+        break;
+    case 'PlaybackFailed':
+        console.log('Playback Failed : %j', requestEnvelope.request.error);
+        return;
+    default:
+        throw new Error('Should never reach here!');
+    }
+  
+      return responseBuilder.getResponse();
+}
+const PlaybackControllerHandler = (handlerInput) => {
+    const { requestEnvelope, responseBuilder } = handlerInput
+      const controllerName = requestEnvelope.request.type.split('.')[1];
+      console.log('controllerName', controllerName)
+      switch (controllerName) {
+        case 'PlayCommandIssued': return ResumeMediaHandler(handlerInput)
+        case 'NextCommandIssued': return NextMediaHandler(handlerInput)
+        case 'PreviousCommandIssued': return PreviousMediaHandler(handlerInput)
+        default:
+          throw new Error('Should never reach here!');
+      }
 }
 
-const PreviousMediaHandler = (handlerInput) => {
-    let { responseBuilder, attributesManager } = handlerInput;
-    let sessionAttributes = attributesManager.getSessionAttributes();
-    let contexts = sessionAttributes.contexts || []
-    let curContext = contexts[0];
-
-    let curMediaId = sessionAttributes.curMediaId
-    let speechText = `Sorry, Threre are no previous media to play. Please say "open main menu" to return back to menu`
-    if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "previousMedia");
-    return responseBuilder
-        .speak(speechText)
-        .reprompt(speechText)
-        .getResponse()
-}
-
-const StartOverMediaHandler = (handlerInput) => {
+const UnSupportedMediaCommandHandler = (handlerInput) => {
     return handlerInput.responseBuilder
-        .addDirective({
-            "type": "Alexa.Presentation.APL.ExecuteCommands",
-            "token": "videoplayer",    
-            "commands": [
-                {
-                    "type": "ControlMedia",
-                    "componentId": "videoPlayer",
-                    "command": "rewind"
-                },
-                // On FireTV Stick 4K, "rewind" does not autoplay
-                {
-                    "type": "ControlMedia",
-                    "componentId": "videoPlayer",
-                    "command": "play"
-                },
-                {
-                    "type": "showOverlayShortly"
-                }
-            ]
-        })
-        .getResponse()
+            .speak('Sorry, this skill currently not support this command.')
+            .getResponse();
 }
+  
 
 module.exports = {
     displayMediaList, playMedia,
     ResumeMediaHandler, PauseMediaHandler, StartOverMediaHandler,
-    NextMediaHandler, PreviousMediaHandler, handlePreviousNextMedia
+    NextMediaHandler, PreviousMediaHandler, handlePreviousNextMedia, 
+    AudioPlayerEventHandler, PlaybackControllerHandler, UnSupportedMediaCommandHandler
 }
-
