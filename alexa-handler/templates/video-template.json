@@ -4,113 +4,10 @@
     "import": [
         {
             "name": "alexa-layouts",
-            "version": "1.1.0"
+            "version": "1.3.0"
         }
     ],
-    "layouts": {
-        "CustomAlexaTransportControls": {
-            "description": "Modified AlexaTransportControls from alexa-layouts 1.1.0 to avoid pausing after pressing previous/next button",
-            "parameters": [
-                {
-                    "name": "videoID",
-                    "type": "string",
-                    "default": "",
-                    "description": "The id of video, help for playing previou and next video"
-                },
-                {
-                    "name": "secondaryControls",
-                    "type": "string",
-                    "default": "skip",
-                    "description": "The type of secondary controls to use. Default is skip (foward and backwards). Valid options are skip | jump10 | jump30 | none"
-                },
-                {
-                    "name": "primaryControlSize",
-                    "type": "dimension",
-                    "default": "@transportPrimaryButtonSize",
-                    "description": "The height and width for the primary button."
-                },
-                {
-                    "name": "secondaryControlSize",
-                    "type": "dimension",
-                    "default": "@transportSecondaryButtonSize",
-                    "description": "The height and width for the secondary buttons."
-                },
-                {
-                    "name": "mediaComponentId",
-                    "type": "string",
-                    "description": "The id of the media playing component"
-                },
-                {
-                    "name": "autoplay",
-                    "type": "boolean",
-                    "default": false,
-                    "description": "Determines the starting state of the play/pause icon. This should match the autoplay state of the media playing component. Defaults to false. "
-                },
-                {
-                    "name": "playPauseToggleButtonId",
-                    "type": "string",
-                    "default": "alexaPlayPauseToggleButton",
-                    "description": "Optional id to set on the Play/Pause Toggle Button. This is useful when displaying mutiple Videos on one screen, each with their own transport controls."
-                }
-            ],
-            "items": [
-                {
-                    "type": "Container",
-                    "direction": "row",
-                    "alignItems": "center",
-                    "paddingTop": "@transportLayoutMargins",
-                    "paddingBottom": "@transportLayoutMargins",
-                    "paddingLeft": "@transportLayoutMargins",
-                    "paddingRight": "@transportLayoutMargins",
-                    "items": [
-                        {
-                            "when": "${secondaryControls == '' || secondaryControls == 'skip'}",
-                            "type": "SecondaryControlsButton",
-                            "buttonSize": "${secondaryControlSize}",
-                            "icon": "@urlPreviousIcon",
-                            "iconFocused": "@urlPreviousIconFocused",
-                            "id": "secondaryControlLeft",
-                            "pressAction": [
-                                {
-                                    "type": "SendEvent",
-                                    "arguments": [ "previousMedia",  "${videoID}"]
-                                }
-                            ]
-                        },
-                        {
-                            "type": "Frame",
-                            "spacing": "${secondaryControls == 'none' ? '0dp' : @transportButtonSpacing}",
-                            "item": {
-                                "type": "PlayPauseToggleButton",
-                                "buttonSize": "${primaryControlSize}",
-                                "componentId": "${mediaComponentId}",
-                                "autoplay": "${autoplay}",
-                                "playPauseToggleButtonId": "${playPauseToggleButtonId}"
-                            }
-                        },
-                        {
-                            "when": "${secondaryControls == '' || secondaryControls == 'skip'}",
-                            "type": "Frame",
-                            "spacing": "@transportButtonSpacing",
-                            "item": {
-                                "type": "SecondaryControlsButton",
-                                "buttonSize": "${secondaryControlSize}",
-                                "icon": "@urlNextIcon",
-                                "iconFocused": "@urlNextIconFocused",
-                                "id": "secondaryControlRight",
-                                "pressAction": [
-                                    {
-                                        "type": "SendEvent",
-                                        "arguments": [ "nextMedia",  "${videoID}"]
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            ]
-        }
-    },
+    "layouts": {},
     "mainTemplate": {
         "parameters": [
             "payload"
@@ -121,6 +18,22 @@
                 "direction": "column",
                 "height": "100vh",
                 "width": "100vw",
+                "bind": [
+                    {
+                        "name": "sliderThumbPosition",
+                        "value": 0
+                    },
+                    {
+                        "name": "videoProgressValue",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "name": "videoTotalValue",
+                        "type": "number",
+                        "value": 0
+                    }
+                ],
                 "items": [
                     {
                         "type": "TouchWrapper",
@@ -144,7 +57,7 @@
                                                 "type": "SetState",
                                                 "componentId": "alexaPlayPauseToggleButton",
                                                 "state": "checked",
-                                                "value": true
+                                                "value": false
                                             },
                                             {
                                                 "type": "SetValue",
@@ -167,7 +80,7 @@
                                                 "type": "SetState",
                                                 "componentId": "alexaPlayPauseToggleButton",
                                                 "state": "checked",
-                                                "value": false
+                                                "value": true
                                             },
                                             {
                                                 "type": "SetValue",
@@ -182,6 +95,11 @@
                                                 "value": "${payload.videoplayerData.properties.subtitle}"
                                             },
                                             {
+                                                "type": "SetValue",
+                                                "property": "videoTotalValue",
+                                                "value": "${event.duration}"
+                                            },
+                                            {
                                                 "type": "showOverlayShortly"
                                             }
                                         ]
@@ -190,9 +108,30 @@
                                 "onEnd": [
                                     {
                                         "type": "SendEvent",
-                                        "arguments": ["endVideo"]
+                                        "arguments": [
+                                            "endVideo"
+                                        ]
                                     }
-                                ]
+                                ],
+                                "onTimeUpdate": [
+                                    {
+                                        "type": "SetValue",
+                                        "property": "videoProgressValue",
+                                        "value": "${event.currentTime}"
+                                    },
+                                    {
+                                        "type": "SetValue",
+                                        "componentId": "slider",
+                                        "property": "progressValue",
+                                        "value": "${videoProgressValue}"
+                                    },
+                                    {
+                                        "type": "SetValue",
+                                        "property": "videoTotalValue",
+                                        "value": "${event.duration}"
+                                    }
+                                ],
+                                "scale": "best-fill"
                             }
                         ],
                         "onPress": [
@@ -209,15 +148,11 @@
                         "width": "100vw",
                         "height": "100vh",
                         "alignItems": "center",
-                        "justifyContent": "${@viewportProfile == @hubRoundSmall ? 'center' : 'start'}",
+                        "justifyContent": "${@viewportProfile == @hubRoundSmall ? 'spaceBetween' : 'start'}",
                         "items": [
                             {
                                 "type": "Frame",
                                 "backgroundColor": "rgba(0,0,0,40%)",
-                                "paddingTop": "5vh",
-                                "paddingBottom": "5vh",
-                                "paddingLeft": "5vh",
-                                "paddingRight": "5vh",
                                 "item": [
                                     {
                                         "type": "Container",
@@ -229,9 +164,10 @@
                                                 "width": "100vw",
                                                 "fontSize": "8vh",
                                                 "maxLines": 2,
-                                                "paddingTop": "3vh",
+                                                "paddingTop": "${@viewportProfile == @hubRoundSmall ? '10vh' : '3vh'}",
                                                 "paddingLeft": "3vw",
-                                                "paddingRight": "3vw"
+                                                "paddingRight": "3vw",
+                                                "textAlign": "${@viewportProfile == @hubRoundSmall ? 'center' : 'start'}"
                                             },
                                             {
                                                 "type": "Text",
@@ -242,7 +178,8 @@
                                                 "paddingTop": "1vh",
                                                 "maxLines": 3,
                                                 "paddingLeft": "3vw",
-                                                "paddingRight": "3vw"
+                                                "paddingRight": "3vw",
+                                                "textAlign": "${@viewportProfile == @hubRoundSmall ? 'center' : 'start'}"
                                             }
                                         ]
                                     }
@@ -251,20 +188,70 @@
                             {
                                 "type": "Frame",
                                 "position": "absolute",
-                                "bottom": "2vh",
+                                "bottom": "30%",
                                 "backgroundColor": "${@viewportProfile == @hubRoundSmall ? 'transparent' : 'rgba(0,0,0,40%)'}",
                                 "borderRadius": "20",
-                                "item": {
-                                    "type": "CustomAlexaTransportControls",
-                                    "autoplay": true,
-                                    "primaryControlSize": "10vh",
-                                    "secondaryControlSize": "10vh",
-                                    "mediaComponentId": "videoPlayer",
-                                    "videoID": "${payload.videoplayerData.properties.videoID}",
-                                    "playPauseToggleButtonId": "alexaPlayPauseToggleButton"
-                                }
+                                "item": [
+                                    {
+                                        "type": "AlexaTransportControls",
+                                        "mediaComponentId": "videoPlayer",
+                                        "autoplay": true,
+                                        "secondaryControlSize": "14vh",
+                                        "primaryControlSize": "15vh",
+                                        "secondaryControlsAVGLeft": "M7,6 C7.55,6 8,6.45 8,7 L8,17 C8,17.55 7.55,18 7,18 C6.45,18 6,17.55 6,17 L6,7 C6,6.45 6.45,6 7,6 Z M10.66,12.82 L16.43,16.89 C17.09,17.36 18.01,16.88 18.01,16.07 L18.01,7.93 C18.01,7.12 17.1,6.65 16.43,7.11 L10.66,11.18 C10.09,11.58 10.09,12.42 10.66,12.82 Z",
+                                        "secondaryControlsAVGRight": "M7.58,16.89 L13.35,12.82 C13.91,12.42 13.91,11.58 13.35,11.19 L7.58,7.11 C6.91,6.65 6,7.12 6,7.93 L6,16.07 C6,16.88 6.91,17.35 7.58,16.89 Z M16,7 L16,17 C16,17.55 16.45,18 17,18 C17.55,18 18,17.55 18,17 L18,7 C18,6.45 17.55,6 17,6 C16.45,6 16,6.45 16,7 Z",
+                                        "secondaryControlsRightAction": {
+                                            "type": "SendEvent",
+                                            "arguments": [
+                                                "nextMedia",
+                                                "${payload.videoplayerData.properties.videoID}"
+                                            ]
+                                        },
+                                        "secondaryControlsLeftAction": {
+                                            "type": "SendEvent",
+                                            "arguments": [
+                                                "previousMedia",
+                                                "${payload.videoplayerData.properties.videoID}"
+                                            ]
+                                        }
+                                    }
+                                ]
                             }
                         ]
+                    },
+                    {
+                        "type": "Container",
+                        "width": "100vw",
+                        "item": [
+                            {
+                                "type": "AlexaSlider",
+                                "id": "slider",
+                                "sliderId": "Slider",
+                                "progressValue": "${videoProgressValue}",
+                                "totalValue": "${videoTotalValue}",
+                                "positionPropertyName": "sliderThumbPosition",
+                                "metadataDisplayed": true,
+                                "progressFillColor": "blue",
+                                "metadataPosition": "above_right",
+                                "width": "${@viewportProfile == @hubRoundSmall ? '70%':'90%'}",
+                                "onUpCommand": [
+                                    {
+                                        "type": "ControlMedia",
+                                        "componentId": "videoPlayer",
+                                        "command": "seek",
+                                        "value": "${sliderThumbPosition - videoProgressValue}"
+                                    },
+                                    {
+                                        "type": "ControlMedia",
+                                        "componentId": "videoPlayer",
+                                        "command": "play"
+                                    }
+                                ]
+                            }
+                        ],
+                        "position": "absolute",
+                        "alignItems": "center",
+                        "bottom": "${@viewportProfile == @hubRoundSmall ? '30px': '10px'}"
                     }
                 ]
             }

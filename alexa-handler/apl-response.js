@@ -65,7 +65,7 @@ const buildGridRes = (responseBuilder, data, token = "launchToken") => {
 const buildVideoRes = (responseBuilder, data, token = "videoplayer") => {
     responseBuilder.addDirective({
         type: 'Alexa.Presentation.APL.RenderDocument',
-        version: '1.0',
+        version: '1.6',
         token: token,
         document: videoTemplate,
         datasources: generateVideoDs(data)
