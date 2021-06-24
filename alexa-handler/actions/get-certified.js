@@ -11,6 +11,7 @@ const GetCertifiedHandler = (handlerInput) => {
     if(handlerInput.hasAplSupport){
         let data = {
             title: "GET CERTIFIED",
+            videoID: "getCertified",
             videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/July+Pre-Certificaiton+Information+Session.mp4"
         }
         aplResponse.buildVideoRes(responseBuilder, data);
