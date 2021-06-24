@@ -25,13 +25,20 @@ const playMedia = (handlerInput, media, offsetInMilliseconds = 0) => {
             sessionAttributes.contexts = contexts
     }
     else if(handlerInput.hasAudioPlayerSupport){
+        if(media === 'getCertified') {
+            mediaFound = {
+                name: "get certified",
+                ID: "getCertified",
+                audioUrl: "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3"
+            }
+        }
         speechText = `Playing ${mediaFound.name}`
         responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mediaFound.audioUrl, mediaFound.ID, offsetInMilliseconds, null, { title: mediaFound.name });
     }
     else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
-    return responseBuilder
-           .speak(speechText)
-            .getResponse()
+    let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
+    if(!isPlayBackReq) responseBuilder.speak(speechText)
+    return responseBuilder.getResponse()
 }
 
 const displayMediaList = (handlerInput, curPage) => {
@@ -139,7 +146,7 @@ const handlePreviousNextMedia = (handlerInput, curMediaId, type) => {
 const PauseMediaHandler = (handlerInput) => {
     const { responseBuilder } = handlerInput
     if(handlerInput.hasAplSupport){
-        responseBuilder
+        return responseBuilder
             .addDirective({
                 "type": "Alexa.Presentation.APL.ExecuteCommands",
                 "token": "videoplayer",    
@@ -150,13 +157,16 @@ const PauseMediaHandler = (handlerInput) => {
                         "command": "pause"
                     }
                 ]
-            }) 
+            }).getResponse();
     }
     else {
-        responseBuilder.addAudioPlayerStopDirective()
+        let speechText = `Playback stopped. You can say "main menu" to retrun back to menu`
+        return responseBuilder
+            .addAudioPlayerStopDirective()
+            .speak(speechText)
+            .reprompt(`You can say "main menu" to retrun back to menu`)
+            .getResponse();
     }
-
-    return responseBuilder.getResponse();
     
 }
 
@@ -198,11 +208,16 @@ const NextMediaHandler = (handlerInput) => {
     }
     else {
         let playbackInfo = requestEnvelope.context.AudioPlayer;
-        if(playbackInfo) return handlePreviousNextMedia(handlerInput, playbackInfo.token, "nextMedia");
+        if(playbackInfo){
+            if(playbackInfo.token === 'getCertified'){
+                responseBuilder.addAudioPlayerStopDirective()
+            }
+            else return handlePreviousNextMedia(handlerInput, playbackInfo.token, "nextMedia");
+        } 
     }
     return responseBuilder
         .speak(speechText)
-        .reprompt(speechText)
+        //.reprompt(speechText)
         .getResponse()
 }
 
@@ -220,7 +235,12 @@ const PreviousMediaHandler = async (handlerInput) => {
     }
     else {
         let playbackInfo = requestEnvelope.context.AudioPlayer;
-        if(playbackInfo) return handlePreviousNextMedia(handlerInput, playbackInfo.token, "previousMedia");
+        if(playbackInfo){
+            if(playbackInfo.token === 'getCertified'){
+                responseBuilder.addAudioPlayerStopDirective()
+            }
+            else return handlePreviousNextMedia(handlerInput, playbackInfo.token, "previousMedia");
+        } 
     }
     return responseBuilder
         .speak(speechText)

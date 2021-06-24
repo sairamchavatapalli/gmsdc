@@ -38,7 +38,7 @@
         {
           "name": "InfoSmart Technologies Inc.",
           "id": "infoSmart",
-          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/IST_logo2.png",
+          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/`mbeImages/IST_logo2.png",
           "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
         },
         {
@@ -654,10 +654,10 @@
       },
       {
         "name": "Georgia Minority Supplier Development Council",
-        "ID": "georgiaMinoritySupplierDevelopmentCouncil",
+        "ID": "minoritySupplierDevelopmentCouncil",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/Georgia+Minority+Supplier+Development+Council.jfif",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/Georgia+Minority+Supplier+Development+Council.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3",
         "date": "22-06-2018"
       },
       {
@@ -673,7 +673,7 @@
         "ID": "businessWithEmoryUniversity",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Emory+University.jfif",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Emory+University.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Crystal+King.mp3",
         "date": "20-03-2021"
       },
       {
@@ -681,7 +681,7 @@
         "ID": "businesswithFultonCounty",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Fulton+County.jfif",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Fulton+County.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Tracey+Grace.mp3",
         "date": "15-09-2020"
       },
       {
@@ -697,7 +697,7 @@
         "ID": "businessWithTruist",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Truist.jfif",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Truist.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Valerie+Nesbitt.mp3",
         "date": "23-10-2020"
       },
       {
@@ -713,7 +713,7 @@
         "ID": "opportunityReimagined",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/Opportunity+Reimagined.jfif",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/Opportunity+Reimagined.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Small+Business+COVID19+Resource.mp3",
         "date": "18-08-2020"
       },
       {
@@ -745,7 +745,7 @@
         "ID": "chairmansNightofGiving",
         "imgUrl": "https://i.ytimg.com/vi/sFZuLakSGis/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAclsme7UMBIPwGL_ZDT8Ih4GaA5A",
         "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/Chairman's+Night+of+Giving+2019.mp4",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Small+Business+COVID19+Resource.mp3",
         "date": "13-08-2019"
       },
       {
@@ -785,7 +785,7 @@
         "ID": "ltsbTraceyGrace",
         "imgUrl": "https://i.ytimg.com/vi/RI8D0mTDuEk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCaSp_dUJ8BpwEQ7rW7cg-8cAdk4Q",
         "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Tracey+Grace.mkv",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Small+Business+COVID19+Resource.mp3",
         "date": "22-08-2020"
       },
       {
@@ -801,7 +801,7 @@
         "ID": "ltsbWithAngelaWilliams",
         "imgUrl": "https://i.ytimg.com/vi/D0N5QvBo4WI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD1l3oWCx9MbrlvlC6YOE72vf-buA",
         "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Angela+Williams.mkv",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3",
         "date": "13-01-2018"
       },
       {
@@ -809,7 +809,7 @@
         "ID": "ltsbWithChondraWebsterMeyers",
         "imgUrl": "https://i.ytimg.com/vi/8IBvNiYFdfY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDE3RtUJWNzx3flDF5whVSuOyPf0Q",
         "videoUrl": "https://gmsdc.s3.amazonaws.com/videos/LTSB+Chondra+Webster+Meyers.mkv",
-        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3",
         "date": "22-06-2020"
       },
       {

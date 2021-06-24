@@ -14,13 +14,16 @@ const GetCertifiedHandler = (handlerInput) => {
             videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/July+Pre-Certificaiton+Information+Session.mp4"
         }
         aplResponse.buildVideoRes(responseBuilder, data);
+        responseBuilder.reprompt(speechText)
     }
-    else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
+    else{
+        speechText = `Playing get certified`
+        responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3", "getCertified", 0, null, { title: "GET CERTIFIED" });
+    }
     contexts.unshift(GC.CONTEXTS.GET_CERTIFIED);
     sessionAttributes.contexts = contexts
     return responseBuilder
             .speak(speechText)
-            .reprompt(speechText)
             .getResponse()
 }
 

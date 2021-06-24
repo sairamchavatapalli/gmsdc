@@ -551,7 +551,8 @@
                                 "value": "georgiaMentorProtegeConnection",
                                 "synonyms": [
                                     "protege connection",
-                                    "georgia mentor"
+                                    "georgia mentor",
+                                    "georgia mentor protege connection"
                                 ]
                             }
                         },
@@ -560,7 +561,8 @@
                                 "value": "minoritySupplierDevelopmentCouncil",
                                 "synonyms": [
                                     "supplier development douncil",
-                                    "georgia minority supplier"
+                                    "georgia minority supplier",
+                                    "georgia minority supplier development council"
                                 ]
                             }
                         },
@@ -568,7 +570,9 @@
                             "name": {
                                 "value": "businessWithAtlantaBeltline",
                                 "synonyms": [
-                                    "business with atlanta Beltline"
+                                    "business with atlanta Beltline",
+                                    "how to do business with atlanta Beltline"
+                                    
                                 ]
                             }
                         },
@@ -576,7 +580,8 @@
                             "name": {
                                 "value": "businessWithEmoryUniversity",
                                 "synonyms": [
-                                    "business with emory university"
+                                    "business with emory university",
+                                    "how to do business with emory university"
                                 ]
                             }
                         },
@@ -584,7 +589,8 @@
                             "name": {
                                 "value": "businesswithFultonCounty",
                                 "synonyms": [
-                                    "business with fulton county"
+                                    "business with fulton county",
+                                    "how to do business with fulton county"
                                 ]
                             }
                         },
@@ -592,7 +598,8 @@
                             "name": {
                                 "value": "businessWithSouthernCompany",
                                 "synonyms": [
-                                    "business with southern company"
+                                    "business with southern company",
+                                    "how to do business with southern company"
                                 ]
                             }
                         },
@@ -600,7 +607,8 @@
                             "name": {
                                 "value": "businessWithTruist",
                                 "synonyms": [
-                                    "business with truist"
+                                    "business with truist",
+                                    "how to do business with truist"
                                 ]
                             }
                         },
@@ -608,7 +616,8 @@
                             "name": {
                                 "value": "businessWithUps",
                                 "synonyms": [
-                                    "business with ups"
+                                    "business with ups",
+                                    "how to do business with ups"
                                 ]
                             }
                         },
@@ -641,7 +650,8 @@
                                 "value": "spiritOfAllianceAwardsNominations",
                                 "synonyms": [
                                     "spirit of alliance",
-                                    "alliance awards nominations"
+                                    "alliance awards nominations",
+                                    "2019 spirit of alliance awards nominations"
                                 ]
                             }
                         },
@@ -650,7 +660,8 @@
                                 "value": "chairmansNightofGiving",
                                 "synonyms": [
                                     "chairman's night",
-                                    "night of giving"
+                                    "night of giving",
+                                    "chairman's night of giving 2019"
                                 ]
                             }
                         },
@@ -659,7 +670,8 @@
                                 "value": "diamondAndDenimFashionShow",
                                 "synonyms": [
                                     "diamond and denim",
-                                    "denim fashion show"
+                                    "denim fashion show",
+                                    "gmsd diamond and denim fashion show"
                                 ]
                             }
                         },
@@ -667,6 +679,7 @@
                             "name": {
                                 "value": "stateOfTheCouncil",
                                 "synonyms": [
+                                    "gmsdc state of the council",
                                     "state of the council",
                                     "state council"
                                 ]
@@ -676,7 +689,8 @@
                             "name": {
                                 "value": "resourceSeriesNowCorporation",
                                 "synonyms": [
-                                    "now corporation"
+                                    "now corporation",
+                                    "resource series now corporation"
                                 ]
                             }
                         },
@@ -692,7 +706,8 @@
                             "name": {
                                 "value": "ltsbCrystalKing",
                                 "synonyms": [
-                                    "crystal king"
+                                    "crystal king",
+                                    "ltsb with crystal king"
                                 ]
                             }
                         },
@@ -700,7 +715,8 @@
                             "name": {
                                 "value": "ltsbTraceyGrace",
                                 "synonyms": [
-                                    "tracey grace"
+                                    "tracey grace",
+                                    "ltsb with tracey grace"
                                 ]
                             }
                         },
@@ -708,7 +724,8 @@
                             "name": {
                                 "value": "ltsbValerieNesbitt",
                                 "synonyms": [
-                                    "valerie nesbitt"
+                                    "valerie nesbitt",
+                                    "ltsb with valerie nesbitt"
                                 ]
                             }
                         },
@@ -716,7 +733,8 @@
                             "name": {
                                 "value": "ltsbWithChondraWebsterMeyers",
                                 "synonyms": [
-                                    "chondra webster meyers"
+                                    "chondra webster meyers",
+                                    "ltsb with chondra webster meyers"
                                 ]
                             }
                         },
@@ -724,7 +742,8 @@
                             "name": {
                                 "value": "ltsbWithCalvinMcCoy",
                                 "synonyms": [
-                                    "calvin mcCoy"
+                                    "calvin mcCoy",
+                                    "ltsb with calvin mcCoy"
                                 ]
                             }
                         },
@@ -732,7 +751,8 @@
                             "name": {
                                 "value": "ltsbWithAngelaWilliams",
                                 "synonyms": [
-                                    "angela williams"
+                                    "angela williams",
+                                    "ltsb with angela williams"
                                 ]
                             }
                         }

@@ -22,7 +22,14 @@
             ]
         }
     },
-    "onMount": [],
+    "onMount": [
+        {
+            "type": "AutoPage",
+            "componentId": "MyPager",
+            "duration": 2000,
+            "delay": 1000
+      }
+    ],
     "graphics": {},
     "commands": {},
     "layouts": {
@@ -236,6 +243,7 @@
                     },
                     {
                         "type": "Pager",
+                        "id": "MyPager",
                         "width": "100vw",
                         "height": "70vh",
                         "paddingRight": "3vw",

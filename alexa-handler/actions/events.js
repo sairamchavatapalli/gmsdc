@@ -160,7 +160,6 @@ const showEventForMonth = async (handlerInput, month) => {
         let { text, dataList } = getAplEventListData(foundList);
         listItems = dataList
         speechText += text
-        speechText += ' Say event name to know more details'
     }
     if(handlerInput.hasAplSupport){
     
@@ -169,11 +168,11 @@ const showEventForMonth = async (handlerInput, month) => {
             listItems,
             count: listItems.length
         }
-
+        speechText += ' Click DETAILS button or,'
         aplResponse.buildPageRes(responseBuilder, data)
        
     }
-
+    speechText += ' Say event name to know more details'
     contexts.unshift(GC.CONTEXTS.EVENT_LIST)
 
     sessionAttributes.contexts = contexts
