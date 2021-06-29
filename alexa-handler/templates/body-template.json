@@ -122,7 +122,7 @@
                                 "type": "Text",
                                 "width": "75%",
                                 "text": "${payload.bodyTemp2Data.hintText}",
-                                "fontWeight": "100",
+                                "fontWeight": "300",
                                 "fontSize": "3vw",
                                 "textAlign": "left",
                                 "textAlignVertical": "auto"

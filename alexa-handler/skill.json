@@ -165,6 +165,7 @@
                     ],
                     "samples": [
                         "calendar events",
+                        "gmsdc event",
                         "gmsdc events",
                         "take to {eventName}",
                         "{month} {date_number}",

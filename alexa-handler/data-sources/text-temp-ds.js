@@ -9,7 +9,7 @@ const generateTextDs = (data) => {
             "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
             "title": data.title,
             "text": data.text,
-            "hintText": data.hintText,
+            "hintText": hintText,
             "headerBackButtonCommand": data.headerBackButtonCommand,
         }
     }

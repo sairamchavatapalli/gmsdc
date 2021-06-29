@@ -260,7 +260,7 @@
                                     "type": "Text",
                                     "width": "75%",
                                     "text": "${hintText}",
-                                    "fontWeight": "100",
+                                    "fontWeight": "300",
                                     "fontSize": "3vw",
                                     "textAlign": "left",
                                     "textAlignVertical": "auto"

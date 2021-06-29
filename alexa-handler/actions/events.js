@@ -21,9 +21,9 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
             let data = {
                 title: eventData.Name,
                 bgImg: eventData.ImageUrl,
-                "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
-                "text": eventData.Description,
-                "headerBackButtonCommand": {
+                text: eventData.Description,
+                hintText: "go back",
+                headerBackButtonCommand: {
                     "type": "SendEvent",
                     "arguments": [
                         "goBack",
@@ -73,9 +73,9 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
                 let data = {
                     title: eventData.Name,
                     bgImg: eventData.ImageUrl,
-                    "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
-                    "text": eventData.Description,
-                    "headerBackButtonCommand": {
+                    text: eventData.Description,
+                    hintText: "go back",
+                    headerBackButtonCommand: {
                         "type": "SendEvent",
                         "arguments": [
                             "goBack",
@@ -185,15 +185,38 @@ const showEventForMonth = async (handlerInput, month) => {
 }
 
 const askForMonth = ( handlerInput ) => {
+    const { attributesManager, responseBuilder } = handlerInput
     let speechText = `For a breakdown of our calendar of events, please specify a month.`;
-    return handlerInput.responseBuilder
+    let sessionAttributes = attributesManager.getSessionAttributes();
+    let contexts = sessionAttributes.contexts || []
+    if(handlerInput.hasAplSupport){
+        let curMonthStr = moment().format('MMMM');
+        let data = {
+            title: "EVENTS",
+            bgImg: "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
+            text: speechText,
+            hintText: curMonthStr,
+            headerBackButtonCommand: {
+                "type": "SendEvent",
+                "arguments": [
+                    "goBack"
+                ]
+            }
+        }
+        aplResponse.buildTextRes(responseBuilder, data)
+    }
+    contexts.unshift(GC.CONTEXTS.EVENT_LIST)
+
+    sessionAttributes.contexts = contexts
+    sessionAttributes.repeatSpeech = speechText
+    return responseBuilder
             .speak(speechText)
             .reprompt(speechText)
             .getResponse()
 }
 
 const EventsHandler = (handlerInput) => {
-    const { responseBuilder, attributesManager, requestEnvelope, Alexa } = handlerInput;
+    const { attributesManager, requestEnvelope, Alexa } = handlerInput;
 
     let sessionAttributes = attributesManager.getSessionAttributes();
     let eventsData = sessionAttributes.eventData || {}
@@ -226,13 +249,7 @@ const EventsHandler = (handlerInput) => {
         else if(month && finalDate) return showEventByDateAndMonth(handlerInput, month, finalDate)
     }
     else if(month) return showEventForMonth(handlerInput, month)
-    else if(finalDate) speechText = `Please provide the month`
     else return askForMonth(handlerInput);
-    return responseBuilder
-            .speak(speechText)
-            .reprompt(speechText)
-            .getResponse()
-
 }
 
 module.exports = {
