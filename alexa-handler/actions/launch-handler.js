@@ -9,23 +9,21 @@ const LaunchHandler = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let speechText = `Hi, Welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization.
-                      Would you like to hear the menu option?`
-    let repromptText = `"show main menu" to see the menu`;
+    Would you like to hear the menu option?`
+    let repromptText = `Would you like to hear the menu option?`
 
     if (handlerInput.hasAplSupport) {
+        let text = speechText
         let data = {
             backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/launchBG.jpg",
             title: "GMSDC",
             image: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/GMSDC_Img.png",
-            primaryText: speechText,
-            hintText: repromptText
+            primaryText: text,
+            hintText: `"show main menu" to see the menu`
         }
-        aplResponse.buildBodyRes(responseBuilder, data)
+        aplResponse.buildBodyRes(responseBuilder, data);
+        speechText = ''
     }
-    else{
-        responseBuilder
-            .speak(speechText)
-    } 
 
     contexts.unshift(GC.CONTEXTS.SHOW_MENU);
 
@@ -35,6 +33,7 @@ const LaunchHandler = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
+        .speak(speechText)
         .reprompt(repromptText)
         .getResponse();
 }

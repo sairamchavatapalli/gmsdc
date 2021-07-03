@@ -221,7 +221,6 @@ const EventsHandler = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let eventsData = sessionAttributes.eventData || {}
 
-    let speechText = ''
     let eventSlot = Alexa.getSlot(requestEnvelope, 'eventName');
     let eventName = getValueBySlot(eventSlot) || eventsData.eventName
     let date_number = Alexa.getSlotValue(requestEnvelope, 'date_number');

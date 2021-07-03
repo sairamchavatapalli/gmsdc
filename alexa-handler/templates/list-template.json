@@ -9,18 +9,7 @@
         }
     ],
     "onMount": [
-        {
-            "type": "SpeakItem",
-            "componentId": "listTitleId",
-            "highlightMode": "line"
-        },
-        {
-            "type": "SpeakList",
-            "componentId": "speakableSequence",
-            "align": "center",
-            "count": "${payload.listTemplate1ListData.properties.count}",
-            "start": 0
-        }
+       
     ],
     "resources": [
         {

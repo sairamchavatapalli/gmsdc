@@ -9,6 +9,7 @@ const displayMbeList = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let speechText = `Well, Here are the list of companies,. <break time = '0.15s'/>`;
+    let repromptText = ' Say company name to know more details'
 
     let mbesData = GC.DATA.MBESDATA;
 
@@ -31,7 +32,7 @@ const displayMbeList = (handlerInput) => {
         })
     })
 
-    speechText += ' Say company name to know more details'
+    speechText += repromptText
 
     if(handlerInput.hasAplSupport){
 
@@ -45,10 +46,7 @@ const displayMbeList = (handlerInput) => {
             listTitle: `Here are the list of MBE's. Please select the one to know more about!`
         }
         aplResponse.buildListRes(responseBuilder, data)
-    }
-    else {
-        responseBuilder
-            .speak(speechText)
+        speechText = ""
     }
 
     contexts.unshift(GC.CONTEXTS.MBE_MENU);
@@ -59,7 +57,8 @@ const displayMbeList = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .reprompt(speechText)
+            .speak(speechText)
+            .reprompt(repromptText)
             .getResponse()
 
 }
@@ -74,9 +73,8 @@ const displayMbeMember = (handlerInput, mbeName) => {
     let mbesData = GC.DATA.MBESDATA;
     let mbeMemData = mbesData.list.find( item => item.id === mbeName);
     let speechText = ''
-    if(!mbeMemData) speechText = `Sorry, unable to get mbe with that name . You can say view mbes to see all mbes`;
+    if(!mbeMemData) speechText = `Sorry, unable to get mbe with that name. You can say show mbes to see all mbes`;
     else {
-        speechText = mbeMemData.speechText
         if (handlerInput.hasAplSupport) {
             let data = {
                 backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mbeDataBG.jpg",
@@ -87,11 +85,8 @@ const displayMbeMember = (handlerInput, mbeName) => {
                 hintText: '"go back" to return back to mbe list'
             }
             aplResponse.buildBodyRes(responseBuilder, data)
+            speechText = ''
         }
-        else{
-            responseBuilder
-                .speak(speechText)
-        } 
     }
 
     contexts.unshift(GC.CONTEXTS.MBE_MEM);
@@ -102,7 +97,8 @@ const displayMbeMember = (handlerInput, mbeName) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .reprompt(speechText)
+            .speak(speechText)
+            .reprompt(handlerInput.t('REPROMPT_MSG'))
             .getResponse()
 }
 

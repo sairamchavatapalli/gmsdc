@@ -14,6 +14,7 @@ module.exports = {
             GOODBYE_MSG: 'Goodbye!',
             REFLECTOR_MSG: 'You just triggered {{intentName}}',
             FALLBACK_MSG: 'Sorry, I don\'t know about that. Please try again.',
+            REPROMPT_MSG: `What would you like to do next? `,
             ERROR_MSG: "Sorry, I did not understand that. Please say again."
         }
     },

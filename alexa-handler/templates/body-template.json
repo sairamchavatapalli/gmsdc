@@ -30,14 +30,7 @@
             ]
         }
     },
-    "onMount": [
-        {
-            "type": "SpeakItem",
-            "componentId": "Narrative",
-            "highlightMode": "line",
-            "align": "visible"
-        }
-    ],
+    "onMount": [],
     "graphics": {},
     "commands": {},
     "layouts": {},

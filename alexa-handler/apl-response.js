@@ -12,7 +12,7 @@ const { generateListDs } = require('./data-sources/list-temp-ds');
 const { generateGridDs } = require('./data-sources/grid-temp-ds');
 const { generateVideoDs } = require('./data-sources/video-temp-ds')
 
-const buildPageRes = (responseBuilder, data,  token = "launchToken") => {
+const buildPageRes = (responseBuilder, data, token = "launchToken") => {
     responseBuilder.addDirective({
         type: 'Alexa.Presentation.APL.RenderDocument',
         version: '1.0',
@@ -28,7 +28,7 @@ const buildTextRes = (responseBuilder, data, token = "launchToken") => {
         version: '1.0',
         token: token,
         document: textTemplate,
-        datasources:  generateTextDs(data)
+        datasources: generateTextDs(data)
     })
 }
 
@@ -38,8 +38,25 @@ const buildListRes = (responseBuilder, data, token = "launchToken") => {
         version: '1.0',
         token: token,
         document: listTemplate,
-        datasources:  generateListDs(data)
-    })
+        datasources: generateListDs(data)
+    }).addDirective({
+        type: 'Alexa.Presentation.APL.ExecuteCommands',
+          token: token,
+          commands: [
+            {
+                "type": "SpeakItem",
+                "componentId": "listTitleId",
+                "highlightMode": "line"
+            },
+            {
+                "type": "SpeakList",
+                "componentId": "speakableSequence",
+                "align": "center",
+                "count": "${payload.listTemplate1ListData.properties.count}",
+                "start": 0
+            }
+          ]
+    }) 
 }
 
 const buildBodyRes = (responseBuilder, data, token = "launchToken") => {
@@ -48,7 +65,18 @@ const buildBodyRes = (responseBuilder, data, token = "launchToken") => {
         version: '1.0',
         token: token,
         document: bodyTemplate,
-        datasources:  generateBodyDs(data)
+        datasources: generateBodyDs(data)
+    }).addDirective({
+        type: 'Alexa.Presentation.APL.ExecuteCommands',
+        token: token,
+        commands: [
+            {
+                type: 'SpeakItem',
+                componentId: 'Narrative',
+                highlightMode: 'line',
+                align: 'last'
+            }
+        ]
     })
 }
 
