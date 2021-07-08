@@ -6,7 +6,7 @@ const GetCertifiedHandler = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = `Here is the certification process video`;
+    let speechText = ``;
 
     if(handlerInput.hasAplSupport){
         let data = {
@@ -15,7 +15,7 @@ const GetCertifiedHandler = (handlerInput) => {
             videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/July+Pre-Certificaiton+Information+Session.mp4"
         }
         aplResponse.buildVideoRes(responseBuilder, data);
-        //responseBuilder.reprompt(speechText)
+        speechText = `Here is the certification process video`
     }
     else{
         speechText = `Playing get certified`

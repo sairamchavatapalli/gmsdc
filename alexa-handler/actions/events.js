@@ -10,6 +10,7 @@ let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july'
 const showEventByDateAndMonth = async (handlerInput, month, date ) => {
     const { responseBuilder, attributesManager } = handlerInput
     let speechText = '';
+    let repromptText = ''
     date = date.length == 1 ? `0${date}`: date
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
@@ -37,15 +38,18 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
         sessionAttributes.contexts = contexts
         sessionAttributes.goBackArguments = [eventData.Month]
         speechText = `${eventData.Description}`
+        repromptText = `Try Say, go back to return back to event list`
     }
     else {
-        speechText = `No events exist for provided month and date. Try saying 'open calendar events on ${month} to see the list`;
+        speechText = `No events exist for provided month and date.` ;
+        repromptText = `Try say, 'open calendar events on ${month} to see the list`;
+        speechText += repromptText
     }
     delete sessionAttributes.eventData
     
     return responseBuilder
         .speak(speechText)
-        .reprompt(speechText)
+        .reprompt(repromptText)
         .getResponse()
 }
 
@@ -53,7 +57,8 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
     const { responseBuilder, attributesManager } = handlerInput
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
-    let speechText = ''
+    let speechText = '';
+    let repromptText = ''
     let eventsList = await getEventFromLocal();
     let curMonth = moment().month();
     let eventFoundList = eventsList.filter( eventData => {
@@ -86,6 +91,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
                 aplResponse.buildTextRes(responseBuilder, data)
             }
             speechText = `${eventData.Description}`
+            repromptText = `Try Say go back to return back to event list`
             delete sessionAttributes.eventData
             sessionAttributes.goBackArguments = [eventData.Month]
             contexts.unshift(GC.CONTEXTS.EVENT_FOUND)
@@ -95,7 +101,8 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
             let { text, dataList } = getAplEventListData(eventFoundList, true);
             let listItems = dataList
             speechText += text
-            speechText += 'Please Say month to select the event';
+            repromptText = 'Please Say month to select the event'
+            speechText += repromptText;
             if(handlerInput.hasAplSupport){
     
                 let data = {
@@ -109,12 +116,13 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
         }
     }
     else {
-        speechText = `Sorry, No events matched with that name ${eventName}`
+        speechText = `Sorry, No events matched with that name ${eventName}`;
+        repromptText = `Try Say open main menu to return back to main menu`
     }
     sessionAttributes.contexts = contexts
     return responseBuilder
         .speak(speechText)
-        .reprompt(speechText)
+        .reprompt(repromptText)
         .getResponse()
 }
 
@@ -123,7 +131,7 @@ const getAplEventListData = (list, addDateToStr) => {
     let dataList = []
     list.forEach( (item, i) => {
         if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
-        else text += `<break time = '0.7s'/> ${item.Name}`;
+        else text += `<break time = '0.5s'/> ${item.Name}`;
         if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
         else text += ','
         let month = item.Month.slice(0, 3).toUpperCase()
@@ -153,7 +161,8 @@ const showEventForMonth = async (handlerInput, month) => {
 
     let eventsList = await getEventFromLocal();
     let foundList = eventsList.filter( data => data.Month === month);
-    let speechText = 'Sorry, There is no events for the provided month.'
+    let speechText = '';
+    let repromptText = ''
     let listItems = []
     if(foundList.length > 0 ){
         speechText = `Here are the events in ${month}. `
@@ -161,18 +170,23 @@ const showEventForMonth = async (handlerInput, month) => {
         listItems = dataList
         speechText += text
     }
+    else {
+        speechText = 'Sorry, There is no events for the provided month.';
+        repromptText = 'Please provide valid month'
+    }
     if(handlerInput.hasAplSupport){
-    
+
         let data = {
             title: 'CALENDAR EVENTS',
             listItems,
             count: listItems.length
         }
-        speechText += ' Click DETAILS button or,'
+        repromptText = ' Click DETAILS button or,'
         aplResponse.buildPageRes(responseBuilder, data)
        
     }
-    speechText += ' Say event name to know more details'
+    repromptText += ' Say event name to know more details'
+    speechText += repromptText
     contexts.unshift(GC.CONTEXTS.EVENT_LIST)
 
     sessionAttributes.contexts = contexts
@@ -180,7 +194,7 @@ const showEventForMonth = async (handlerInput, month) => {
 
     return responseBuilder
             .speak(speechText)
-            .reprompt(speechText)
+            .reprompt(repromptText)
             .getResponse()
 }
 
@@ -243,7 +257,7 @@ const EventsHandler = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes);
 
     if(isPastMonth) {
-        let speechText = `Sorry, We can't process past months. Please provide valid month`
+        let speechText = `Sorry, We can't process past months. Please provide a valid month`
         return responseBuilder
             .speak(speechText)
             .reprompt(`Please provide valid month`)

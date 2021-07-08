@@ -6,7 +6,9 @@ const GoBackHandler = (handlerInput, arguments) => {
 
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
-    let speechText = `Sorry, The command not available for this screen. Please try some other or say "help" for help!`;
+    let speechText = `Sorry, The command not available for this screen.`;
+    let repromptText = 'Please try some other or say "help" for help!';
+    speechText += repromptText
 
     if(contexts.length > 0){
         let curContext = contexts[0];
@@ -23,7 +25,7 @@ const GoBackHandler = (handlerInput, arguments) => {
 
     return responseBuilder
             .speak(speechText)
-            .reprompt(speechText)
+            .reprompt(repromptText)
             .getResponse()
 }
 

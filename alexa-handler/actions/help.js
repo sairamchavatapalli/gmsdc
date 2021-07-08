@@ -8,8 +8,8 @@ const HelpHandler = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let speechText = `The GMSDC Alexa skill gives you the latest update and the events happening with GMSDC.
-    Here you can register for events, know about MBE, you can see calendar events and more. Please say "Alexa open main menu"
-    to see available menu list`
+    Here you can register for events, know about MBE, you can see calendar events and more.`
+    let repromptText = `What do you want to next?`
 
     if(contexts.length > 0){
         let curContext = contexts[0];
@@ -26,7 +26,7 @@ const HelpHandler = (handlerInput) => {
 
     return responseBuilder
         .speak(speechText)
-        .reprompt(speechText)
+        .reprompt(repromptText)
         .getResponse()
 
 }

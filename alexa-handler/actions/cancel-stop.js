@@ -1,6 +1,6 @@
 const CancelAndStopHandler = (handlerInput) => {
     const { responseBuilder } = handlerInput
-    let speechText = "Thank you for using GMSDC. Have a nice day!";
+    let speechText = "Thank you for using GMSDC. Have a great day!";
     if(!handlerInput.hasAplSupport){
         responseBuilder
             .addAudioPlayerClearQueueDirective('CLEAR_ALL')

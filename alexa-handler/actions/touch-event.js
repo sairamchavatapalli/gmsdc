@@ -36,7 +36,10 @@ const TouchHandler = (handlerInput) => {
             let curMediaId = arguments[1];
             if(curMediaId === 'getCertified') speechText = `Sorry, there are no more certification audios to play. What else do you want to next?`
             else if(type === "nextMedia" || type === "previousMedia") return intents.handlePreviousNextMedia(handlerInput, curMediaId, type)
-            else if(type === "endVideo") speechText = `You can say "play next video" to play next or say "go back" to return back. What else do you want to next?`
+            else if(type === "endVideo"){
+                if(curContext === GC.CONTEXTS.GET_CERTIFIED) speechText = `Try say "go back" to return back to main menu. What else do you want to next?`
+                else speechText = `You can say "play next video" to play next or say "go back" to return back. What else do you want to next?`
+            } 
         }
     }
 
