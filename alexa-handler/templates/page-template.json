@@ -26,14 +26,17 @@
         {
             "type": "AutoPage",
             "componentId": "MyPager",
-            "duration": 2000,
-            "delay": 1000
+            "duration": 2500,
+            "delay": 2500
       }
     ],
     "graphics": {},
     "commands": {},
     "layouts": {
         "eventInfo": {
+            "parameters": [
+                "internalIndex"
+            ],
             "item": [
                 {
                     "type": "Container",
@@ -147,6 +150,8 @@
                                         {
                                             "type": "Text",
                                             "text": "${data.name}",
+                                            "speech": "${data.textSpeech}",
+                                            "id": "readName${internalIndex}",
                                             "textAlign": "center",
                                             "textAlignVertical": "auto",
                                             "fontWeight": "bold",
@@ -249,6 +254,11 @@
                         "paddingRight": "3vw",
                         "onPageChanged": [
                             {
+                                "type": "SpeakItem",
+                                "componentId": "readName${event.source.value}",
+                                "highlightMode": "line"
+                            },
+                            {
                                 "type": "SetValue",
                                 "componentId": "rectangleHubPageCounterId",
                                 "property": "text",
@@ -258,7 +268,8 @@
                         "data": "${payload.eventListData.properties.listItems}",
                         "item": [
                             {
-                                "type": "eventInfo"
+                                "type": "eventInfo",
+                                "internalIndex": "${index}"
                             }
                         ],
                         "grow": 1

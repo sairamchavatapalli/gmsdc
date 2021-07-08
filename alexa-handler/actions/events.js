@@ -122,8 +122,8 @@ const getAplEventListData = (list, addDateToStr) => {
     let text = ''
     let dataList = []
     list.forEach( (item, i) => {
-        if(i === list.length - 1) text += `and <break time = '0.40s'/> ${item.Name}`;
-        else text += `<break time = '0.40s'/> ${item.Name}`;
+        if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
+        else text += `<break time = '0.7s'/> ${item.Name}`;
         if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
         else text += ','
         let month = item.Month.slice(0, 3).toUpperCase()
@@ -216,7 +216,7 @@ const askForMonth = ( handlerInput ) => {
 }
 
 const EventsHandler = (handlerInput) => {
-    const { attributesManager, requestEnvelope, Alexa } = handlerInput;
+    const { attributesManager, requestEnvelope, responseBuilder, Alexa } = handlerInput;
 
     let sessionAttributes = attributesManager.getSessionAttributes();
     let eventsData = sessionAttributes.eventData || {}
@@ -242,7 +242,13 @@ const EventsHandler = (handlerInput) => {
     sessionAttributes.eventData = eventsData
     attributesManager.setSessionAttributes(sessionAttributes);
 
-    if(isPastMonth) speechText = `We can't process past months. Please provide valid month`
+    if(isPastMonth) {
+        let speechText = `Sorry, We can't process past months. Please provide valid month`
+        return responseBuilder
+            .speak(speechText)
+            .reprompt(`Please provide valid month`)
+            .getResponse()
+    }
     else if(eventName || (month && finalDate) ){
         if(eventName) return showEventByNameAndMonth(handlerInput, eventName, month);
         else if(month && finalDate) return showEventByDateAndMonth(handlerInput, month, finalDate)

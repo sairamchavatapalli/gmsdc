@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "gmsd dev",
+            "invocationName": "test anand",
             "modelConfiguration": {
                 "fallbackIntentSensitivity": {
                     "level": "LOW"
@@ -66,7 +66,8 @@
                     "samples": [
                         "go back",
                         "back to previous intent",
-                        "previous intent"
+                        "previous intent",
+                        "return back"
                     ]
                 },
                 {
@@ -84,8 +85,8 @@
                     "slots": [],
                     "samples": [
                         "get ceritied",
-                        "gmsdc get certified",
-                        "gmsdc certified",
+                        "g. m. s. d. c. get certified",
+                        "g. m. s. d. c. certified",
                         "how to get certification",
                         "how to certifie",
                         "i want to get certified",
@@ -165,8 +166,8 @@
                     ],
                     "samples": [
                         "calendar events",
-                        "gmsdc event",
-                        "gmsdc events",
+                        "g. m. s. d. c. event",
+                        "g. m. s. d. c. events",
                         "take to {eventName}",
                         "{month} {date_number}",
                         "{month} {date_ordinal}",
@@ -219,11 +220,11 @@
                         "start audio {video}",
                         "play audio {video}",
                         "{video}",
-                        "GMSDC videos",
-                        "show GMSDC TV",
-                        "gmsdc spotlight",
-                        "gmsdc spot light",
-                        "open GMSDC TV",
+                        "g. m. s. d. c. videos",
+                        "show g. m. s. d. c. TV",
+                        "g. m. s. d. c. spotlight",
+                        "g. m. s. d. c. spot light",
+                        "open g. m. s. d. c. TV",
                         "select G. M. S. D. C.  T. V.",
                         "open G. M. S. D. C.  T. V.",
                         "show all videos",
@@ -521,7 +522,7 @@
                             "name": {
                                 "value": "gmsdcAnnualMeeting",
                                 "synonyms": [
-                                    "gmsdc annual meeting",
+                                    "g. m. s. d. c. annual meeting",
                                     "annual meeting"
                                 ]
                             }
@@ -680,7 +681,7 @@
                             "name": {
                                 "value": "stateOfTheCouncil",
                                 "synonyms": [
-                                    "gmsdc state of the council",
+                                    "g. m. s. d. c. state of the council",
                                     "state of the council",
                                     "state council"
                                 ]

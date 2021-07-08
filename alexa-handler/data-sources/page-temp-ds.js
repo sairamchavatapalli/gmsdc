@@ -15,7 +15,14 @@ const generatePageDs = (data) => {
             "properties": {
                 "count": data.count,
                 "listItems": data.listItems
-            }
+            },
+            "transformers": [
+                {
+                    "transformer": "textToSpeech",
+                    "inputPath": "listItems[*].name",
+                    "outputName": "textSpeech"
+                }
+            ]
         }
     }
     return dataSources;
