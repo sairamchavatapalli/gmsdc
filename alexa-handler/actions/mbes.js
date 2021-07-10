@@ -8,7 +8,7 @@ const displayMbeList = (handlerInput) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
 
-    let speechText = `Well, Here are the list of companies,. <break time = '0.15s'/>`;
+    let speechText = `Okay, Here are the list of companies,. <break time = '0.15s'/>`;
     let repromptText = ' Say company name to know more details'
 
     let mbesData = GC.DATA.MBESDATA;

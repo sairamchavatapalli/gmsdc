@@ -687,6 +687,13 @@
         "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3"
       },
       {
+        "name": "How to Do Business with Grady Health System",
+        "ID": "gradyHealthSystem",
+        "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Grady+Health+System.jfif",
+        "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/gmsdcSpotlight/How+to+Do+Business+with+Southern+Company.mp4",
+        "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3"
+      },
+      {
         "name": "How to Do Business with Truist",
         "ID": "businessWithTruist",
         "imgUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/gmsdcSpotlight/How+to+Do+Business+with+Truist.jfif",

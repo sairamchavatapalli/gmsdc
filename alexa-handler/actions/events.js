@@ -137,12 +137,12 @@ const getAplEventListData = (list, addDateToStr) => {
         let month = item.Month.slice(0, 3).toUpperCase()
         dataList.push(
                 {
-                    day: item.Date,
-                    month: month,
+                    date: `${month} ${item.Date}`,
                     time: item.Time,
                     image: item.ImageUrl,
                     name: item.Name,
                     location: item.Location,
+                    backgroundImage:"https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events.jpg",
                     primaryAction: [
                         {
                             "type": "SendEvent",

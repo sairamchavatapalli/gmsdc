@@ -614,6 +614,15 @@
                         },
                         {
                             "name": {
+                                "value": "gradyHealthSystem",
+                                "synonyms": [
+                                    "grady health system",
+                                    "how to do business with grady health system"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
                                 "value": "businessWithTruist",
                                 "synonyms": [
                                     "business with truist",

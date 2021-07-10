@@ -42,189 +42,63 @@
                     "type": "Container",
                     "width": "100%",
                     "height": "100%",
-                    "direction": "row",
                     "items": [
                         {
-                            "type": "Container",
-                            "width": "50%",
-                            "height": "100%",
-                            "items": [
-                                {
-                                    "type": "AlexaBackground",
-                                    "backgroundImageSource": "${data.image}"
-                                },
-                                {
-                                    "type": "Container",
-                                    "width": "100%",
-                                    "height": "100%",
-                                    "item": [
-                                        {
-                                            "type": "Frame",
-                                            "width": "50%",
-                                            "height": "30%",
-                                            "alignSelf": "start",
-                                            "borderRadius": "3",
-                                            "backgroundColor": "#f47f37",
-                                            "items": [
-                                                {
-                                                    "type": "Container",
-                                                    "width": "100%",
-                                                    "height": "100%",
-                                                    "item": [
-                                                        {
-                                                            "type": "Text",
-                                                            "textAlign": "auto",
-                                                            "textAlignVertical": "auto",
-                                                            "text": "${data.day}",
-                                                            "color": "#fff",
-                                                            "fontWeight": "bold",
-                                                            "fontSize": "${@viewportProfile != @hubRoundSmall ? '60' : '40'}"
-                                                        },
-                                                        {
-                                                            "type": "Text",
-                                                            "text": "${data.month}",
-                                                            "fontWeight": "bold",
-                                                            "fontSize": "50"
-                                                        }
-                                                    ],
-                                                    "direction": "column",
-                                                    "alignItems": "center",
-                                                    "justifyContent": "spaceAround"
-                                                }
-                                            ],
-                                            "left": "50"
-                                        },
-                                        {
-                                            "type": "Frame",
-                                            "width": "60%",
-                                            "height": "30%",
-                                            "backgroundColor": "#fff",
-                                            "borderRadius": "3px",
-                                            "items": [
-                                                {
-                                                    "type": "Container",
-                                                    "width": "100%",
-                                                    "height": "100%",
-                                                    "item": [
-                                                        {
-                                                            "type": "Text",
-                                                            "color": "#777",
-                                                            "text": "${data.time}",
-                                                            "textAlignVertical": "center",
-                                                            "textAlign": "center",
-                                                            "fontWeight": "bold",
-                                                            "fontSize": "${@viewportProfile != @hubRoundSmall ? '4vw' : '5vw'}",
-                                                            "lineHeight": "${@viewportProfile != @hubRoundSmall ? '' : '2'}"
-                                                        }
-                                                    ],
-                                                    "alignItems": "center",
-                                                    "justifyContent": "center"
-                                                }
-                                            ]
-                                        }
-                                    ],
-                                    "justifyContent": "spaceAround",
-                                    "direction": "column",
-                                    "alignItems": "center"
-                                }
-                            ],
-                            "justifyContent": "start"
+                            "type": "AlexaBackground",
+                            "backgroundImageSource": "${data.backgroundImage}"
                         },
                         {
                             "type": "Container",
-                            "width": "50%",
-                            "height": "100%",
-                            "items": [
+                            "width": "40%",
+                            "height": "60%",
+                            "item": [
                                 {
-                                    "type": "AlexaBackground",
-                                    "backgroundColor": "#0078bc"
-                                },
-                                {
-                                    "type": "Container",
+                                    "type": "Frame",
                                     "width": "100%",
-                                    "height": "100%",
-                                    "alignItems": "center",
-                                    "direction": "column",
-                                    "justifyContent": "spaceAround",
+                                    "height": "30%",
+                                    "borderRadius": "3",
+                                    "backgroundColor": "#f47f37",
                                     "items": [
-                                        {
-                                            "type": "Text",
-                                            "text": "${data.name}",
-                                            "speech": "${data.textSpeech}",
-                                            "id": "readName${internalIndex}",
-                                            "textAlign": "center",
-                                            "textAlignVertical": "auto",
-                                            "fontWeight": "bold",
-                                            "color": "#fff",
-                                            "fontSize": "4vw",
-                                            "alignSelf": "${@viewportProfile != @hubRoundSmall ? 'center' : 'start'}",
-                                            "width": "${@viewportProfile != @hubRoundSmall ? '100%' : '80%'}"
-                                        },
                                         {
                                             "type": "Container",
                                             "width": "100%",
-                                            "height": "30%",
-                                            "direction": "${@viewportProfile != @hubRoundSmall ? 'row' : 'column'}",
-                                            "items": [
+                                            "height": "100%",
+                                            "item": [
                                                 {
-                                                    "type": "Frame",
-                                                    "width": "80px",
-                                                    "height": "80px",
-                                                    "backgroundColor": "#fff",
-                                                    "borderRadius": "100",
-                                                    "items": [
-                                                        {
-                                                            "type": "Image",
-                                                            "width": "100%",
-                                                            "padding": "20px",
-                                                            "scale": "best-fit",
-                                                            "align": "left",
-                                                            "source": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/location-1132647_1280.png"
-                                                        }
-                                                    ]
+                                                    "type": "Text",
+                                                    "text": "${data.date}",
+                                                    "color": "#fff",
+                                                    "fontWeight": "bold",
+                                                    "fontSize": "3vw"
                                                 },
                                                 {
                                                     "type": "Text",
-                                                    "text": "${data.location}",
-                                                    "grow": 0.5,
-                                                    "fontWeight": "bold",
-                                                    "fontSize": "4vw"
+                                                    "text": "${data.time}",
+                                                    "fontSize": "3vw"
                                                 }
                                             ],
-                                            "alignItems": "center",
                                             "justifyContent": "spaceAround"
-                                        },
-                                        {
-                                            "type": "Container",
-                                            "width": "100%",
-                                            "items": [
-                                                {
-                                                    "type": "TouchWrapper",
-                                                    "onPress": "${data.primaryAction}",
-                                                    "item": [
-                                                        {
-                                                            "type": "Text",
-                                                            "text": "DETAILS",
-                                                            "fontWeight": "bold",
-                                                            "fontSize": "4vw"
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "type": "Frame",
-                                                    "width": "35%",
-                                                    "height": "3px",
-                                                    "backgroundColor": "white"
-                                                }
-                                            ],
-                                            "alignItems": "center"
                                         }
                                     ]
+                                },
+                                {
+                                    "type": "Text",
+                                    "fontSize": "3vw",
+                                    "text": "${data.name}",
+                                    "speech": "${data.textSpeech}",
+                                    "id": "readName${internalIndex}"
+                                },
+                                {
+                                    "type": "Text",
+                                    "fontSize": "3vw",
+                                    "text": "Virtual"
                                 }
-                            ]
+                            ],
+                            "justifyContent": "spaceAround"
                         }
                     ],
-                    "shadowColor": "red"
+                    "alignItems": "end",
+                    "justifyContent": "center"
                 }
             ]
         }
