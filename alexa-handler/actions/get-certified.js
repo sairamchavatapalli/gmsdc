@@ -12,7 +12,7 @@ const GetCertifiedHandler = (handlerInput) => {
         let data = {
             title: "GET CERTIFIED",
             videoID: "getCertified",
-            videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/July+Pre-Certificaiton+Information+Session.mp4"
+            videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/Certification.mp4"
         }
         aplResponse.buildVideoRes(responseBuilder, data);
         speechText = `Here is the certification process video`

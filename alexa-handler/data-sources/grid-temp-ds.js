@@ -26,7 +26,7 @@ const generateGridDs = (data) => {
             },
             "title": data.title,
             "listItems": data.listItems,
-            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png"
+            "logoUrl": data.logoUrl || ""
         }
     }
     return dataSources;

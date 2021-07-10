@@ -32,7 +32,7 @@
                     },
                     {
                         "type": "AlexaHeader",
-                        "headerAttributionImage": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+                        "headerAttributionImage": "${payload.normalText.logoUrl}",
                         "headerTitle": "${payload.normalText.title}",
                         "headerBackButton": true,
                         "headerBackButtonCommand": "${payload.normalText.headerBackButtonCommand}"
@@ -52,7 +52,6 @@
                                     {
                                         "type": "Text",
                                         "text": "${payload.normalText.text}",
-                                        "textAlign": "center",
                                         "textAlignVertical": "center",
                                         "fontSize": "5vw"
                                     }
@@ -79,9 +78,17 @@
                                 "textAlignVertical": "auto"
                             },
                             {
+                                "type": "Text",
+                                "alignSelf": "end",
+                                "grow": 1,
+                                "text": "${payload.normalText.developedByText}",
+                                "fontSize": "2vw",
+                                "textAlignVertical": "bottom"
+                            },
+                            {
                                 "type": "Image",
                                 "height": "100%",
-                                "source": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg",
+                                "source": "${payload.normalText.developedByUrl}",
                                 "align": "bottom",
                                 "scale": "best-fit",
                                 "grow": 1

@@ -44,7 +44,9 @@ const generateBodyDs = ( data ) => {
                 "inputPath": "text",
                 "outputName": "textToSpeech"
             }],
-            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+            "logoUrl": data.logoUrl || "", 
+            "developedByText": data.developedByText || "",
+            "developedByUrl": data.developedByUrl || "",
             "hintText": hintText 
         }
     }

@@ -15,11 +15,13 @@ const LaunchHandler = (handlerInput) => {
     if (handlerInput.hasAplSupport) {
         let text = speechText
         let data = {
-            backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/launchBG.jpg",
+            backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
             title: "GMSDC",
             image: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/GMSDC_Img.png",
             primaryText: text,
-            hintText: `"show main menu" to see the menu`
+            hintText: `"show main menu" to see the menu`,
+            developedByText: "Developed by",
+            developedByUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg"
         }
         aplResponse.buildBodyRes(responseBuilder, data);
         speechText = ''

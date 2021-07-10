@@ -61,7 +61,7 @@
                         "width": "100vw",
                         "height": "73vh",
                         "padding": "5vw",
-                        "direction": "row",
+                        "direction": "rowReverse",
                         "items": [
                             {
                                 "type": "Image",
@@ -121,9 +121,17 @@
                                 "textAlignVertical": "auto"
                             },
                             {
+                                "type": "Text",
+                                "alignSelf": "end",
+                                "grow": 1,
+                                "text": "${payload.bodyTemp2Data.developedByText}",
+                                "fontSize": "2vw",
+                                "textAlignVertical": "bottom"
+                            },
+                            {
                                 "type": "Image",
                                 "height": "100%",
-                                "source": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg",
+                                "source": "${payload.bodyTemp2Data.developedByUrl}",
                                 "align": "bottom",
                                 "scale": "best-fit",
                                 "grow": 1

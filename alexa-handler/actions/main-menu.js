@@ -8,7 +8,7 @@ const MainMenuHandler = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let speechText = `Well, we have <break time = '0.15s'/>`;
-    let repromptText = `Which one would you like know?`
+    let repromptText = `Which one would you like to explore?`
 
     let menuData = GC.DATA.MENU_DATA
 
@@ -39,10 +39,10 @@ const MainMenuHandler = (handlerInput) => {
         let data = {
             title: menuData.title,
             hintText: '"open calendar" to see Calendar of Events',
-            backgroundImage : "https://i.pinimg.com/originals/36/f0/94/36f0949c623b61a235fd6645fa507236.jpg",
+            backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
             listItems,
             count: listItems.length,
-            listTitle: `Please find the main menu list. Pick one to go further.`
+            listTitle: `Here are the menu options. Please select one to go further.`
         }
         aplResponse.buildListRes(responseBuilder, data)
         speechText = ""

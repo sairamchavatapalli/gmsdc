@@ -26,7 +26,9 @@ const generateListDs = (data) => {
             },
             "title": data.title,
             "hintText": hintText,
-            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+            "logoUrl": data.logoUrl || "",
+            "developedByText": data.developedByText || "",
+            "developedByUrl": data.developedByUrl || "",
             "headerBackButton": data.headerBackButton || ""
         },
         "listTemplate1ListData": {

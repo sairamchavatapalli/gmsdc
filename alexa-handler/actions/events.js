@@ -21,7 +21,7 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
         if(handlerInput.hasAplSupport){
             let data = {
                 title: eventData.Name,
-                bgImg: eventData.ImageUrl,
+                bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
                 text: eventData.Description,
                 hintText: "go back",
                 headerBackButtonCommand: {
@@ -77,7 +77,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
             if(handlerInput.hasAplSupport){
                 let data = {
                     title: eventData.Name,
-                    bgImg: eventData.ImageUrl,
+                    bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
                     text: eventData.Description,
                     hintText: "go back",
                     headerBackButtonCommand: {
@@ -181,11 +181,10 @@ const showEventForMonth = async (handlerInput, month) => {
             listItems,
             count: listItems.length
         }
-        repromptText = ' Click DETAILS button or,'
         aplResponse.buildPageRes(responseBuilder, data)
        
     }
-    repromptText += ' Say event name to know more details'
+    repromptText += ' Would you like to know more about the event?'
     speechText += repromptText
     contexts.unshift(GC.CONTEXTS.EVENT_LIST)
 
@@ -207,7 +206,7 @@ const askForMonth = ( handlerInput ) => {
         let curMonthStr = moment().format('MMMM');
         let data = {
             title: "EVENTS",
-            bgImg: "https://gmsdc.org/wp-content/uploads/2021/01/ElevatorPitch.jpg",
+            bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-Screen-1.jpg",
             text: speechText,
             hintText: curMonthStr,
             headerBackButtonCommand: {

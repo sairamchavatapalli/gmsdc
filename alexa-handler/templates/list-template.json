@@ -172,6 +172,8 @@
                 "logo",
                 "headerBackButton",
                 "hintText",
+                "developedByUrl",
+                "developedByText",
                 "listTitle",
                 "listData"
             ],
@@ -255,9 +257,17 @@
                                     "textAlignVertical": "auto"
                                 },
                                 {
+                                    "type": "Text",
+                                    "alignSelf": "end",
+                                    "grow": 1,
+                                    "text": "${developedByText}",
+                                    "fontSize": "2vw",
+                                    "textAlignVertical": "bottom"
+                                },
+                                {
                                     "type": "Image",
                                     "height": "100%",
-                                    "source": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg",
+                                    "source": "${developedByUrl}",
                                     "align": "bottom",
                                     "scale": "best-fit",
                                     "grow": 1
@@ -416,6 +426,8 @@
                 "backgroundImage": "${payload.listTemplate1Metadata.backgroundImage.sources[0].url}",
                 "title": "${payload.listTemplate1Metadata.title}",
                 "hintText": "${payload.listTemplate1Metadata.hintText}",
+                "developedByUrl": "${payload.listTemplate1Metadata.developedByUrl}",
+                "developedByText": "${payload.listTemplate1Metadata.developedByText}",
                 "logo": "${payload.listTemplate1Metadata.logoUrl}",
                 "headerBackButton": "${payload.listTemplate1Metadata.headerBackButton}",
                 "listTitle": "${payload.listTemplate1ListData.properties.listTitle}",

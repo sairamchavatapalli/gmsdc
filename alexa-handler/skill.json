@@ -88,6 +88,7 @@
                         "certification",
                         "certified",
                         "g. m. s. d. c. get certified",
+                        "g. m. s. d. c. certification",
                         "g. m. s. d. c. certified",
                         "how to get certification",
                         "how to certifie",
@@ -168,6 +169,7 @@
                     ],
                     "samples": [
                         "calendar events",
+                        "calendar of events",
                         "g. m. s. d. c. event",
                         "g. m. s. d. c. events",
                         "events",
@@ -630,136 +632,9 @@
                         },
                         {
                             "name": {
-                                "value": "virtualIpc1",
-                                "synonyms": [
-                                    "virtual ipc"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
                                 "value": "opportunityReimagined",
                                 "synonyms": [
                                     "opportunity reimagined"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "boeAccenture",
-                                "synonyms": [
-                                    "boe accenture"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "spiritOfAllianceAwardsNominations",
-                                "synonyms": [
-                                    "spirit of alliance",
-                                    "alliance awards nominations",
-                                    "2019 spirit of alliance awards nominations"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "chairmansNightofGiving",
-                                "synonyms": [
-                                    "chairman's night",
-                                    "night of giving",
-                                    "chairman's night of giving 2019"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "diamondAndDenimFashionShow",
-                                "synonyms": [
-                                    "diamond and denim",
-                                    "denim fashion show",
-                                    "gmsd diamond and denim fashion show"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "stateOfTheCouncil",
-                                "synonyms": [
-                                    "g. m. s. d. c. state of the council",
-                                    "state of the council",
-                                    "state council"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "resourceSeriesNowCorporation",
-                                "synonyms": [
-                                    "now corporation",
-                                    "resource series now corporation"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "resourceSeriesInvestAtlanta",
-                                "synonyms": [
-                                    "invest atlanta"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbCrystalKing",
-                                "synonyms": [
-                                    "crystal king",
-                                    "ltsb with crystal king"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbTraceyGrace",
-                                "synonyms": [
-                                    "tracey grace",
-                                    "ltsb with tracey grace"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbValerieNesbitt",
-                                "synonyms": [
-                                    "valerie nesbitt",
-                                    "ltsb with valerie nesbitt"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbWithChondraWebsterMeyers",
-                                "synonyms": [
-                                    "chondra webster meyers",
-                                    "ltsb with chondra webster meyers"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbWithCalvinMcCoy",
-                                "synonyms": [
-                                    "calvin mcCoy",
-                                    "ltsb with calvin mcCoy"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "ltsbWithAngelaWilliams",
-                                "synonyms": [
-                                    "angela williams",
-                                    "ltsb with angela williams"
                                 ]
                             }
                         }

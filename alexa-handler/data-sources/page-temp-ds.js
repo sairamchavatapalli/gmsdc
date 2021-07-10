@@ -6,7 +6,7 @@ const generatePageDs = (data) => {
             "type": "object",
             "objectId": "lt1Metadata",
             "title": data.title,
-            "logoUrl": "https://gmsdc.s3.amazonaws.com/InfosmartGMSDC.png",
+            "logoUrl": data.logoUrl || "",
             "headerBackButton": ""
         },
         "eventListData": {

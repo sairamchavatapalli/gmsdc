@@ -1,6 +1,5 @@
 const GC = require('../constants.json');
 const aplResponse = require('../apl-response');
-const { generateDateString } = require('../commonFun');
 
 
 const playMedia = (handlerInput, media, offsetInMilliseconds = 0) => {
@@ -56,7 +55,6 @@ const displayMediaList = (handlerInput, curPage) => {
         listItems.push(
             {
                 primaryText: item.name,
-                secondaryText: generateDateString(item.date),
                 imageSource: item.imgUrl,
                 primaryAction: [
                     {
