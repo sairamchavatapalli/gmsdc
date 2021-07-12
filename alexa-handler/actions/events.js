@@ -128,28 +128,30 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
 
 const getAplEventListData = (list, addDateToStr) => {
     let text = ''
-    let dataList = []
+    let dataList = [];
+    let curDate = moment().date();
     list.forEach( (item, i) => {
-        if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
-        else text += `<break time = '0.5s'/> ${item.Name}`;
-        if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
-        else text += ','
-        let month = item.Month.slice(0, 3).toUpperCase()
-        dataList.push(
-                {
-                    date: `${month} ${item.Date}`,
-                    time: item.Time,
-                    image: item.ImageUrl,
-                    name: item.Name,
-                    location: item.Location,
-                    backgroundImage:"https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events.jpg",
-                    primaryAction: [
-                        {
-                            "type": "SendEvent",
-                            "arguments": [item.ID, item.Month]
-                        }
-                    ]
-                })
+        if(item.Date > curDate){
+            if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
+            else text += `<break time = '0.5s'/> ${item.Name}`;
+            if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
+            else text += ','
+            let month = item.Month.slice(0, 3).toUpperCase()
+            dataList.push({
+                date: `${month} ${item.Date}`,
+                time: item.Time,
+                image: item.ImageUrl,
+                name: item.Name,
+                location: item.Location,
+                backgroundImage:"https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/eventsbackground.png",
+                primaryAction: [
+                    {
+                        "type": "SendEvent",
+                        "arguments": [item.ID, item.Month]
+                    }
+                ]
+            })
+        }
     })
     return { text, dataList }
 }
