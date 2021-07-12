@@ -60,7 +60,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
     let speechText = '';
     let repromptText = ''
     let eventsList = await getEventFromLocal();
-    let curMonth = moment().month();
+    let curMonth = moment().month() ;
     let eventFoundList = eventsList.filter( eventData => {
         if(curMonth <= monthsList.indexOf(eventData.Month) ){
             if(month){
@@ -130,8 +130,11 @@ const getAplEventListData = (list, addDateToStr) => {
     let text = ''
     let dataList = [];
     let curDate = moment().date();
+    let curMonthNo = moment().month();
+    let curMonth = monthsList[curMonthNo];
+    console.log('curMonth', curMonth)
     list.forEach( (item, i) => {
-        if(item.Date > curDate){
+        if(!(curMonth === item.Month && item.Date < curDate)) {
             if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
             else text += `<break time = '0.5s'/> ${item.Name}`;
             if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `

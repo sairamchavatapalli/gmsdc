@@ -11,7 +11,7 @@ const NoHandler = (handlerInput) => {
 
     if(contexts.length > 0){
         let curContext = contexts[0];
-        if( curContext === GC.CONTEXTS.SHOW_MENU) speechText = 'What else i can do for you?'
+        if( curContext === GC.CONTEXTS.SHOW_MENU || curContext === GC.CONTEXTS.EVENT_LIST) speechText = 'What else i can do for you?'
     }
 
     return responseBuilder

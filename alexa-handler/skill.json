@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "test anand",
+            "invocationName": "g. m. s. t",
             "modelConfiguration": {
                 "fallbackIntentSensitivity": {
                     "level": "LOW"
@@ -420,7 +420,8 @@
                             "name": {
                                 "value": "memorialDayObserved",
                                 "synonyms": [
-                                    "memorial day"
+                                    "memorial day",
+                                    "memorial day observed"
                                 ]
                             }
                         },
@@ -437,7 +438,8 @@
                             "name": {
                                 "value": "july4thObserved",
                                 "synonyms": [
-                                    "july 4th observed "
+                                    "july 4th observed",
+                                    "july fourth observed"
                                 ]
                             }
                         },
@@ -445,7 +447,8 @@
                             "name": {
                                 "value": "virtualAfterHoursMentorsandProteges",
                                 "synonyms": [
-                                    "virtual after hours"
+                                    "virtual after hours",
+                                    "virtual after"
                                 ]
                             }
                         },
@@ -453,7 +456,9 @@
                             "name": {
                                 "value": "spiritofAllianceAwards",
                                 "synonyms": [
-                                    "spiritof alliance awards"
+                                    "spiritof alliance awards",
+                                    "spirit of alliance",
+                                    "alliance awards"
                                 ]
                             }
                         },
