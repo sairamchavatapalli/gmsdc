@@ -1,5 +1,5 @@
 const GC = require('../alexa-handler/constants.json');
-let mediaList = GC.DATA.MEDIA_LIST;
+let mediaList = GC.DATA.GMSDC_SPOTLIGHT;
 let skill = require('../alexa-handler/skill.json');
 let mediaData = skill.interactionModel.languageModel.types[3].values
 

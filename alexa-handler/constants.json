@@ -7,8 +7,8 @@
     "MBE_MEM": "mbe-mem",
     "EVENT_LIST": "event-list",
     "EVENT_FOUND": "event-found",
-    "MEDIA_DATA": "media-data",
-    "MEDIA_LIST": "media-list"
+    "GMSDC_SPOTLIGHT_DATA": "gmsdc-spotlight-data",
+    "GMSDC_SPOTLIGHT": "gmsdc-spotlight"
   },
   "DATA": {
     "MENU_DATA": {
@@ -36,44 +36,58 @@
       "title": "MBES",
       "list": [
         {
+          "name": "Ampcus",
+          "id": "ampcus",
+          "image": "",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/Ampcus.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+          "speechText": ""
+        },
+        {
+          "name": "Avacend",
+          "id": "avacend",
+          "image": "",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/Avacend.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+          "speechText": ""
+        },
+        {
+          "name": "Avion Networks",
+          "id": "avionNetworks",
+          "image": "",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/Avion+Networks.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+          "speechText": ""
+        },
+        {
+          "name": "IBEX",
+          "id": "ibex",
+          "image": "",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/IBEX.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
+          "speechText": ""
+        },
+        {
           "name": "InfoSmart Technologies Inc.",
           "id": "infoSmart",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/InfoSmart+Technologies.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
           "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/IST_logo2.png",
           "speechText": "InfoSmart Technologies is a strategic distinguished IT Services consulting, staffing and technology services company headquartered in Atlanta. It is a global information technology firm providing software solutions for corporations of all sizes in various industries. With 18+ years of IT expertise."
         },
         {
-          "name": "Georgia's Own",
-          "id": "georgia",
-          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/georgia+own2.jpg",
-          "speechText": "We would like to introduce Georgia's Own, a digital collection of minority business owners who represent the best of what Georgia has to offer. These companies span multiple industries from manufacturing and transportation to retail and technology."
-        },
-        {
-          "name": "Six Consulting",
-          "id": "sixConsulting",
-          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/sixConsulting.png",
-          "speechText": "Six Consulting is a Salesforce Consulting firm and Salesforce Silver Partner headquartered in Atlanta. Our motto is to reshape Salesforce to work in your world. We design and build solutions that helps our clients with a better employee and customer engagement utilizing Salesforce. "
-        },
-        {
           "name": "Pyramid",
           "id": "pyramid",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/Pyramid+Consulting.mov",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
           "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/pyramid.jpg",
           "speechText": "Pyramid Consulting is global staffing and enterprise solutions company with 14 US offices and locations throughout Canada, UK, EU, and Asia. Our mission is to enable our clients to become more agile and competitive through the innovative use of technology, process and people."
         },
         {
-          "name": "ACS Group",
-          "id": "acs",
-          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/acs.png",
-          "speechText": "(ACS) is a global IT consulting firm based in Duluth, Georgia whose clients includes Fortune 1000 companies and the mid-market. In a span of 20 years, The ACS team encompasses more than 15,000 employees and consultants in 9 countries."
-        },
-        {
-          "name": "Atlanta Life",
-          "id": "atlanta",
-          "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/atlanta1.jpg",
-          "speechText": "Atlanta Life is a distinguished insurance services provider located in the heart of Atlanta, in the One Ninety One Peachtree Tower. Our mission is to build upon a century of exceptional service as a trusted advisor by partnering with clients."
-        },
-        {
           "name": "V Dart",
           "id": "vdart",
+          "videoUrl": "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/mbeSpotLight/VDart.mp4",
+          "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/LTSB+Angela+Williams.mp3",
           "image": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mbeImages/vdart.png",
           "speechText": "V dart is a digital workforce solutions company based out of Atlanta, GA with expertise in staffing \"Digital and Beyond\" technology skills. We specialize in providing the Fortune 1000 companies."
         }
@@ -643,7 +657,7 @@
         "Speech": "Christmas Holiday"
       }
     ],
-    "MEDIA_LIST": [
+    "GMSDC_SPOTLIGHT": [
       {
         "name": "Georgia Mentor Protege Connection",
         "ID": "georgiaMentorProtegeConnection",

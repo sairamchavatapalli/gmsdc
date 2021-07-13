@@ -5,14 +5,14 @@ const aplResponse = require('../apl-response');
 const playMedia = (handlerInput, media, offsetInMilliseconds = 0) => {
     let { responseBuilder, attributesManager } = handlerInput;
     let speechText = ''
-    let mediaList = GC.DATA.MEDIA_LIST;
+    let mediaList = GC.DATA.GMSDC_SPOTLIGHT;
     let mediaFound = mediaList.find( item => item.ID === media);
     if(handlerInput.hasAplSupport){
         let sessionAttributes = attributesManager.getSessionAttributes();
         let contexts = sessionAttributes.contexts || []
         if(!mediaFound) speechText = `Sorry requested media not found. Please try say 'GMSDC TV' to see the play list`
         else {
-                contexts.unshift(GC.CONTEXTS.MEDIA_DATA)
+                contexts.unshift(GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA)
                 let data = {
                     title: mediaFound.name,
                     videoUrl: mediaFound.videoUrl,
@@ -48,7 +48,7 @@ const displayMediaList = (handlerInput, curPage) => {
     let vdosPerPage = 7
 
     let speechText = ''
-    let mediaList = GC.DATA.MEDIA_LIST;
+    let mediaList = GC.DATA.GMSDC_SPOTLIGHT;
     let listItems = [];
 
     mediaList.forEach( (item) => {
@@ -100,7 +100,7 @@ const displayMediaList = (handlerInput, curPage) => {
             speechText += ` Try saying "play ${slicedAudios[0].primaryText} to play the audio ${showMoreText}`
         }
     }
-    contexts.unshift(GC.CONTEXTS.MEDIA_LIST)        
+    contexts.unshift(GC.CONTEXTS.GMSDC_SPOTLIGHT)        
     sessionAttributes.contexts = contexts
     return responseBuilder
             .speak(speechText)
@@ -111,7 +111,7 @@ const displayMediaList = (handlerInput, curPage) => {
 const handlePreviousNextMedia = (handlerInput, curMediaId, type) => {
     const { responseBuilder } = handlerInput
 
-    let mediaList = GC.DATA.MEDIA_LIST;
+    let mediaList = GC.DATA.GMSDC_SPOTLIGHT;
     let index = mediaList.findIndex( item => item.ID === curMediaId);
     let mediaIndex = 0, speechText;
     if(type === 'nextMedia'){
@@ -202,7 +202,7 @@ const NextMediaHandler = (handlerInput) => {
         let curContext = contexts[0];
 
         let curMediaId = sessionAttributes.curMediaId
-        if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "nextMedia");
+        if(curMediaId && curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "nextMedia");
     }
     else {
         let playbackInfo = requestEnvelope.context.AudioPlayer;
@@ -229,7 +229,7 @@ const PreviousMediaHandler = async (handlerInput) => {
 
         let curMediaId = sessionAttributes.curMediaId
     
-        if(curMediaId && curContext === GC.CONTEXTS.MEDIA_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "previousMedia");
+        if(curMediaId && curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return handlePreviousNextMedia(handlerInput, curMediaId, "previousMedia");
     }
     else {
         let playbackInfo = requestEnvelope.context.AudioPlayer;

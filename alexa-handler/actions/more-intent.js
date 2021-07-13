@@ -10,7 +10,7 @@ const MoreIntentHandler = (handlerInput) => {
 
     if(contexts.length > 0){
         let curContext = contexts[0];
-        if(curContext === GC.CONTEXTS.MEDIA_LIST){
+        if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT){
             let page = sessionAttributes.audioListPage || 0
             return intents.displayMediaList(handlerInput, page+1)
         } 
