@@ -21,7 +21,7 @@ const mbeOrdinal = ( handlerInput, number) => {
     let mbesList = GC.DATA.MBESDATA.list
     
     let mbeMem = mbesList[number];
-    if(mbeMem) return intents.displayMbeMember(handlerInput, mbeMem.id)
+    if(mbeMem) return intents.playMbeSpotlight(handlerInput, mbeMem.id)
 
     return responseBuilder
       .speak(speechText)

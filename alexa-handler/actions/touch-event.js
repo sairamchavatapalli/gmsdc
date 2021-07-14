@@ -28,7 +28,7 @@ const TouchHandler = (handlerInput) => {
             else if(argument === "mbe")  return intents.displayMbeList(handlerInput);
             else if(argument === 'tv') return intents.displayMediaList(handlerInput);
         }    
-        else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.displayMbeMember(handlerInput, argument) ;
+        else if(curContext === GC.CONTEXTS.MBE_MENU) return intents.playMbeSpotlight(handlerInput, argument) ;
         else if(curContext === GC.CONTEXTS.EVENT_LIST) return intents.showEventByNameAndMonth(handlerInput, arguments[0], arguments[1])
         else if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT) return intents.playGmsdcSpotlight(handlerInput, argument);
         else if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA || curContext === GC.CONTEXTS.GET_CERTIFIED){

@@ -6,7 +6,7 @@ const { MainMenuHandler } = require('./main-menu');
 const { NoHandler } = require('./no-handler');
 const { HelpHandler } = require('./help');
 const { RepeatHandler } = require('./repeat');
-const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes');
+const { TellAboutHandler, playMbeSpotlight, displayMbeList, PreviousNextMbeSpotlight } = require('./mbes');
 const { GetCertifiedHandler, playGetCerfified, previousNextCertified } = require('./get-certified')
 const { GmsdcTvHandler, displayMediaList, playGmsdcSpotlight, PreviousNextGmsdcSpotlight } = require('./gmsdc-tv');
 
@@ -15,7 +15,7 @@ const { GmsdcTvHandler, displayMediaList, playGmsdcSpotlight, PreviousNextGmsdcS
 module.exports = {
     EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth, MainMenuHandler, 
     CancelAndStopHandler, FallbackHandler, NoHandler, HelpHandler, LaunchHandler, 
-    playGetCerfified, PreviousNextGmsdcSpotlight, previousNextCertified,
-    TellAboutHandler, displayMbeMember, displayMbeList, GetCertifiedHandler,
+    playGetCerfified, PreviousNextGmsdcSpotlight, previousNextCertified, PreviousNextMbeSpotlight,
+    TellAboutHandler, playMbeSpotlight, displayMbeList, GetCertifiedHandler,
     RepeatHandler, GmsdcTvHandler, playGmsdcSpotlight, displayMediaList
 }

@@ -85,28 +85,28 @@ const playGmsdcSpotlight = (handlerInput, media, offsetInMilliseconds = 0) => {
     let speechText = ''
     let mediaList = GC.DATA.GMSDC_SPOTLIGHT;
     let mediaFound = mediaList.find( item => item.ID === media);
-    if(handlerInput.hasAplSupport){
-        let sessionAttributes = attributesManager.getSessionAttributes();
-        let contexts = sessionAttributes.contexts || []
-        if(!mediaFound) speechText = `Sorry requested media not found. Please try say 'GMSDC TV' to see the play list`
-        else {
-                contexts.unshift(GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA)
-                let data = {
-                    title: mediaFound.name,
-                    videoUrl: mediaFound.videoUrl,
-                    videoID: mediaFound.ID
-                }
-                aplResponse.buildVideoRes(responseBuilder, data);
+    if(!mediaFound) speechText = `Sorry requested media not found. Please try say 'GMSDC TV' to see the play list`
+    else {
+        if(handlerInput.hasAplSupport){
+            let sessionAttributes = attributesManager.getSessionAttributes();
+            let contexts = sessionAttributes.contexts || []
+            contexts.unshift(GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA)
+            let data = {
+                title: mediaFound.name,
+                videoUrl: mediaFound.videoUrl,
+                videoID: mediaFound.ID
             }
+            aplResponse.buildVideoRes(responseBuilder, data);
             sessionAttributes.curMediaId = mediaFound.ID
             sessionAttributes.contexts = contexts
+        }
+        else if(handlerInput.hasAudioPlayerSupport){
+            speechText = `Playing ${mediaFound.name}`
+            let token = `GMSDCTV_${mediaFound.ID}`
+            responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mediaFound.audioUrl, token, offsetInMilliseconds, null, { title: mediaFound.name });
+        }
+        else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
     }
-    else if(handlerInput.hasAudioPlayerSupport){
-        speechText = `Playing ${mediaFound.name}`
-        let token = `GMSDCTV_${mediaFound.ID}`
-        responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mediaFound.audioUrl, token, offsetInMilliseconds, null, { title: mediaFound.name });
-    }
-    else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
     let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
     if(!isPlayBackReq) responseBuilder.speak(speechText)
     return responseBuilder.getResponse()

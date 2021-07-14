@@ -63,42 +63,74 @@ const displayMbeList = (handlerInput) => {
 
 }
 
-const displayMbeMember = (handlerInput, mbeName) => {
-
+const playMbeSpotlight = (handlerInput, mbeName, offsetInMilliseconds) => {
     const { responseBuilder, attributesManager } = handlerInput;
-
-    let sessionAttributes = attributesManager.getSessionAttributes();
-    let contexts = sessionAttributes.contexts || []
 
     let mbesData = GC.DATA.MBESDATA;
     let mbeMemData = mbesData.list.find( item => item.id === mbeName);
     let speechText = ''
     if(!mbeMemData) speechText = `Sorry, unable to get mbe with that name. You can say show mbes to see all mbes`;
     else {
-        speechText = `Playing ${mbesData.name}`
         if(handlerInput.hasAplSupport){
+            let sessionAttributes = attributesManager.getSessionAttributes();
+            let contexts = sessionAttributes.contexts || []
+            speechText = `Playing ${mbesData.name}`
             let data = {
                 title: mbesData.name,
                 videoID: mbeMemData.id,
                 videoUrl: mbeMemData.videoUrl
             }
             aplResponse.buildVideoRes(responseBuilder, data);
+            contexts.unshift(GC.CONTEXTS.MBE_MEM);
+            sessionAttributes.contexts = contexts
+            sessionAttributes.repeatSpeech = speechText
+        
         }
-        else{
-            responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mbeMemData.audioUrl, mbeMemData.id, 0, null, { title: mbesData.name });
+        else if(handlerInput.hasAudioPlayerSupport){
+            speechText = `Playing ${mbeMemData.name}`
+            let token = `MBE_${mbeMemData.id}`
+            responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mbeMemData.audioUrl, token, offsetInMilliseconds, null, { title: mbeMemData.name });
         }
-        contexts.unshift(GC.CONTEXTS.MBE_MEM);
+        else speechText = `Sorry, device doesn't support to play videos. Please try this on supported devices.`
     }
 
-    sessionAttributes.contexts = contexts
-    sessionAttributes.repeatSpeech = speechText
+    let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
+    if(!isPlayBackReq) responseBuilder.speak(speechText)
+    return responseBuilder.getResponse()
+}
 
-    attributesManager.setSessionAttributes(sessionAttributes)
+const PreviousNextMbeSpotlight = (handlerInput, curMediaId, type) => {
+    const { responseBuilder } = handlerInput
 
-    return responseBuilder
-            .speak(speechText)
-            .reprompt(handlerInput.t('REPROMPT_MSG'))
-            .getResponse()
+    let mediaList = GC.DATA.MBESDATA;
+    let index = mediaList.findIndex( item => item.id === curMediaId);
+    let mediaIndex = 0, speechText;
+    if(type === 'nextMedia'){
+        if(mediaList.length-1 === index ) speechText = 'You have reached end of the playlist'
+        else mediaIndex = index + 1
+    }
+    else if(type === 'previousMedia'){
+        if(index === 0) speechText = 'You have reached the start of the playlist'
+        mediaIndex = index - 1
+    }
+    if(speechText){
+        if(handlerInput.hasAplSupport){
+            responseBuilder
+                .reprompt('What else i can do now?')
+        }
+        else {
+            responseBuilder
+                .addAudioPlayerStopDirective()
+        }
+        let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
+        if(!isPlayBackReq) responseBuilder.speak(speechText)
+        return responseBuilder
+                .getResponse()
+    }
+    else {
+        let mediaData = mediaList[mediaIndex]
+        return playMbeSpotlight(handlerInput, mediaData.ID)
+    }
 }
 
 const TellAboutHandler = (handlerInput) => {
@@ -112,7 +144,7 @@ const TellAboutHandler = (handlerInput) => {
     const mbeName = getValueBySlot(mbeNameSlot)
 
     let speechText = `Sorry, I didn't get that can you repeat it again!`
-    if(mbeName) return displayMbeMember(handlerInput, mbeName)
+    if(mbeName) return playMbeSpotlight(handlerInput, mbeName)
     else if(infoType){
         if(infoType === "mbe") return displayMbeList(handlerInput)
     }
@@ -127,7 +159,8 @@ const TellAboutHandler = (handlerInput) => {
 
 module.exports = {
     TellAboutHandler,
-    displayMbeMember,
+    playMbeSpotlight,
+    PreviousNextMbeSpotlight,
     displayMbeList
 }
 

@@ -1,5 +1,5 @@
 const GC = require('../constants.json');
-const { playGetCerfified, playGmsdcSpotlight, PreviousNextGmsdcSpotlight, previousNextCertified } = require('./intents')
+const { playGetCerfified, playGmsdcSpotlight, playMbeSpotlight, PreviousNextGmsdcSpotlight, previousNextCertified, PreviousNextMbeSpotlight } = require('./intents')
 
 const PauseMediaHandler = (handlerInput) => {
     const { responseBuilder } = handlerInput
@@ -56,7 +56,7 @@ const ResumeMediaHandler = async (handlerInput) => {
             let token = tokenList[1];
             if(id === 'CERTIFIED') return playGetCerfified(handlerInput, token, playbackInfo.offsetInMilliseconds);
             else if(id === 'GMSDCTV') return playGmsdcSpotlight(handlerInput, token, playbackInfo.offsetInMilliseconds);
-
+            else if(id === 'MBE') return playMbeSpotlight(handlerInput, token, playbackInfo.offsetInMilliseconds);
         } 
     }
     return responseBuilder
@@ -76,6 +76,7 @@ const NextMediaHandler = (handlerInput) => {
         let curMediaId = sessionAttributes.curMediaId
         if(curMediaId){
             if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return PreviousNextGmsdcSpotlight(handlerInput, curMediaId, "nextMedia");
+            else if(curContext === GC.CONTEXTS.MBE_MEM) return PreviousNextMbeSpotlight(handlerInput, curMediaId, "nextMedia");
             else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput);
         } 
     }
@@ -87,6 +88,7 @@ const NextMediaHandler = (handlerInput) => {
             let token = tokenList[1];
             if(id === 'CERTIFIED') return previousNextCertified(handlerInput)
             else if(id === 'GMSDCTV') return PreviousNextGmsdcSpotlight(handlerInput, token, "nextMedia");
+            else if(id === 'MBE') return PreviousNextMbeSpotlight(handlerInput, token, "nextMedia");
         } 
     }
     return responseBuilder
@@ -106,6 +108,7 @@ const PreviousMediaHandler = async (handlerInput) => {
         let curMediaId = sessionAttributes.curMediaId
         if(curMediaId){
             if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return PreviousNextGmsdcSpotlight(handlerInput, curMediaId, "previousMedia");
+            else if(curContext === GC.CONTEXTS.MBE_MEM) return PreviousNextMbeSpotlight(handlerInput, curMediaId, "previousMedia");
             else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput);
         } 
     }
@@ -117,6 +120,7 @@ const PreviousMediaHandler = async (handlerInput) => {
             let token = tokenList[1];
             if(id === 'CERTIFIED')  return previousNextCertified(handlerInput)
             else if(id === 'GMSDCTV') return PreviousNextGmsdcSpotlight(handlerInput, token, "previousMedia");
+            else if(id === 'MBE') return PreviousNextMbeSpotlight(handlerInput, token, "previousMedia");
         } 
     }
     return responseBuilder
@@ -159,6 +163,7 @@ const StartOverMediaHandler = async (handlerInput) => {
             let token = tokenList[1];
             if(id === 'CERTIFIED') return playGetCerfified(handlerInput, token, 0);
             else if(id === 'GMSDCTV') return playGmsdcSpotlight(handlerInput, token, 0);
+            else if(id === 'MBE') return playMbeSpotlight(handlerInput, token, 0);
         } 
     }
 }
