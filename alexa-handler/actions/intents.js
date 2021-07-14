@@ -7,19 +7,15 @@ const { NoHandler } = require('./no-handler');
 const { HelpHandler } = require('./help');
 const { RepeatHandler } = require('./repeat');
 const { TellAboutHandler, displayMbeMember, displayMbeList } = require('./mbes');
-const { GetCertifiedHandler } = require('./get-certified')
-const { GmsdcTvHandler } = require('./gmsdc-tv');
-const { playMedia, displayMediaList, ResumeMediaHandler,
-    PauseMediaHandler, StartOverMediaHandler, PreviousMediaHandler, 
-    NextMediaHandler, handlePreviousNextMedia, AudioPlayerEventHandler,
-    PlaybackControllerHandler, UnSupportedMediaCommandHandler } = require('./media-helper')
+const { GetCertifiedHandler, playGetCerfified, previousNextCertified } = require('./get-certified')
+const { GmsdcTvHandler, displayMediaList, playGmsdcSpotlight, PreviousNextGmsdcSpotlight } = require('./gmsdc-tv');
+
 
 
 module.exports = {
     EventsHandler, askForMonth, showEventByNameAndMonth, showEventForMonth, MainMenuHandler, 
     CancelAndStopHandler, FallbackHandler, NoHandler, HelpHandler, LaunchHandler, 
+    playGetCerfified, PreviousNextGmsdcSpotlight, previousNextCertified,
     TellAboutHandler, displayMbeMember, displayMbeList, GetCertifiedHandler,
-    RepeatHandler, GmsdcTvHandler, playMedia, displayMediaList, ResumeMediaHandler,
-    PauseMediaHandler, StartOverMediaHandler, PreviousMediaHandler, NextMediaHandler,
-    handlePreviousNextMedia, AudioPlayerEventHandler, PlaybackControllerHandler, UnSupportedMediaCommandHandler
+    RepeatHandler, GmsdcTvHandler, playGmsdcSpotlight, displayMediaList
 }

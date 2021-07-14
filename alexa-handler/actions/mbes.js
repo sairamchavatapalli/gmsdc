@@ -75,21 +75,20 @@ const displayMbeMember = (handlerInput, mbeName) => {
     let speechText = ''
     if(!mbeMemData) speechText = `Sorry, unable to get mbe with that name. You can say show mbes to see all mbes`;
     else {
-        if (handlerInput.hasAplSupport) {
+        speechText = `Playing ${mbesData.name}`
+        if(handlerInput.hasAplSupport){
             let data = {
-                backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mbeDataBG.jpg",
-                title: mbeMemData.name,
-                headerBackButton: true,
-                image: mbeMemData.image,
-                primaryText: mbeMemData.speechText,
-                hintText: '"go back" to return back to mbe list'
+                title: mbesData.name,
+                videoID: mbeMemData.id,
+                videoUrl: mbeMemData.videoUrl
             }
-            aplResponse.buildBodyRes(responseBuilder, data)
-            speechText = ''
+            aplResponse.buildVideoRes(responseBuilder, data);
         }
+        else{
+            responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', mbeMemData.audioUrl, mbeMemData.id, 0, null, { title: mbesData.name });
+        }
+        contexts.unshift(GC.CONTEXTS.MBE_MEM);
     }
-
-    contexts.unshift(GC.CONTEXTS.MBE_MEM);
 
     sessionAttributes.contexts = contexts
     sessionAttributes.repeatSpeech = speechText

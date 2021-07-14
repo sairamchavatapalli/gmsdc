@@ -8,7 +8,7 @@ const MainMenuHandler = (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let speechText = `Well, we have <break time = '0.15s'/>`;
-    let repromptText = `Which one would you like to explore?`
+    let repromptText = ` Which one would you like to explore?`
 
     let menuData = GC.DATA.MENU_DATA
 

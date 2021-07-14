@@ -1,106 +1,50 @@
 {
-    "type": "APL",
-    "version": "1.1",
-    "settings": {},
-    "theme": "dark",
-    "import": [
-        {
-            "name": "alexa-layouts",
-            "version": "1.3.0"
+    "version": "1.0",
+    "session": {
+        "new": true,
+        "sessionId": "amzn1.echo-api.session.b1d89ea0-3f1e-4371-808d-b4e7d831010d",
+        "application": {
+            "applicationId": "amzn1.ask.skill.3d250eac-da14-466c-b182-c6753d6b8865"
+        },
+        "user": {
+            "userId": "amzn1.ask.account.AHK2FHVR4EXDJQ2BMIO4LYF7MW4EBQMQCFUF2RZ5BS2OIRMTXDY6FH7IRXXNOTFGG7ODMV4DQBBE6IX46FNMMETU3OOVWZXNF3AFVOVFAIY573SRHZYLMD27LG6EGML6AZT3WW2SNJSUBCO4WLBLWFEGK6RF4K6EI2PM4YP7PJYNXPPG5LYHDPSPHG2KDGFRMSNEDTTZI7TRPAQ"
         }
-    ],
-    "resources": [],
-    "styles": {},
-    "onMount": [],
-    "graphics": {},
-    "commands": {},
-    "layouts": {},
-    "mainTemplate": {
-        "parameters": [
-            "payload"
-        ],
-        "items": [
-            {
-                "type": "Container",
-                "width": "100vw",
-                "height": "100vh",
-                "items": [
-                    {
-                        "type": "AlexaBackground",
-                        "colorOverlay": true,
-                        "backgroundImageSource": "${payload.normalText.bgImg}"
-                    },
-                    {
-                        "type": "AlexaHeader",
-                        "headerAttributionImage": "${payload.normalText.logoUrl}",
-                        "headerTitle": "${payload.normalText.title}",
-                        "headerBackButton": true,
-                        "headerBackButtonCommand": "${payload.normalText.headerBackButtonCommand}"
-                    },
-                    {
-                        "type": "Container",
-                        "width": "100%",
-                        "height": "${@viewportProfile == @hubLandscapeSmall ? '70%' : '73%'}",
-                        "alignItems": "center",
-                        "justifyContent": "center",
-                        "items": [
-                            {
-                                "type": "ScrollView",
-                                "width": "80%",
-                                "height": "70%",
-                                "item": [
-                                    {
-                                        "type": "Text",
-                                        "text": "${payload.normalText.text}",
-                                        "textAlignVertical": "center",
-                                        "fontSize": "5vw"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "type": "Container",
-                        "when": "${@viewportProfile != @hubRoundSmall}",
-                        "width": "100%",
-                        "height": "12%",
-                        "paddingLeft": "2vw",
-                        "paddingRight": "2vw",
-                        "direction": "row",
-                        "items": [
-                            {
-                                "type": "Text",
-                                "width": "75%",
-                                "text": "${payload.normalText.hintText}",
-                                "fontWeight": "500",
-                                "fontSize": "3vw",
-                                "textAlign": "left",
-                                "textAlignVertical": "auto"
-                            },
-                            {
-                                "type": "Text",
-                                "alignSelf": "end",
-                                "grow": 1,
-                                "text": "${payload.normalText.developedByText}",
-                                "fontSize": "2vw",
-                                "textAlignVertical": "bottom"
-                            },
-                            {
-                                "type": "Image",
-                                "height": "100%",
-                                "source": "${payload.normalText.developedByUrl}",
-                                "align": "bottom",
-                                "scale": "best-fit",
-                                "grow": 1
-                            }
-                        ],
-                        "alignItems": "center",
-                        "justifyContent": "spaceEvenly"
-                    }
-                ],
-                "alignItems": "stretch",
-                "justifyContent": "start"
-            }
-        ]
+    },
+    "context": {
+        "AudioPlayer": {
+            "offsetInMilliseconds": 199145,
+            "token": "GMSDCTV_opportunityReimagined",
+            "playerActivity": "PLAYING"
+        },
+        "Extensions": {
+            "available": {}
+        },
+        "System": {
+            "application": {
+                "applicationId": "amzn1.ask.skill.3d250eac-da14-466c-b182-c6753d6b8865"
+            },
+            "user": {
+                "userId": "amzn1.ask.account.AHK2FHVR4EXDJQ2BMIO4LYF7MW4EBQMQCFUF2RZ5BS2OIRMTXDY6FH7IRXXNOTFGG7ODMV4DQBBE6IX46FNMMETU3OOVWZXNF3AFVOVFAIY573SRHZYLMD27LG6EGML6AZT3WW2SNJSUBCO4WLBLWFEGK6RF4K6EI2PM4YP7PJYNXPPG5LYHDPSPHG2KDGFRMSNEDTTZI7TRPAQ"
+            },
+            "device": {
+                "deviceId": "amzn1.ask.device.AGLEN6MHPKISWBXDOCTCO64XSWVZK7GBQR5TZ4L2DNUHJUYAVZEMFY5EA23R3XUF3NVBD4YQVX6ELCD5SRC6XV7W5PE7Z7WKMYDGPH6AUU5A3D3S74PJOVY3HODKMNVS5AEACDTIQTHIG573PJHBC3YYO4TPNS4PF46T3UQYRVCDZ4TER6URC",
+                "supportedInterfaces": {
+                    "Geolocation": {},
+                    "AudioPlayer": {}
+                }
+            },
+            "apiEndpoint": "https://api.eu.amazonalexa.com",
+            "apiAccessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjEifQ.eyJhdWQiOiJodHRwczovL2FwaS5ldS5hbWF6b25hbGV4YS5jb20iLCJpc3MiOiJBbGV4YVNraWxsS2l0Iiwic3ViIjoiYW16bjEuYXNrLnNraWxsLjNkMjUwZWFjLWRhMTQtNDY2Yy1iMTgyLWM2NzUzZDZiODg2NSIsImV4cCI6MTYyNjI4MjIwMSwiaWF0IjoxNjI2MjgxOTAxLCJuYmYiOjE2MjYyODE5MDEsInByaXZhdGVDbGFpbXMiOnsiY29udGV4dCI6IkFBQUFBQUFBQVFCaTRMK3JueGgrZ0ppM0xVeVB1QXVJS3dFQUFBQUFBQUFWNk0yVWNTQUI4Y3B1d25zaFRNbytEcGtid1Y4VEhqM3VycTBCcjNxU21vL2Z1L2Fnc3orWnFPK1FNUnVWSFpoSWVGdnRXVVBFM0pCa2xUV1pVRUJESGt3ZXFzb1ZWREgyVmIyakxmL24zRW15UDJMQStZVUJGQ1drenJzbTNLVjhwSWhRRGVUMHBodmt2NHZrS1EvRk01R0FNU28wVk94OXhIYWdhNTBIRzlrSVhjN1YrWlFVQ3hMblBDTnJLRmJ2NFM2QktPOVpTWXNnSkNZTFBtWTlFTVFHK3Ardlc3U000S3d5QlFFNlhEMzVlaUFneGp2RkhkT3B0NGRjMzg4MC90TXVtWFRUYlRZTTlqR1FlQzg3UXdTUmt3MnFxK0F3R3hKbzJxNld2K0o4Vnc2V0NTS2VHWllJTWhSZnA1Z3dJYVJOb3VuRXhWdmtkMjFuNGlPcnFRdlJKbGNCL1hlZmdUdHFDZHdrWjlvbTR4bGNFZy9abkRQQTBKVXpqakFkQWg0a2Q1S1Bnc2E0SHc9PSIsImNvbnNlbnRUb2tlbiI6bnVsbCwiZGV2aWNlSWQiOiJhbXpuMS5hc2suZGV2aWNlLkFHTEVONk1IUEtJU1dCWERPQ1RDTzY0WFNXVlpLN0dCUVI1VFo0TDJETlVISlVZQVZaRU1GWTVFQTIzUjNYVUYzTlZCRDRZUVZYNkVMQ0Q1U1JDNlhWN1c1UEU3WjdXS01ZREdQSDZBVVU1QTNEM1M3NFBKT1ZZM0hPREtNTlZTNUFFQUNEVElRVEhJRzU3M1BKSEJDM1lZTzRUUE5TNFBGNDZUM1VRWVJWQ0RaNFRFUjZVUkMiLCJ1c2VySWQiOiJhbXpuMS5hc2suYWNjb3VudC5BSEsyRkhWUjRFWERKUTJCTUlPNExZRjdNVzRFQlFNUUNGVUYyUlo1QlMyT0lSTVRYRFk2Rkg3SVJYWE5PVEZHRzdPRE1WNERRQkJFNklYNDZGTk1NRVRVM09PVldaWE5GM0FGVk9WRkFJWTU3M1NSSFpZTE1EMjdMRzZFR01MNkFaVDNXVzJTTkpTVUJDTzRXTEJMV0ZFR0s2UkY0SzZFSTJQTTRZUDdQSllOWFBQRzVMWUhEUFNQSEcyS0RHRlJNU05FRFRUWkk3VFJQQVEifX0.TuMruajziMCJddHnuaweeMkizFYRQJ8jbEDS0G0gNmYFhWhMYzhztByOcI8qVbynGdz96oiWd-_eYgzNPbICuDfEPdSlB0vMX1WnVv2S9YJeTozC7XFSIqCy8EabPt3rgSmV-Qjj_ewWQvs2_1P3MKx1844_yyANFFDc2UeYf0Y0nxsce9HPEz-uk403Ewi6XcJEtHe9mtziinRisFUxfpuZZrHgBCJX1aQSpUm8mQWKXrOPDqpK2it-rRfLG3p_58_JRrorDKkUxTfZT3R62tNGnce6U5Ho84zmjmcgM0cqaPbcbYyYzGCn6AByJ8g2sDRoOSGzoIvyLU3RKLp2Sg"
+        }
+    },
+    "request": {
+        "type": "IntentRequest",
+        "requestId": "amzn1.echo-api.request.e2980d35-31d1-410c-b066-0a656c67b7f7",
+        "locale": "en-US",
+        "timestamp": "2021-07-14T16:58:21Z",
+        "intent": {
+            "name": "AMAZON.NextIntent",
+            "confirmationStatus": "NONE"
+        }
     }
 }

@@ -2,32 +2,51 @@ const aplResponse = require('../apl-response');
 const GC = require('../constants.json');
 
 const GetCertifiedHandler = (handlerInput) => {
+    return playGetCerfified(handlerInput)
+}
+
+const playGetCerfified = (handlerInput, curMediaId, offsetInMilliseconds = 0) => {
     const { responseBuilder, attributesManager } = handlerInput
-    let sessionAttributes = attributesManager.getSessionAttributes()
-    let contexts = sessionAttributes.contexts || []
 
     let speechText = ``;
-
+    let data = {
+        title: "GET CERTIFIED",
+        videoID: "getCertified",
+        videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/Certification.mp4",
+        audioUrl: "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3"
+    }
     if(handlerInput.hasAplSupport){
-        let data = {
-            title: "GET CERTIFIED",
-            videoID: "getCertified",
-            videoUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcVideos/Certification.mp4"
-        }
+        let sessionAttributes = attributesManager.getSessionAttributes()
+        let contexts = sessionAttributes.contexts || []
         aplResponse.buildVideoRes(responseBuilder, data);
-        speechText = `Here is the certification process video`
+        speechText = `Here is the certification process video`;
+        contexts.unshift(GC.CONTEXTS.GET_CERTIFIED);
+        sessionAttributes.contexts = contexts
     }
-    else{
-        speechText = `Playing get certified`
-        responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', "https://gmsdc.s3.amazonaws.com/audio/Invest+Atlanta+President+and+CEO.mp3", "getCertified", 0, null, { title: "GET CERTIFIED" });
+    else if(handlerInput.hasAudioPlayerSupport){
+        speechText = `Playing get certification`;
+        let token = `CERTIFIED_${data.videoID}`
+        responseBuilder.addAudioPlayerPlayDirective('REPLACE_ALL', data.audioUrl, token, offsetInMilliseconds, null, { title: data.title});
     }
-    contexts.unshift(GC.CONTEXTS.GET_CERTIFIED);
-    sessionAttributes.contexts = contexts
+    else speechText = `Sorry, device doesn't support to play media. Please try this on supported devices.`
+
+    let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
+    if(!isPlayBackReq) responseBuilder.speak(speechText)
+    return responseBuilder.getResponse()
+}
+
+const previousNextCertified = (handlerInput) => {
+    const { responseBuilder, attributesManager } = handlerInput
+    let speechText = `Sorry, Threre are no next media to play. Please say "open main menu" to return back to menu`
+    if(handlerInput.hasAudioPlayerSupport) responseBuilder.addAudioPlayerStopDirective();
+    let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
+    if(!isPlayBackReq) responseBuilder.speak(speechText)
     return responseBuilder
-            .speak(speechText)
-            .getResponse()
+        .getResponse()
 }
 
 module.exports = { 
-    GetCertifiedHandler 
+    GetCertifiedHandler,
+    playGetCerfified,
+    previousNextCertified
 }

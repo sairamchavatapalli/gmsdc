@@ -5,6 +5,10 @@ const { TouchHandler } = require('./actions/touch-event');
 const { OrdinalHandler } = require('./actions/ordinal-handler');
 const { GoBackHandler } = require('./actions/go-back');
 const { MoreIntentHandler } = require('./actions/more-intent')
+const { ResumeMediaHandler,
+    PauseMediaHandler, StartOverMediaHandler, PreviousMediaHandler, 
+    NextMediaHandler, AudioPlayerEventHandler,
+    PlaybackControllerHandler, UnSupportedMediaCommandHandler } = require('./actions/media-helper')
 
 let actionMap = new Map();
 
@@ -16,18 +20,18 @@ actionMap.set('OrdinalIntent', OrdinalHandler);
 actionMap.set('GoBackIntent', GoBackHandler);
 actionMap.set('MoreIntent', MoreIntentHandler);
 actionMap.set('GmsdcTvIntent', actions.GmsdcTvHandler);
-actionMap.set('AudioPlayerHandler', actions.AudioPlayerEventHandler);
-actionMap.set('PlaybackControllerHandler', actions.PlaybackControllerHandler);
+actionMap.set('AudioPlayerHandler', AudioPlayerEventHandler);
+actionMap.set('PlaybackControllerHandler', PlaybackControllerHandler);
 actionMap.set('GetCertifiedIntent', actions.GetCertifiedHandler);
-actionMap.set('AMAZON.NextIntent', actions.NextMediaHandler);
-actionMap.set('AMAZON.LoopOffIntent', actions.UnSupportedMediaCommandHandler);
-actionMap.set('AMAZON.LoopOnIntent', actions.UnSupportedMediaCommandHandler);
-actionMap.set('AMAZON.ShuffleOnIntent', actions.UnSupportedMediaCommandHandler);
-actionMap.set('AMAZON.ShuffleOffIntent', actions.UnSupportedMediaCommandHandler);
-actionMap.set('AMAZON.PreviousIntent', actions.PreviousMediaHandler);
-actionMap.set('AMAZON.PauseIntent', actions.PauseMediaHandler);
-actionMap.set('AMAZON.ResumeIntent', actions.ResumeMediaHandler);
-actionMap.set('AMAZON.StartOverIntent', actions.StartOverMediaHandler);
+actionMap.set('AMAZON.NextIntent', NextMediaHandler);
+actionMap.set('AMAZON.LoopOffIntent', UnSupportedMediaCommandHandler);
+actionMap.set('AMAZON.LoopOnIntent', UnSupportedMediaCommandHandler);
+actionMap.set('AMAZON.ShuffleOnIntent', UnSupportedMediaCommandHandler);
+actionMap.set('AMAZON.ShuffleOffIntent', UnSupportedMediaCommandHandler);
+actionMap.set('AMAZON.PreviousIntent',PreviousMediaHandler);
+actionMap.set('AMAZON.PauseIntent', PauseMediaHandler);
+actionMap.set('AMAZON.ResumeIntent', ResumeMediaHandler);
+actionMap.set('AMAZON.StartOverIntent', StartOverMediaHandler);
 actionMap.set('AMAZON.CancelIntent', actions.CancelAndStopHandler);
 actionMap.set('AMAZON.StopIntent', actions.CancelAndStopHandler);
 actionMap.set('AMAZON.HelpIntent', actions.HelpHandler);
