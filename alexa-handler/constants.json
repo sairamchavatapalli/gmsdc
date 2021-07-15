@@ -729,5 +729,12 @@
         "audioUrl": "https://gmsdc.s3.amazonaws.com/audio/Small+Business+COVID19+Resource.mp3"
       }
     ]
-  }
+  },
+  "EVENTS_BG_IMAGES" : [
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-1.jpg", 
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-2.jpg", 
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-3.jpg",
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-4.jpg",
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-5.jpg",
+    "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-6.jpg"]
 }
