@@ -126,6 +126,9 @@ const PreviousNextGmsdcSpotlight = (handlerInput, curMediaId, type) => {
         if(index === 0) speechText = 'You have reached the start of the playlist'
         mediaIndex = index - 1
     }
+    else if(type === 'endVideo'){
+        speechText = '`You can say "play next video" to play next or say "go back" to return back. What else do you want to next?`'
+    }
     if(speechText){
         if(handlerInput.hasAplSupport){
             responseBuilder

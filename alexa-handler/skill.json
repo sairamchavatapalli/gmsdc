@@ -112,6 +112,7 @@
                         "display all the {mbeName}",
                         "show me all the {mbeName}",
                         "{mbeName}",
+                        "play {mbeName}",
                         "show all {mbeName}",
                         "open {mbeName}",
                         "select {mbeName}",
@@ -278,6 +279,32 @@
                     "values": [
                         {
                             "name": {
+                                "value": "ampcus"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "avacend"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "avionNetworks",
+                                "synonyms": [
+                                    "avion networks"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ibex",
+                                "synonyms": [
+                                    "i. b. e. x"
+                                ]
+                            }
+                        },
+                        {
+                            "name": {
                                 "value": "infoSmart",
                                 "synonyms": [
                                     "info smart",
@@ -288,40 +315,7 @@
                         },
                         {
                             "name": {
-                                "value": "georgia",
-                                "synonyms": [
-                                    "georgias own"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "sixConsulting",
-                                "synonyms": [
-                                    "six consulting"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
                                 "value": "pyramid"
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "acs",
-                                "synonyms": [
-                                    "acs group",
-                                    "a. c. s. group"
-                                ]
-                            }
-                        },
-                        {
-                            "name": {
-                                "value": "atlanta",
-                                "synonyms": [
-                                    "atlanta  life"
-                                ]
                             }
                         },
                         {

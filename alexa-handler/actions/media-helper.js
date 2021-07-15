@@ -77,7 +77,7 @@ const NextMediaHandler = (handlerInput) => {
         if(curMediaId){
             if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return PreviousNextGmsdcSpotlight(handlerInput, curMediaId, "nextMedia");
             else if(curContext === GC.CONTEXTS.MBE_MEM) return PreviousNextMbeSpotlight(handlerInput, curMediaId, "nextMedia");
-            else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput);
+            else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput, curMediaId, "nextMedia");
         } 
     }
     else {
@@ -86,7 +86,7 @@ const NextMediaHandler = (handlerInput) => {
             let tokenList = playbackInfo.token.split("_");
             let id = tokenList[0]
             let token = tokenList[1];
-            if(id === 'CERTIFIED') return previousNextCertified(handlerInput)
+            if(id === 'CERTIFIED') return previousNextCertified(handlerInput, token, "nextMedia")
             else if(id === 'GMSDCTV') return PreviousNextGmsdcSpotlight(handlerInput, token, "nextMedia");
             else if(id === 'MBE') return PreviousNextMbeSpotlight(handlerInput, token, "nextMedia");
         } 
@@ -109,7 +109,7 @@ const PreviousMediaHandler = async (handlerInput) => {
         if(curMediaId){
             if(curContext === GC.CONTEXTS.GMSDC_SPOTLIGHT_DATA) return PreviousNextGmsdcSpotlight(handlerInput, curMediaId, "previousMedia");
             else if(curContext === GC.CONTEXTS.MBE_MEM) return PreviousNextMbeSpotlight(handlerInput, curMediaId, "previousMedia");
-            else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput);
+            else if(curContext === GC.CONTEXTS.GET_CERTIFIED) return previousNextCertified(handlerInput, curMediaId, "previousMedia");
         } 
     }
     else {
@@ -118,7 +118,7 @@ const PreviousMediaHandler = async (handlerInput) => {
             let tokenList = playbackInfo.token.split("_");
             let id = tokenList[0]
             let token = tokenList[1];
-            if(id === 'CERTIFIED')  return previousNextCertified(handlerInput)
+            if(id === 'CERTIFIED')  return previousNextCertified(handlerInput, token, "previousMedia")
             else if(id === 'GMSDCTV') return PreviousNextGmsdcSpotlight(handlerInput, token, "previousMedia");
             else if(id === 'MBE') return PreviousNextMbeSpotlight(handlerInput, token, "previousMedia");
         } 

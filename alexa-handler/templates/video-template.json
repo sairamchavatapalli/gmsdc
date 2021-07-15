@@ -1,36 +1,296 @@
 {
-    "version": "1.0",
-    "context": {
-        "AudioPlayer": {
-            "offsetInMilliseconds": 89529,
-            "token": "GMSDCTV_opportunityReimagined",
-            "playerActivity": "PLAYING"
-        },
-        "Extensions": {
-            "available": {}
-        },
-        "System": {
-            "application": {
-                "applicationId": "amzn1.ask.skill.3d250eac-da14-466c-b182-c6753d6b8865"
-            },
-            "user": {
-                "userId": "amzn1.ask.account.AHK2FHVR4EXDJQ2BMIO4LYF7MW4EBQMQCFUF2RZ5BS2OIRMTXDY6FH7IRXXNOTFGG7ODMV4DQBBE6IX46FNMMETU3OOVWZXNF3AFVOVFAIY573SRHZYLMD27LG6EGML6AZT3WW2SNJSUBCO4WLBLWFEGK6RF4K6EI2PM4YP7PJYNXPPG5LYHDPSPHG2KDGFRMSNEDTTZI7TRPAQ"
-            },
-            "device": {
-                "deviceId": "amzn1.ask.device.AGLEN6MHPKISWBXDOCTCO64XSWVZK7GBQR5TZ4L2DNUHJUYAVZEMFY5EA23R3XUF3NVBD4YQVX6ELCD5SRC6XV7W5PE7Z7WKMYDGPH6AUU5A3D3S74PJOVY3HODKMNVS5AEACDTIQTHIG573PJHBC3YYO4TPNS4PF46T3UQYRVCDZ4TER6URC",
-                "supportedInterfaces": {
-                    "Geolocation": {},
-                    "AudioPlayer": {}
-                }
-            },
-            "apiEndpoint": "https://api.eu.amazonalexa.com",
-            "apiAccessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjEifQ.eyJhdWQiOiJodHRwczovL2FwaS5ldS5hbWF6b25hbGV4YS5jb20iLCJpc3MiOiJBbGV4YVNraWxsS2l0Iiwic3ViIjoiYW16bjEuYXNrLnNraWxsLjNkMjUwZWFjLWRhMTQtNDY2Yy1iMTgyLWM2NzUzZDZiODg2NSIsImV4cCI6MTYyNjI4MjA4OSwiaWF0IjoxNjI2MjgxNzg5LCJuYmYiOjE2MjYyODE3ODksInByaXZhdGVDbGFpbXMiOnsiY29udGV4dCI6IkFBQUFBQUFBQVFCaTRMK3JueGgrZ0ppM0xVeVB1QXVJS3dFQUFBQUFBQUROUFZtdU1lYVVJRWJVcGNGWmNjQlQxd2pNc1pkUGNJMmJSbWY2clJzZ0JJUzkzWHhpa3BjbFhtZ1Y1d2l1VVVLZkw3STRZS2tya1plQzZSeFQ1bHBhZnJmZjAydE9MZWMxSTNUbHJlemZDY0lyODdSWVFiVk9Ib2h5MEc2L2NqOFF5dlMvZ2dYVzJ1TWVJNE40TW1XKzk2d3cvcGpZbE9DajNuUDRaNHMvaHBVamhUMTBMdk9QaExWQW1VRTgrTjlGT0dDS3VpbUhNbTZMdSs4QTJxcDh0VDZaT2lTTnRVa1NWRW9iNG0vT2tkelg4ckZINzRpSU9lODd0WFlRMWhGNzFjUzIzVXEvbnRUekVXeGxxdkdvWUZxQ2psNWtlQ1BWWitiS29RK09GZUVCNVd4WVRoSmVQMGUza1dTOXdqeW85MDFaOWxvSityTHdPMExGdE1GVm9pcVhtVTBuRkFnWUg4SFdSQ3o0bGFBaURKbHJYR0IvVEJoRnREVmxSbU1YakdNUTF3ZHlZNVZkTmc9PSIsImNvbnNlbnRUb2tlbiI6bnVsbCwiZGV2aWNlSWQiOiJhbXpuMS5hc2suZGV2aWNlLkFHTEVONk1IUEtJU1dCWERPQ1RDTzY0WFNXVlpLN0dCUVI1VFo0TDJETlVISlVZQVZaRU1GWTVFQTIzUjNYVUYzTlZCRDRZUVZYNkVMQ0Q1U1JDNlhWN1c1UEU3WjdXS01ZREdQSDZBVVU1QTNEM1M3NFBKT1ZZM0hPREtNTlZTNUFFQUNEVElRVEhJRzU3M1BKSEJDM1lZTzRUUE5TNFBGNDZUM1VRWVJWQ0RaNFRFUjZVUkMiLCJ1c2VySWQiOiJhbXpuMS5hc2suYWNjb3VudC5BSEsyRkhWUjRFWERKUTJCTUlPNExZRjdNVzRFQlFNUUNGVUYyUlo1QlMyT0lSTVRYRFk2Rkg3SVJYWE5PVEZHRzdPRE1WNERRQkJFNklYNDZGTk1NRVRVM09PVldaWE5GM0FGVk9WRkFJWTU3M1NSSFpZTE1EMjdMRzZFR01MNkFaVDNXVzJTTkpTVUJDTzRXTEJMV0ZFR0s2UkY0SzZFSTJQTTRZUDdQSllOWFBQRzVMWUhEUFNQSEcyS0RHRlJNU05FRFRUWkk3VFJQQVEifX0.fF-NoKFkNisL8CKcxIpqaiqOm4LFixFgqj1HDcgCXPdsSWyAu7TdaWyxSb3IyRLz4l7KGOclqt23Ric7XdbtjoRvg_pnAkJpPMM8omGtjtoiwue3e2DRHdeBKJ6T6zQR8VwCb5bFDeqP8vfGdD5nJru0_x2OIge5AfKjzlgpoisJRBg3EIfEL-uA4N_2dyzLXfCU51P2x86QYS1dBG8ZVAm46SBPnuauwWUjSUOiXJhWwiGoGDqiEXhlYBXbaqPYGOS_Q-wMG1c-JWtBJbnYNvsyfYoVorhaVFh45YVpsGkfGVCHj_RTvGlyaSQY2vNpmNtULlAYfOOqoMa-PbjXRg"
+    "type": "APL",
+    "version": "1.1",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.3.0"
         }
+    ],
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "direction": "column",
+                "height": "100vh",
+                "width": "100vw",
+                "bind": [
+                    {
+                        "name": "sliderThumbPosition",
+                        "value": 0
+                    },
+                    {
+                        "name": "videoProgressValue",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "name": "videoTotalValue",
+                        "type": "number",
+                        "value": 0
+                    }
+                ],
+                "items": [
+                    {
+                        "type": "TouchWrapper",
+                        "id": "videoWideToggleButton",
+                        "width": "100vw",
+                        "height": "100vh",
+                        "items": [
+                            {
+                                "type": "Video",
+                                "id": "videoPlayer",
+                                "width": "100vw",
+                                "height": "100vh",
+                                "autoplay": true,
+                                "audioTrack": "foreground",
+                                "source": "${payload.videoplayerData.properties.videoUrl}",
+                                "onPause": [
+                                    {
+                                        "type": "Parallel",
+                                        "commands": [
+                                            {
+                                                "type": "SetState",
+                                                "componentId": "alexaPlayPauseToggleButton",
+                                                "state": "checked",
+                                                "value": false
+                                            },
+                                            {
+                                                "type": "SetValue",
+                                                "componentId": "overlayContainer",
+                                                "property": "display",
+                                                "value": "normal"
+                                            },
+                                            {
+                                                "type": "SetFocus",
+                                                "componentId": "alexaPlayPauseToggleButton"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "onPlay": [
+                                    {
+                                        "type": "Parallel",
+                                        "commands": [
+                                            {
+                                                "type": "SetState",
+                                                "componentId": "alexaPlayPauseToggleButton",
+                                                "state": "checked",
+                                                "value": true
+                                            },
+                                            {
+                                                "type": "SetValue",
+                                                "componentId": "title",
+                                                "property": "text",
+                                                "value": "${payload.videoplayerData.properties.title}"
+                                            },
+                                            {
+                                                "type": "SetValue",
+                                                "componentId": "subtitle",
+                                                "property": "text",
+                                                "value": "${payload.videoplayerData.properties.subtitle}"
+                                            },
+                                            {
+                                                "type": "SetValue",
+                                                "property": "videoTotalValue",
+                                                "value": "${event.duration}"
+                                            },
+                                            {
+                                                "type": "showOverlayShortly"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "onEnd": [
+                                    {
+                                        "type": "SendEvent",
+                                        "arguments": [
+                                            "endVideo"
+                                        ]
+                                    }
+                                ],
+                                "onTimeUpdate": [
+                                    {
+                                        "type": "SetValue",
+                                        "property": "videoProgressValue",
+                                        "value": "${event.currentTime}"
+                                    },
+                                    {
+                                        "type": "SetValue",
+                                        "componentId": "slider",
+                                        "property": "progressValue",
+                                        "value": "${videoProgressValue}"
+                                    },
+                                    {
+                                        "type": "SetValue",
+                                        "property": "videoTotalValue",
+                                        "value": "${event.duration}"
+                                    }
+                                ],
+                                "scale": "best-fill"
+                            }
+                        ],
+                        "onPress": [
+                            {
+                                "type": "showOverlayShortly"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Container",
+                        "id": "overlayContainer",
+                        "position": "absolute",
+                        "display": "invisible",
+                        "width": "100vw",
+                        "height": "100vh",
+                        "alignItems": "center",
+                        "justifyContent": "${@viewportProfile == @hubRoundSmall ? 'spaceBetween' : 'start'}",
+                        "items": [
+                            {
+                                "type": "Frame",
+                                "backgroundColor": "rgba(0,0,0,40%)",
+                                "item": [
+                                    {
+                                        "type": "Container",
+                                        "items": [
+                                            {
+                                                "type": "Text",
+                                                "id": "title",
+                                                "text": " ",
+                                                "width": "100vw",
+                                                "fontSize": "8vh",
+                                                "maxLines": 2,
+                                                "paddingTop": "${@viewportProfile == @hubRoundSmall ? '10vh' : '3vh'}",
+                                                "paddingLeft": "3vw",
+                                                "paddingRight": "3vw",
+                                                "textAlign": "${@viewportProfile == @hubRoundSmall ? 'center' : 'start'}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "id": "subtitle",
+                                                "text": " ",
+                                                "width": "100vw",
+                                                "fontSize": "5vh",
+                                                "paddingTop": "1vh",
+                                                "maxLines": 3,
+                                                "paddingLeft": "3vw",
+                                                "paddingRight": "3vw",
+                                                "textAlign": "${@viewportProfile == @hubRoundSmall ? 'center' : 'start'}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Frame",
+                                "position": "absolute",
+                                "bottom": "30%",
+                                "backgroundColor": "${@viewportProfile == @hubRoundSmall ? 'transparent' : 'rgba(0,0,0,40%)'}",
+                                "borderRadius": "20",
+                                "item": [
+                                    {
+                                        "type": "AlexaTransportControls",
+                                        "mediaComponentId": "videoPlayer",
+                                        "autoplay": true,
+                                        "secondaryControlSize": "14vh",
+                                        "primaryControlSize": "15vh",
+                                        "secondaryControlsAVGLeft": "M7,6 C7.55,6 8,6.45 8,7 L8,17 C8,17.55 7.55,18 7,18 C6.45,18 6,17.55 6,17 L6,7 C6,6.45 6.45,6 7,6 Z M10.66,12.82 L16.43,16.89 C17.09,17.36 18.01,16.88 18.01,16.07 L18.01,7.93 C18.01,7.12 17.1,6.65 16.43,7.11 L10.66,11.18 C10.09,11.58 10.09,12.42 10.66,12.82 Z",
+                                        "secondaryControlsAVGRight": "M7.58,16.89 L13.35,12.82 C13.91,12.42 13.91,11.58 13.35,11.19 L7.58,7.11 C6.91,6.65 6,7.12 6,7.93 L6,16.07 C6,16.88 6.91,17.35 7.58,16.89 Z M16,7 L16,17 C16,17.55 16.45,18 17,18 C17.55,18 18,17.55 18,17 L18,7 C18,6.45 17.55,6 17,6 C16.45,6 16,6.45 16,7 Z",
+                                        "secondaryControlsRightAction": {
+                                            "type": "SendEvent",
+                                            "arguments": [
+                                                "nextMedia",
+                                                "${payload.videoplayerData.properties.videoID}"
+                                            ]
+                                        },
+                                        "secondaryControlsLeftAction": {
+                                            "type": "SendEvent",
+                                            "arguments": [
+                                                "previousMedia",
+                                                "${payload.videoplayerData.properties.videoID}"
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Container",
+                        "width": "100vw",
+                        "item": [
+                            {
+                                "type": "AlexaSlider",
+                                "id": "slider",
+                                "sliderId": "Slider",
+                                "progressValue": "${videoProgressValue}",
+                                "totalValue": "${videoTotalValue}",
+                                "positionPropertyName": "sliderThumbPosition",
+                                "metadataDisplayed": true,
+                                "progressFillColor": "blue",
+                                "metadataPosition": "above_right",
+                                "width": "${@viewportProfile == @hubRoundSmall ? '70%':'90%'}",
+                                "onUpCommand": [
+                                    {
+                                        "type": "ControlMedia",
+                                        "componentId": "videoPlayer",
+                                        "command": "seek",
+                                        "value": "${sliderThumbPosition - videoProgressValue}"
+                                    },
+                                    {
+                                        "type": "ControlMedia",
+                                        "componentId": "videoPlayer",
+                                        "command": "play"
+                                    }
+                                ]
+                            }
+                        ],
+                        "position": "absolute",
+                        "alignItems": "center",
+                        "bottom": "${@viewportProfile == @hubRoundSmall ? '30px': '10px'}"
+                    }
+                ]
+            }
+        ]
     },
-    "request": {
-        "type": "PlaybackController.NextCommandIssued",
-        "requestId": "amzn1.echo-api.request.6fdd55fd-37a7-4d62-b465-ff73791ef4a3",
-        "timestamp": "2021-07-14T16:56:29Z",
-        "locale": "en-US"
+    "commands": {
+        "showOverlayShortly": {
+            "parameters": [
+                {
+                    "name": "delay",
+                    "type": "number",
+                    "default": 0
+                }
+            ],
+            "commands": [
+                {
+                    "type": "Sequential",
+                    "delay": "${delay}",
+                    "commands": [
+                        {
+                            "type": "SetValue",
+                            "componentId": "overlayContainer",
+                            "property": "display",
+                            "value": "normal"
+                        },
+                        {
+                            "type": "SetFocus",
+                            "componentId": "alexaPlayPauseToggleButton"
+                        },
+                        {
+                            "type": "SetValue",
+                            "componentId": "overlayContainer",
+                            "property": "display",
+                            "value": "invisible",
+                            "delay": "3000"
+                        }
+                    ]
+                }
+            ]
+        }
     }
 }

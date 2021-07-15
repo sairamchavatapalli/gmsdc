@@ -35,9 +35,18 @@ const playGetCerfified = (handlerInput, curMediaId, offsetInMilliseconds = 0) =>
     return responseBuilder.getResponse()
 }
 
-const previousNextCertified = (handlerInput) => {
-    const { responseBuilder, attributesManager } = handlerInput
-    let speechText = `Sorry, Threre are no next media to play. Please say "open main menu" to return back to menu`
+const previousNextCertified = (handlerInput, curMediaId, type) => {
+    const { responseBuilder } = handlerInput
+    let speechText = `Sorry, Threre are no certification media to play. Please say "open main menu" to return back to menu`
+    if(type === 'nextMedia'){
+        speechText = `Sorry, Threre are no next media to play. Please say "open main menu" to return back to menu`
+    }
+    else if(type === 'previousMedia'){
+        speechText = `Sorry, Threre are no previous media to play. Please say "open main menu" to return back to menu`
+    }
+    else if(type === 'endVideo'){
+        speechText = `Try say "go back" to return back to main menu. What else do you want to next?`
+    }
     if(handlerInput.hasAudioPlayerSupport) responseBuilder.addAudioPlayerStopDirective();
     let isPlayBackReq = handlerInput.requestEnvelope.request.type.startsWith('PlaybackController.');
     if(!isPlayBackReq) responseBuilder.speak(speechText)

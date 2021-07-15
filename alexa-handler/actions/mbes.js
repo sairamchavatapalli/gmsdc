@@ -74,14 +74,16 @@ const playMbeSpotlight = (handlerInput, mbeName, offsetInMilliseconds) => {
         if(handlerInput.hasAplSupport){
             let sessionAttributes = attributesManager.getSessionAttributes();
             let contexts = sessionAttributes.contexts || []
-            speechText = `Playing ${mbesData.name}`
+            contexts.unshift(GC.CONTEXTS.MBE_MEM);
+            speechText = `Playing ${mbeMemData.name}`
             let data = {
-                title: mbesData.name,
+                title: mbeMemData.name,
                 videoID: mbeMemData.id,
                 videoUrl: mbeMemData.videoUrl
             }
             aplResponse.buildVideoRes(responseBuilder, data);
-            contexts.unshift(GC.CONTEXTS.MBE_MEM);
+
+            sessionAttributes.curMediaId = mbeMemData.id
             sessionAttributes.contexts = contexts
             sessionAttributes.repeatSpeech = speechText
         
@@ -112,6 +114,9 @@ const PreviousNextMbeSpotlight = (handlerInput, curMediaId, type) => {
     else if(type === 'previousMedia'){
         if(index === 0) speechText = 'You have reached the start of the playlist'
         mediaIndex = index - 1
+    }
+    else if(type === 'endVideo'){
+        speechText = '`You can say "play next video" to play next or say "go back" to return back. What else do you want to next?`'
     }
     if(speechText){
         if(handlerInput.hasAplSupport){
