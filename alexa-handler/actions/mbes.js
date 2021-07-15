@@ -102,7 +102,7 @@ const playMbeSpotlight = (handlerInput, mbeName, offsetInMilliseconds) => {
 const PreviousNextMbeSpotlight = (handlerInput, curMediaId, type) => {
     const { responseBuilder } = handlerInput
 
-    let mediaList = GC.DATA.MBESDATA;
+    let mediaList = GC.DATA.MBESDATA.list;
     let index = mediaList.findIndex( item => item.id === curMediaId);
     let mediaIndex = 0, speechText;
     if(type === 'nextMedia'){
@@ -129,7 +129,7 @@ const PreviousNextMbeSpotlight = (handlerInput, curMediaId, type) => {
     }
     else {
         let mediaData = mediaList[mediaIndex]
-        return playMbeSpotlight(handlerInput, mediaData.ID)
+        return playMbeSpotlight(handlerInput, mediaData.id)
     }
 }
 
