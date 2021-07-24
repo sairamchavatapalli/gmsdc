@@ -14,7 +14,7 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
     date = date.length == 1 ? `0${date}`: date
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
-    let eventsList = await getEventFromLocal();
+    let eventsList = await getEventsFromBucket();
     let eventFound = eventsList.find( eventData =>  eventData.Month === month && eventData.Date === date)
     if(eventFound) {
         let eventData = eventFound;
@@ -59,7 +59,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
     let contexts = sessionAttributes.contexts || []
     let speechText = '';
     let repromptText = ''
-    let eventsList = await getEventFromLocal();
+    let eventsList = await getEventsFromBucket();
     let curMonth = moment().month() ;
     let eventFoundList = eventsList.filter( eventData => {
         if(curMonth <= monthsList.indexOf(eventData.Month) ){
@@ -167,7 +167,7 @@ const showEventForMonth = async (handlerInput, month) => {
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
 
-    let eventsList = await getEventFromLocal();
+    let eventsList = await getEventsFromBucket();
     let foundList = eventsList.filter( data => data.Month === month);
     let speechText = '';
     let repromptText = ''
