@@ -128,15 +128,15 @@
                         "paddingRight": "3vw",
                         "onPageChanged": [
                             {
-                                "type": "SpeakItem",
-                                "componentId": "readName${event.source.value}",
-                                "highlightMode": "line"
-                            },
-                            {
                                 "type": "SetValue",
                                 "componentId": "rectangleHubPageCounterId",
                                 "property": "text",
                                 "value": "${event.source.value + 1}"
+                            },
+                            {
+                                "type": "SpeakItem",
+                                "componentId": "readName${event.source.value}",
+                                "highlightMode": "line"
                             }
                         ],
                         "data": "${payload.eventListData.properties.listItems}",
