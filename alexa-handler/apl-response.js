@@ -29,6 +29,17 @@ const buildTextRes = (responseBuilder, data, token = "launchToken") => {
         token: token,
         document: textTemplate,
         datasources: generateTextDs(data)
+    }).addDirective({
+        type: 'Alexa.Presentation.APL.ExecuteCommands',
+        token: token,
+        commands: [
+            {
+                type: 'SpeakItem',
+                componentId: 'Narrative',
+                highlightMode: 'line',
+                align: 'last'
+            }
+        ]
     })
 }
 

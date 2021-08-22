@@ -13,7 +13,8 @@ const YesHandler = (handlerInput) => {
     if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.SHOW_MENU) return intents.MainMenuHandler(handlerInput);    
-        if( curContext === GC.CONTEXTS.EVENT_LIST){
+        else if( curContext === GC.CONTEXTS.SHOW_EVENT) return intents.showEventByNameAndMonth(handlerInput, sessionAttributes.eventId);    
+        else if( curContext === GC.CONTEXTS.EVENT_LIST){
             speechText = `Please say the event name to know more about it.`;
             repromptText = speechText + ' or, say go back to return back to menu'
         }  

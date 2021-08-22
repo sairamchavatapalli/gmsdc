@@ -10,7 +10,26 @@
         }
     ],
     "resources": [],
-    "styles": {},
+    "styles": {
+        "karaokeText": {
+            "values": [
+              {
+                "color": "#fafafa",
+                "fontWeight": 300
+              },
+              {
+                "when": "${state.karaoke}",
+                "color": "white",
+                "fontWeight": 700
+              },
+              {
+                "when": "${state.karaokeTarget}",
+                "color": "#ADD8E6",
+                "fontWeight": 100
+              }
+            ]
+        }
+    },
     "onMount": [],
     "graphics": {},
     "commands": {},
@@ -32,15 +51,15 @@
                     },
                     {
                         "type": "AlexaHeader",
-                        "headerAttributionImage": "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg",
+                        "headerAttributionImage": "${payload.normalText.logoUrl}",
                         "headerTitle": "${payload.normalText.title}",
-                        "headerBackButton": true,
+                        "headerBackButton": "${payload.normalText.headerBackButton}",
                         "headerBackButtonCommand": "${payload.normalText.headerBackButtonCommand}"
                     },
                     {
                         "type": "Container",
                         "width": "100%",
-                        "height": "${@viewportProfile == @hubLandscapeSmall ? '66%' : '70%'}",
+                        "height": "${@viewportProfile == @hubLandscapeSmall ? '66%' : '73%'}",
                         "alignItems": "center",
                         "justifyContent": "center",
                         "items": [
@@ -51,19 +70,54 @@
                                 "item": [
                                     {
                                         "type": "Text",
+                                        "id": "Narrative",
                                         "text": "${payload.normalText.text}",
-                                        "textAlign": "center",
+                                        "speech": "${payload.normalText.properties.textToSpeech}",
                                         "textAlignVertical": "center",
-                                        "fontSize": "5vw"
+                                        "fontSize": "5vw",
+                                        "style": "karaokeText"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "type": "AlexaFooter",
-                        "hintText": "${payload.normalText.hintText}",
-                        "when": "${@viewportProfile != @hubRoundSmall}"
+                        "type": "Container",
+                        "when": "${@viewportProfile != @hubRoundSmall}",
+                        "width": "100%",
+                        "height": "12%",
+                        "paddingLeft": "2vw",
+                        "paddingRight": "2vw",
+                        "direction": "row",
+                        "items": [
+                            {
+                                "type": "Text",
+                                "width": "75%",
+                                "text": "${payload.normalText.hintText}",
+                                "fontWeight": "300",
+                                "fontSize": "3vw",
+                                "textAlign": "left",
+                                "textAlignVertical": "auto"
+                            },
+                            {
+                                "type": "Text",
+                                "alignSelf": "end",
+                                "grow": 1,
+                                "text": "${payload.normalText.developedByText}",
+                                "fontSize": "2vw",
+                                "textAlignVertical": "bottom"
+                            },
+                            {
+                                "type": "Image",
+                                "height": "100%",
+                                "source": "${payload.normalText.developedByUrl}",
+                                "align": "bottom",
+                                "scale": "best-fit",
+                                "grow": 1
+                            }
+                        ],
+                        "alignItems": "center",
+                        "justifyContent": "spaceEvenly"
                     }
                 ],
                 "alignItems": "stretch",

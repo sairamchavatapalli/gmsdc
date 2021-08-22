@@ -15,15 +15,18 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
     let eventsList = await getEventsFromBucket();
-    let eventFound = eventsList.find( eventData =>  eventData.Month === month && eventData.Date === date)
+    let eventFound = eventsList.find( eventData =>  eventData.Month === month && eventData.StartDate === date)
     if(eventFound) {
         let eventData = eventFound;
         if(handlerInput.hasAplSupport){
+            let eventUrl = eventData.EventUrl ? `<u>${eventData.EventUrl}</u>` : ""
             let data = {
                 title: eventData.Name,
                 bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
-                text: eventData.Description,
+                text: `${eventData.Description}. ${eventUrl}`,
+                ssmlText: `${eventData.Speech}. ${eventData.EventUrlPronounce}`,
                 hintText: "go back",
+                headerBackButton: true,
                 headerBackButtonCommand: {
                     "type": "SendEvent",
                     "arguments": [
@@ -34,14 +37,14 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
             }
             aplResponse.buildTextRes(responseBuilder, data)
         }
+        else speechText = `${eventData.Speech}. ${eventData.EventUrlPronounce}`
         contexts.unshift(GC.CONTEXTS.EVENT_FOUND)
         sessionAttributes.contexts = contexts
         sessionAttributes.goBackArguments = [eventData.Month]
-        speechText = `${eventData.Description}`
         repromptText = `Try Say, go back to return back to event list`
     }
     else {
-        speechText = `No events exist for provided month and date.` ;
+        speechText = `No events exist for provided month and date. ` ;
         repromptText = `Try say, 'open calendar events on ${month} to see the list`;
         speechText += repromptText
     }
@@ -75,11 +78,14 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
         if(eventFoundList.length === 1){
             let eventData = eventFoundList[0];
             if(handlerInput.hasAplSupport){
+                let eventUrl = eventData.EventUrl ? `<u>${eventData.EventUrl}</u>` : ""
                 let data = {
                     title: eventData.Name,
                     bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
-                    text: eventData.Description,
+                    text: `${eventData.Description}. ${eventUrl}`,
+                    ssmlText: `${eventData.Speech}. ${eventData.EventUrlPronounce}`,
                     hintText: "go back",
+                    headerBackButton: true,
                     headerBackButtonCommand: {
                         "type": "SendEvent",
                         "arguments": [
@@ -90,7 +96,7 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
                 }
                 aplResponse.buildTextRes(responseBuilder, data)
             }
-            speechText = `${eventData.Description}`
+            else speechText = `${eventData.Speech}. ${eventData.EventUrlPronounce}`
             repromptText = `Try Say go back to return back to event list`
             delete sessionAttributes.eventData
             sessionAttributes.goBackArguments = [eventData.Month]
@@ -134,17 +140,21 @@ const getAplEventListData = (list, addDateToStr) => {
     let curMonth = monthsList[curMonthNo];
     console.log('curMonth', curMonth)
     list.forEach( (item, i) => {
-        if(!(curMonth === item.Month && item.Date < curDate)) {
+        let checkDate = item.EndDate ? item.EndDate : item.StartDate
+        if(!(curMonth === item.Month && checkDate < curDate)) {
             if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
             else text += `<break time = '0.5s'/> ${item.Name}`;
 
-            if(addDateToStr) text += ` on ${item.Date} ${item.Month}, `
+            if(addDateToStr){
+                if(item.EndDate) text += ` on ${item.StartDate} to ${item.EndDate} ${item.Month}, `
+                else text += ` on ${item.StartDate} ${item.Month}, `
+            } 
             else text += ','
 
             let month = item.Month.slice(0, 3).toUpperCase();
             let bgImgIndex = i%6
             dataList.push({
-                date: `${month} ${item.Date}`,
+                date: `${month} ${item.StartDate} ${item.EndDate ? 'to'+ item.EndDate : ''}`,
                 time: item.Time,
                 image: item.ImageUrl,
                 name: item.Name,
@@ -208,6 +218,7 @@ const showEventForMonth = async (handlerInput, month) => {
 const askForMonth = ( handlerInput ) => {
     const { attributesManager, responseBuilder } = handlerInput
     let speechText = `For a breakdown of our calendar of events, please specify a month.`;
+    let repromptText = 'Please provide a month to see the events'
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
     if(handlerInput.hasAplSupport){
@@ -217,6 +228,7 @@ const askForMonth = ( handlerInput ) => {
             bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-Screen-1.jpg",
             text: speechText,
             hintText: curMonthStr,
+            headerBackButton: true,
             headerBackButtonCommand: {
                 "type": "SendEvent",
                 "arguments": [
@@ -225,6 +237,7 @@ const askForMonth = ( handlerInput ) => {
             }
         }
         aplResponse.buildTextRes(responseBuilder, data)
+        speechText = ''
     }
     contexts.unshift(GC.CONTEXTS.EVENT_LIST)
 
@@ -232,7 +245,7 @@ const askForMonth = ( handlerInput ) => {
     sessionAttributes.repeatSpeech = speechText
     return responseBuilder
             .speak(speechText)
-            .reprompt(speechText)
+            .reprompt(repromptText)
             .getResponse()
 }
 

@@ -38,7 +38,7 @@ const MainMenuHandler = (handlerInput) => {
 
         let data = {
             title: menuData.title,
-            hintText: '"open calendar" to see Calendar of Events',
+            hintText: 'Calendar of Events',
             backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
             listItems,
             count: listItems.length,

@@ -12,7 +12,14 @@ const NoHandler = (handlerInput) => {
     if(contexts.length > 0){
         let curContext = contexts[0];
         if( curContext === GC.CONTEXTS.SHOW_MENU || curContext === GC.CONTEXTS.EVENT_LIST) speechText = 'What else i can do for you?'
+        else if( curContext === GC.CONTEXTS.SHOW_EVENT) {
+            speechText = 'Would you like to go to the main menu?'
+            contexts.unshift(GC.CONTEXTS.SHOW_MENU)
+        }   
     }
+
+    sessionAttributes.contexts = contexts
+    sessionAttributes.repeatSpeech = speechText
 
     return responseBuilder
             .speak(speechText)
