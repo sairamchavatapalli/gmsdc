@@ -16,13 +16,13 @@ const MainMenuHandler = (handlerInput) => {
 
     let listItems = []
 
-    menuData.list.forEach( (item, i) => {
-        if(i === length - 1) speechText += `and ${item.name}.`;
+    menuData.list.forEach((item, i) => {
+        if (i === length - 1) speechText += `and ${item.name}.`;
         else speechText += `${item.name}, `;
 
         listItems.push({
-            ordinalNumber: i+1,
-            primaryText: "<speak>"+item.name+"</speak>",
+            ordinalNumber: i + 1,
+            primaryText: "<speak>" + item.name + "</speak>",
             primaryAction: [
                 {
                     "type": "SendEvent",
@@ -34,12 +34,12 @@ const MainMenuHandler = (handlerInput) => {
 
     speechText += repromptText
 
-    if(handlerInput.hasAplSupport){
+    if (handlerInput.hasAplSupport) {
 
         let data = {
-            title: menuData.title,
+            // title: menuData.title,
             hintText: 'Calendar of Events',
-            backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
+            backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
             listItems,
             count: listItems.length,
             listTitle: `Here are the menu options. Please select one to go further.`
@@ -56,9 +56,9 @@ const MainMenuHandler = (handlerInput) => {
     attributesManager.setSessionAttributes(sessionAttributes)
 
     return responseBuilder
-            .speak(speechText)
-            .reprompt(repromptText)
-            .getResponse()
+        .speak(speechText)
+        .reprompt(repromptText)
+        .getResponse()
 
 }
 

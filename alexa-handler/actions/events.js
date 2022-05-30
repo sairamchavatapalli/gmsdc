@@ -7,33 +7,33 @@ const { getValueBySlot, getEventsFromBucket, getEventFromLocal } = require('../c
 
 let monthsList = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
-const showEventByDateAndMonth = async (handlerInput, month, date ) => {
+const showEventByDateAndMonth = async (handlerInput, month, date) => {
     const { responseBuilder, attributesManager } = handlerInput
     let speechText = '';
     let repromptText = ''
-    date = date.length == 1 ? `0${date}`: date
+    date = date.length == 1 ? `0${date}` : date
     let sessionAttributes = attributesManager.getSessionAttributes()
     let contexts = sessionAttributes.contexts || []
     let eventsList = await getEventsFromBucket();
-    let eventFound = eventsList.find( eventData =>  eventData.Month === month && eventData.StartDate === date)
-    if(eventFound) {
+    let eventFound = eventsList.find(eventData => eventData.Month === month && eventData.StartDate === date)
+    if (eventFound) {
         let eventData = eventFound;
-        if(handlerInput.hasAplSupport){
+        if (handlerInput.hasAplSupport) {
             let eventUrl = eventData.EventUrl ? `<u>${eventData.EventUrl}</u>` : ""
             let data = {
-                title: eventData.Name,
+                // title: eventData.Name,
                 bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
                 text: `${eventData.Description}. ${eventUrl}`,
                 ssmlText: `${eventData.Speech}. ${eventData.EventUrlPronounce}`,
                 hintText: "go back",
-                headerBackButton: true,
-                headerBackButtonCommand: {
-                    "type": "SendEvent",
-                    "arguments": [
-                        "goBack",
-                        eventData.Month
-                    ]
-                }
+                // headerBackButton: true,
+                // headerBackButtonCommand: {
+                //     "type": "SendEvent",
+                //     "arguments": [
+                //         "goBack",
+                //         eventData.Month
+                //     ]
+                // }
             }
             aplResponse.buildTextRes(responseBuilder, data)
         }
@@ -44,12 +44,12 @@ const showEventByDateAndMonth = async (handlerInput, month, date ) => {
         repromptText = `Try Say, go back to return back to event list`
     }
     else {
-        speechText = `No events exist for provided month and date. ` ;
+        speechText = `No events exist for provided month and date. `;
         repromptText = `Try say, 'open calendar events on ${month} to see the list`;
         speechText += repromptText
     }
     delete sessionAttributes.eventData
-    
+
     return responseBuilder
         .speak(speechText)
         .reprompt(repromptText)
@@ -63,36 +63,36 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
     let speechText = '';
     let repromptText = ''
     let eventsList = await getEventsFromBucket();
-    let curMonth = moment().month() ;
-    let eventFoundList = eventsList.filter( eventData => {
-        if(curMonth <= monthsList.indexOf(eventData.Month) ){
-            if(month){
-                if(eventData.ID === eventName && eventData.Month === month) return eventData
+    let curMonth = moment().month();
+    let eventFoundList = eventsList.filter(eventData => {
+        if (curMonth <= monthsList.indexOf(eventData.Month)) {
+            if (month) {
+                if (eventData.ID === eventName && eventData.Month === month) return eventData
             }
             else {
-                if(eventData.ID === eventName) return eventData
+                if (eventData.ID === eventName) return eventData
             }
         }
     })
-    if(eventFoundList.length > 0){
-        if(eventFoundList.length === 1){
+    if (eventFoundList.length > 0) {
+        if (eventFoundList.length === 1) {
             let eventData = eventFoundList[0];
-            if(handlerInput.hasAplSupport){
+            if (handlerInput.hasAplSupport) {
                 let eventUrl = eventData.EventUrl ? `<u>${eventData.EventUrl}</u>` : ""
                 let data = {
-                    title: eventData.Name,
+                    // title: eventData.Name,
                     bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
                     text: `${eventData.Description}. ${eventUrl}`,
                     ssmlText: `${eventData.Speech}. ${eventData.EventUrlPronounce}`,
                     hintText: "go back",
-                    headerBackButton: true,
-                    headerBackButtonCommand: {
-                        "type": "SendEvent",
-                        "arguments": [
-                            "goBack",
-                            eventData.Month
-                        ]
-                    }
+                    // headerBackButton: true,
+                    // headerBackButtonCommand: {
+                    //     "type": "SendEvent",
+                    //     "arguments": [
+                    //         "goBack",
+                    //         eventData.Month
+                    //     ]
+                    // }
                 }
                 aplResponse.buildTextRes(responseBuilder, data)
             }
@@ -109,10 +109,10 @@ const showEventByNameAndMonth = async (handlerInput, eventName, month) => {
             speechText += text
             repromptText = 'Please Say month to select the event'
             speechText += repromptText;
-            if(handlerInput.hasAplSupport){
-    
+            if (handlerInput.hasAplSupport) {
+
                 let data = {
-                    title: 'CALENDAR EVENTS',
+                    // title: 'CALENDAR EVENTS',
                     listItems,
                     count: listItems.length
                 }
@@ -139,22 +139,22 @@ const getAplEventListData = (list, addDateToStr) => {
     let curMonthNo = moment().month();
     let curMonth = monthsList[curMonthNo];
     console.log('curMonth', curMonth)
-    list.forEach( (item, i) => {
+    list.forEach((item, i) => {
         let checkDate = item.EndDate ? item.EndDate : item.StartDate
-        if(!(curMonth === item.Month && checkDate < curDate)) {
-            if(i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
+        if (!(curMonth === item.Month && checkDate < curDate)) {
+            if (i === list.length - 1) text += `and <break time = '0.7s'/> ${item.Name}`;
             else text += `<break time = '0.5s'/> ${item.Name}`;
 
-            if(addDateToStr){
-                if(item.EndDate) text += ` on ${item.StartDate} to ${item.EndDate} ${item.Month}, `
+            if (addDateToStr) {
+                if (item.EndDate) text += ` on ${item.StartDate} to ${item.EndDate} ${item.Month}, `
                 else text += ` on ${item.StartDate} ${item.Month}, `
-            } 
+            }
             else text += ','
 
             let month = item.Month.slice(0, 3).toUpperCase();
-            let bgImgIndex = i%6
+            let bgImgIndex = i % 6
             dataList.push({
-                date: `${month} ${item.StartDate} ${item.EndDate ? 'to'+ item.EndDate : ''}`,
+                date: `${month} ${item.StartDate} ${item.EndDate ? 'to' + item.EndDate : ''}`,
                 time: item.Time,
                 image: item.ImageUrl,
                 name: item.Name,
@@ -178,11 +178,11 @@ const showEventForMonth = async (handlerInput, month) => {
     let contexts = sessionAttributes.contexts || []
 
     let eventsList = await getEventsFromBucket();
-    let foundList = eventsList.filter( data => data.Month === month);
+    let foundList = eventsList.filter(data => data.Month === month);
     let speechText = '';
     let repromptText = ''
     let listItems = []
-    if(foundList.length > 0 ){
+    if (foundList.length > 0) {
         speechText = `Here are the events in ${month}. `
         let { text, dataList } = getAplEventListData(foundList);
         listItems = dataList
@@ -192,15 +192,15 @@ const showEventForMonth = async (handlerInput, month) => {
         speechText = 'Sorry, There is no events for the provided month.';
         repromptText = 'Please provide valid month'
     }
-    if(handlerInput.hasAplSupport){
+    if (handlerInput.hasAplSupport) {
 
         let data = {
-            title: 'CALENDAR EVENTS',
+            // title: 'CALENDAR EVENTS',
             listItems,
             count: listItems.length
         }
         aplResponse.buildPageRes(responseBuilder, data)
-       
+
     }
     repromptText += ' Would you like to know more about the event?'
     speechText += repromptText
@@ -210,31 +210,31 @@ const showEventForMonth = async (handlerInput, month) => {
     sessionAttributes.repeatSpeech = speechText
 
     return responseBuilder
-            .speak(speechText)
-            .reprompt(repromptText)
-            .getResponse()
+        .speak(speechText)
+        .reprompt(repromptText)
+        .getResponse()
 }
 
-const askForMonth = ( handlerInput ) => {
+const askForMonth = (handlerInput) => {
     const { attributesManager, responseBuilder } = handlerInput
     let speechText = `For a breakdown of our calendar of events, please specify a month.`;
     let repromptText = 'Please provide a month to see the events'
     let sessionAttributes = attributesManager.getSessionAttributes();
     let contexts = sessionAttributes.contexts || []
-    if(handlerInput.hasAplSupport){
+    if (handlerInput.hasAplSupport) {
         let curMonthStr = moment().format('MMMM');
         let data = {
-            title: "EVENTS",
+            // title: "EVENTS",
             bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Events-Screen-1.jpg",
             text: speechText,
             hintText: curMonthStr,
-            headerBackButton: true,
-            headerBackButtonCommand: {
-                "type": "SendEvent",
-                "arguments": [
-                    "goBack"
-                ]
-            }
+            // headerBackButton: true,
+            // headerBackButtonCommand: {
+            //     "type": "SendEvent",
+            //     "arguments": [
+            //         "goBack"
+            //     ]
+            // }
         }
         aplResponse.buildTextRes(responseBuilder, data)
         speechText = ''
@@ -244,9 +244,9 @@ const askForMonth = ( handlerInput ) => {
     sessionAttributes.contexts = contexts
     sessionAttributes.repeatSpeech = speechText
     return responseBuilder
-            .speak(speechText)
-            .reprompt(repromptText)
-            .getResponse()
+        .speak(speechText)
+        .reprompt(repromptText)
+        .getResponse()
 }
 
 const EventsHandler = (handlerInput) => {
@@ -265,29 +265,29 @@ const EventsHandler = (handlerInput) => {
 
     let isPastMonth = false;
 
-    if(eventName) eventsData.eventName = eventName;
-    if(finalDate) eventsData.date = finalDate; 
-    if(month){
+    if (eventName) eventsData.eventName = eventName;
+    if (finalDate) eventsData.date = finalDate;
+    if (month) {
         month = month.toLowerCase()
         let curMonth = moment().month();
-        if(curMonth > monthsList.indexOf(month) ) isPastMonth = true
+        if (curMonth > monthsList.indexOf(month)) isPastMonth = true
         else eventsData.month = month
     }
     sessionAttributes.eventData = eventsData
     attributesManager.setSessionAttributes(sessionAttributes);
 
-    if(isPastMonth) {
+    if (isPastMonth) {
         let speechText = `Sorry, We can't process past months. Please provide a valid month`
         return responseBuilder
             .speak(speechText)
             .reprompt(`Please provide valid month`)
             .getResponse()
     }
-    else if(eventName || (month && finalDate) ){
-        if(eventName) return showEventByNameAndMonth(handlerInput, eventName, month);
-        else if(month && finalDate) return showEventByDateAndMonth(handlerInput, month, finalDate)
+    else if (eventName || (month && finalDate)) {
+        if (eventName) return showEventByNameAndMonth(handlerInput, eventName, month);
+        else if (month && finalDate) return showEventByDateAndMonth(handlerInput, month, finalDate)
     }
-    else if(month) return showEventForMonth(handlerInput, month)
+    else if (month) return showEventForMonth(handlerInput, month)
     else return askForMonth(handlerInput);
 }
 

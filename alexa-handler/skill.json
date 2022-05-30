@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "g. m. s. t",
+            "invocationName": "test anand",
             "modelConfiguration": {
                 "fallbackIntentSensitivity": {
                     "level": "LOW"
@@ -245,6 +245,7 @@
                 },
                 {
                     "name": "MoreIntent",
+                    "slots": [],
                     "samples": [
                         "more audios",
                         "more videos",
@@ -580,7 +581,6 @@
                                 "synonyms": [
                                     "business with atlanta Beltline",
                                     "how to do business with atlanta Beltline"
-                                    
                                 ]
                             }
                         },

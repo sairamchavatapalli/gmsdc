@@ -37,12 +37,12 @@ const displayMbeList = (handlerInput) => {
     if(handlerInput.hasAplSupport){
 
         let data = {
-            title: mbesData.title,
+            // title: mbesData.title,
             backgroundImage : "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/mbeListBG.jpg",
             hintText: `Tell me about infosmart`,
             listItems,
             count: listItems.length,
-            headerBackButton: true,
+            // headerBackButton: true,
             listTitle: `Here are the list of MBE's. Please select the one to know more about!`
         }
         aplResponse.buildListRes(responseBuilder, data)
@@ -77,7 +77,7 @@ const playMbeSpotlight = (handlerInput, mbeName, offsetInMilliseconds) => {
             contexts.unshift(GC.CONTEXTS.MBE_MEM);
             speechText = `Playing ${mbeMemData.name}`
             let data = {
-                title: mbeMemData.name,
+                // title: mbeMemData.name,
                 videoID: mbeMemData.id,
                 videoUrl: mbeMemData.videoUrl
             }

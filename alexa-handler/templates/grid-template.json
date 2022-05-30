@@ -452,7 +452,7 @@
                 "type": "AlexaGridList",
                 "id": "plantList",
                 "headerTitle": "${payload.gridListData.title}",
-                "headerBackButton": true,
+                "headerBackButton": false,
                 "headerAttributionImage": "${payload.gridListData.logoUrl}",
                 "backgroundImageSource": "${payload.gridListData.backgroundImage.sources[0].url}",
                 "backgroundBlur": false,

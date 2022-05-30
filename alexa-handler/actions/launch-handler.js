@@ -15,8 +15,8 @@ const LaunchHandler = async (handlerInput) => {
     let contexts = sessionAttributes.contexts || []
 
     let text = `Hi, welcome to GMSDC, Georgia’s leading small business development and supplier diversity organization. `
-    let eventDataFound =  await findEventData()
-    if(eventDataFound){
+    let eventDataFound = await findEventData()
+    if (eventDataFound) {
         repromptText = ` Are you interested in learning more?`
         text += eventDataFound.EventInfo + repromptText
         contexts.unshift(GC.CONTEXTS.SHOW_EVENT);
@@ -29,12 +29,12 @@ const LaunchHandler = async (handlerInput) => {
     }
     if (handlerInput.hasAplSupport) {
         let data = {
-            title: "GMSDC", 
+            // title: "GMSDC", 
             bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
             text: text,
             hintText: `show main menu`,
-            developedByText: "Developed by",
-            developedByUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg"
+            // developedByText: "Developed by",
+            // developedByUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg"
         }
         text = ''
         aplResponse.buildTextRes(responseBuilder, data)
@@ -57,14 +57,14 @@ const findEventData = async () => {
     let curMonthNo = moment().month();
     let curMonth = monthsList[curMonthNo];
     let filteredList = []
-    eventsList.forEach( (item, i) => {
+    eventsList.forEach((item, i) => {
         let checkDate = item.EndDate ? item.EndDate : item.StartDate
-        if(!(curMonth === item.Month && checkDate < curDate)) {
+        if (!(curMonth === item.Month && checkDate < curDate)) {
             filteredList.push(item)
         }
     })
-    let eventFound = filteredList.find( eventData => eventData.EventShownInWelcome ? true : false)
-    if(eventFound) return eventFound
+    let eventFound = filteredList.find(eventData => eventData.EventShownInWelcome ? true : false)
+    if (eventFound) return eventFound
     return undefined
 }
 
