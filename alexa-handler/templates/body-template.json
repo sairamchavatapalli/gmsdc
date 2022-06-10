@@ -13,20 +13,20 @@
     "styles": {
         "karaokeText": {
             "values": [
-              {
-                "color": "#fafafa",
-                "fontWeight": 300
-              },
-              {
-                "when": "${state.karaoke}",
-                "color": "white",
-                "fontWeight": 700
-              },
-              {
-                "when": "${state.karaokeTarget}",
-                "color": "#ADD8E6",
-                "fontWeight": 100
-              }
+                {
+                    "color": "#fafafa",
+                    "fontWeight": 300
+                },
+                {
+                    "when": "${state.karaoke}",
+                    "color": "white",
+                    "fontWeight": 700
+                },
+                {
+                    "when": "${state.karaokeTarget}",
+                    "color": "#ADD8E6",
+                    "fontWeight": 100
+                }
             ]
         }
     },
@@ -61,7 +61,7 @@
                         "width": "100vw",
                         "height": "73vh",
                         "padding": "5vw",
-                        "direction": "rowReverse",
+                        "direction": "row",
                         "items": [
                             {
                                 "type": "Image",

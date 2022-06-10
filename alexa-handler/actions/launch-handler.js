@@ -28,16 +28,17 @@ const LaunchHandler = async (handlerInput) => {
         text += repromptText
     }
     if (handlerInput.hasAplSupport) {
+
         let data = {
-            // title: "GMSDC", 
-            bgImg: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Plain-Blue.jpg",
-            text: text,
-            hintText: `show main menu`,
-            // developedByText: "Developed by",
-            // developedByUrl: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/infosmart-logo.jpeg"
+            backgroundImage: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/backGroundImages/Alexa-Main.jpg",
+            // title: "GMSDC",
+            image: "https://gmsdcsai.s3.amazonaws.com/gmsdcImages/mainImages/GMSDC+White+Logo+(1).png",
+            primaryText: text,
+            hintText: `show main menu`
+
         }
+        aplResponse.buildBodyRes(responseBuilder, data);
         text = ''
-        aplResponse.buildTextRes(responseBuilder, data)
     }
 
     sessionAttributes.contexts = contexts;
