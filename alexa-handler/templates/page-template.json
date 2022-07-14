@@ -26,9 +26,9 @@
         {
             "type": "AutoPage",
             "componentId": "MyPager",
-            "duration": 2500,
-            "delay": 2500
-      }
+            "duration": 4500,
+            "delay": 4500
+        }
     ],
     "graphics": {},
     "commands": {},

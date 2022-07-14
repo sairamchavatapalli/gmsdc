@@ -1,0 +1,817 @@
+{
+    "interactionModel": {
+        "languageModel": {
+            "invocationName": "g. m. s. d. c.",
+            "modelConfiguration": {
+                "fallbackIntentSensitivity": {
+                    "level": "LOW"
+                }
+            },
+            "intents": [
+                {
+                    "name": "AMAZON.FallbackIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.CancelIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.HelpIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.StopIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.NavigateHomeIntent",
+                    "samples": []
+                },
+                {
+                    "name": "EventIntent",
+                    "slots": [
+                        {
+                            "name": "month",
+                            "type": "AMAZON.Month"
+                        },
+                        {
+                            "name": "date",
+                            "type": "AMAZON.Ordinal"
+                        },
+                        {
+                            "name": "date_two",
+                            "type": "AMAZON.NUMBER"
+                        },
+                        {
+                            "name": "events",
+                            "type": "EVENTS"
+                        }
+                    ],
+                    "samples": [
+                        "take ot {events}",
+                        "{month} {date_two}",
+                        "{month} {date}",
+                        "show more description about {events}",
+                        "tell me more about {events}",
+                        "open {events}",
+                        "select {events}",
+                        "choose {events}",
+                        "{events}",
+                        "what is on the {date_two}",
+                        "show me the event on {date_two}",
+                        "show me the information for {date_two}",
+                        "take me to the event that is taking place on the {date_two}",
+                        "what is the event on {date_two} about",
+                        "what event is taking place on {month} {date}",
+                        "what event is on {month} {date}",
+                        "what event is on {date}",
+                        "what is the event on {date} about",
+                        "take me to the event that is taking place on the {date}",
+                        "show me the information for {date}",
+                        "show me the description for {date}",
+                        "tell me more about the event on {date}",
+                        "take me to the event on {date}",
+                        "show me the event on {date}",
+                        "what is on the {date}",
+                        "tell me about the event on {date} {month}",
+                        "tell me about the event on {month} {date}",
+                        "what is on {date} {month}",
+                        "what is on {month} {date}",
+                        "what is on {date} of {month}",
+                        "show me the event on {month} {date}"
+                    ]
+                },
+                {
+                    "name": "OrdinalIntent",
+                    "slots": [
+                        {
+                            "name": "number",
+                            "type": "AMAZON.NUMBER"
+                        }
+                    ],
+                    "samples": [
+                        "number {number}",
+                        "play {number}",
+                        "choose {number}",
+                        "select {number}",
+                        "open {number}",
+                        "{number}"
+                    ]
+                },
+                {
+                    "name": "MonthsIntent",
+                    "slots": [
+                        {
+                            "name": "calendar",
+                            "type": "CALENDAR"
+                        },
+                        {
+                            "name": "launch",
+                            "type": "MONTHS_LAUNCH"
+                        }
+                    ],
+                    "samples": [
+                        "choose {launch}",
+                        "select {launch}",
+                        "open {launch}",
+                        "{launch}",
+                        "{calendar} events",
+                        "events that are in {calendar}",
+                        "show me the calendar for {calendar}",
+                        "show me the {calendar}",
+                        "show me all the events in {calendar}",
+                        "tell me all the events in {calendar}",
+                        "what events are in {calendar}",
+                        "what events are taking place on {calendar}",
+                        "{calendar}",
+                        "select {calendar}",
+                        "open {calendar}"
+                    ]
+                },
+                {
+                    "name": "TellMeMoreIntent",
+                    "slots": [
+                        {
+                            "name": "mbes",
+                            "type": "MBEs"
+                        },
+                        {
+                            "name": "mbe",
+                            "type": "MBE"
+                        }
+                    ],
+                    "samples": [
+                        "{mbe} spotlight",
+                        "display all the {mbe}",
+                        "show me all the {mbe}",
+                        "show all {mbe}",
+                        "open {mbe} spotlight",
+                        "select {mbe}",
+                        "open {mbe}",
+                        "choose {mbe}",
+                        "show me more about {mbes}",
+                        "{mbes}",
+                        "show me all the {mbes}",
+                        "who are the {mbes} ",
+                        "show all {mbes}",
+                        "choose {mbes}",
+                        "select {mbes}",
+                        "can you give me more information about {mbes}",
+                        "give me more information on {mbes}",
+                        "tell me more about {mbes}"
+                    ]
+                },
+                {
+                    "name": "MainMenuIntent",
+                    "slots": [],
+                    "samples": [
+                        "go to main menu",
+                        "go back to main menu",
+                        "main menu"
+                    ]
+                },
+                {
+                    "name": "QuestionIntent",
+                    "slots": [
+                        {
+                            "name": "faq",
+                            "type": "FAQ"
+                        }
+                    ],
+                    "samples": [
+                        "Certification F.A.Q",
+                        "display all the {faq}",
+                        "{faq}",
+                        "show {faq}",
+                        "open {faq}"
+                    ]
+                },
+                {
+                    "name": "AnswerIntent",
+                    "slots": [
+                        {
+                            "name": "questions",
+                            "type": "FAQQuestions"
+                        }
+                    ],
+                    "samples": [
+                        "tell me more about {questions}",
+                        "show me the information for {questions}",
+                        "{questions}",
+                        "select {questions}",
+                        "open {questions}",
+                        "choose {questions}"
+                    ]
+                },
+                {
+                    "name": "AMAZON.PauseIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.ResumeIntent",
+                    "samples": []
+                },
+                {
+                    "name": "VideosIntent",
+                    "slots": [
+                        {
+                            "name": "months",
+                            "type": "AMAZON.Month"
+                        },
+                        {
+                            "name": "video",
+                            "type": "VIDEOS"
+                        }
+                    ],
+                    "samples": [
+                        "what audio are available",
+                        "show me all audios",
+                        "show me available audios",
+                        "start audio {video}",
+                        "play audio {video}",
+                        "{video}",
+                        "GMSDC videos",
+                        "show GMSDC TV",
+                        "open GMSDC TV",
+                        "select G. M. S. D. C.  T. V.",
+                        "open G. M. S. D. C.  T. V.",
+                        "start video {video}",
+                        "play video {video}",
+                        "open videos in {months}",
+                        "show all videos",
+                        "{months} G. M. S. D. C. T. V.",
+                        "G. M. S. D. C. T. V.",
+                        "show me available videos",
+                        "show {months} G. M. S. D. C. T. V.",
+                        "select {months} G. M. S. D. C. T. V. ",
+                        "open {video}",
+                        "start {video}",
+                        "play {video}",
+                        "videos in {months}",
+                        "what videos are in {months}",
+                        "show me the videos in {months}"
+                    ]
+                },
+                {
+                    "name": "AMAZON.PreviousIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.YesIntent",
+                    "samples": [
+                        "read again",
+                        "please read",
+                        "read the page"
+                    ]
+                },
+                {
+                    "name": "AMAZON.NoIntent",
+                    "samples": [
+                        "stop reading"
+                    ]
+                },
+                {
+                    "name": "AMAZON.ScrollUpIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.ScrollRightIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.ScrollLeftIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.ScrollDownIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.NextIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.StartOverIntent",
+                    "samples": []
+                },
+                {
+                    "name": "AMAZON.RepeatIntent",
+                    "samples": []
+                }
+            ],
+            "types": [
+                {
+                    "name": "CALENDAR",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "december"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "november"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "october"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "september"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "august"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "july"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "june"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "may"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "april"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "march"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "february"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "january"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "MBEs",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "v dart"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "v. dart"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "v d. a. r. t."
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "v. d. a. r. t."
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "georgias own"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "georgia's own"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "vdart"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "pyramid"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "acs group"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "six consulting"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "a. c. s. group"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "infosmart"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "atlanta life"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "mbes"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "corporations"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "FAQQuestions",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "what role does gmsdc play"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "home based business"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "does gmsdc require a site visit"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Who has access to my application"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "How can I apply for Ethnic Minority Certification"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "How can I apply for certification if I do not have internet access and/or email"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "What role does GMSDC play in the Certification Process"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "How long does the certification process take"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "During  the Certification Process does GMSDC require a site visit"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "How long is my certification valid and when do I have to renew my certification"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "VIDEOS",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "LTSB with Calvin McCoy"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "LTSB with Chondra Webster Meyers"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "LTSB with Angela Williams"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "LTSB Valerie Nesbitt"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "LTSB Tracey Grace"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "LTSB Crystal King"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Resource Series Invest Atlanta"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Resource Series Now corporation"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "2019 Spirit of Alliance Awards Nominations"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Guest Atlanta City Council President Ceasar Mitchell"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "National Mentoring Month"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Energy Efficiency Month 2"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "MBE",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "m. b. e. s"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "mbes"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "m. b. e. s."
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "mbe"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "m. b. e."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "FAQ",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "faq"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "frequently asked questions"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "f. a. q."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "MONTHS_LAUNCH",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "event"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "events"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "calendar events"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "calendar"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "EVENTS",
+                    "values": [
+                        {
+                            "name": {
+                                "value": "GMSDC Annual Meeting"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Christmas Holiday Week"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Thanksgiving Holiday"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Graduation and Awards Ceremony"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Veteran’s Day"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Masters of the Links Golf Tournament"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Class 2021 GMPC Shark Tank Experience and New MBE Orientation"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session five & Education Forum "
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Pre-Application Informational Session and New MBE Orientation and MBEIC Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Labor Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session four and Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Spirit of Alliance Awards"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Business Opportunity Exchange and Spirit of Alliance Awards"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Application Period Closed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "MBEIC Summit and Showcase"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Executive Breakfast Series"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "July 4th Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session three and Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Memorial Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Education Forum"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session two"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Reporting Session two and Education Forum (Finance Virtual Webinar)"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Business Opportunity Exchange"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Application Period Open"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Financial Summit"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "President’s Day Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Supplier Development Leadership Council"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Alumni Networking"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "MLK Holiday Observed"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": " Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "GMPC Launch and Orientation and Lunch and Learn"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "New MBE Orientation"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "Pre- Application Informational Session"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

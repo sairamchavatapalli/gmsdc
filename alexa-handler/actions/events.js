@@ -184,7 +184,7 @@ const showEventForMonth = async (handlerInput, month) => {
     let listItems = []
     if (foundList.length > 0) {
         speechText = `Here are the events in ${month}. `
-        let { text, dataList } = getAplEventListData(foundList);
+        let { text, dataList } = getAplEventListData(foundList, true);
         listItems = dataList
         speechText += text
     }
